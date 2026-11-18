@@ -30,6 +30,7 @@ import {repairAiOutput,isLocationTypeInstruction} from "./ai-output-repair.js?v=
 import {recordDebug} from "./debug-telemetry.js?v=59012";
 import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61009";
 import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61009";
+import {needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
 import {isNpcPresent as npcHere} from "./world-registry.js?v=57025";
 import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand} from "./action-phrases.js?v=61009";
@@ -496,13 +497,13 @@ function actionFeasibilitySnapshot(state){
  return {player:{...h.player,origin:state.player?.origin?{label:state.player.origin.label,background:state.player.origin.background,worldKnowledgeBoundary:state.player.origin.worldKnowledgeBoundary}:null,stats:state.player?.stats||{},skills:state.player?.skills||{}},world:h.world,objective:h.objective,knowledge:{knownLocations:h.knowledge?.knownLocations||[],nearbyNpcs:h.knowledge?.nearbyNpcs||[],facts:(h.knowledge?.facts||[]).slice(-12),recentEvents:(h.knowledge?.recentEvents||[]).slice(-6)},inventory,crafting:{recipes},combat:h.combat}
 }
 function localActionKind(label){
- const q=String(label||"");if(/觀察|查看|檢查|搜尋|搜索|搜查|翻找|調查|observe|inspect|search/i.test(q))return "OBSERVE";if(/說|問|交談|展示|交給|贈送|talk|ask|show|give/i.test(q))return "SOCIAL";if(/前往|走到|離開|移動|旅行|travel|go to|walk/i.test(q))return "TRAVEL";if(/攀|跳|破壞|偷|闖|攻擊|爬|risk|climb|break|steal/i.test(q))return "RISKY";return "GENERAL"
+ const q=String(label||"");if(/觀察|查看|檢查|搜尋|搜索|搜查|翻找|調查|observe|inspect|search/i.test(q))return "OBSERVE";if(/說|問|交談|展示|交給|贈送|打聽|打听|稱讚|称赞|讚美|誇獎|道歉|賠罪|威脅|威胁|恐嚇|talk|ask|show|give|inquire|compliment|praise|apolog|threaten/i.test(q))return "SOCIAL";if(/前往|走到|離開|移動|旅行|travel|go to|walk/i.test(q))return "TRAVEL";if(/攀|跳|破壞|偷|闖|攻擊|爬|risk|climb|break|steal/i.test(q))return "RISKY";return "GENERAL"
 }
 export function fastLocalActionAssessment(state,label){
- const q=String(label||"").trim(),kind=localActionKind(q);if(!q||state?.combat?.active||state?.player?.status==="DOWNED")return null;
+ const q=canonicalItemLabel(state,String(label||"").trim()),kind=localActionKind(q);if(!q||state?.combat?.active||state?.player?.status==="DOWNED")return null;
  const consequential=/偷|竊|闖|破壞|拆|攻擊|威脅|恐嚇|說服|欺騙|騙|賄賂|施法|交給|交出|贈送|展示|出示|攀|跳|撬|開鎖|潛入|steal|break|attack|threat|persuade|lie|bribe|cast|give|show|climb|jump|lockpick|sneak/i;
  const simpleObserve=kind==="OBSERVE"&&!consequential.test(q);
- const simpleSocial=kind==="SOCIAL"&&!consequential.test(q)&&/問|詢問|打招呼|說|交談|聊|talk|ask|greet|say/i.test(q);
+ const simpleSocial=kind==="SOCIAL"&&!consequential.test(q)&&/問|詢問|打招呼|說|交談|聊|打聽|打听|稱讚|称赞|讚美|誇獎|道歉|賠罪|talk|ask|greet|say|inquire|compliment|praise|apolog/i.test(q);
  const inventoryOnly=/^(?:查看|打開|檢查)?(?:我的)?(?:背包|物品|inventory)$/i.test(q);
  const utilityOnly=/^(?:查看|打開|檢查)?(?:我的|目前|世界)?(?:角色狀態|狀態|能力狀態|任務|任務列表|地圖|已知地點|character status|status|quest|quests|map)$/i.test(q);
  const rest=/休息|睡眠|睡覺|紮營|露營|rest|sleep|camp/i.test(q)||isRestCommand(q)||(/住宿|投宿|旅店|旅館|lodging|\binn\b/i.test(q)&&!/偷|闖|潛入|steal|sneak/i.test(q)),passTime=isWaitCommand(q)||isTimeQuestion(q)||isNoteCommand(q);
@@ -522,7 +523,7 @@ export function fastLocalActionAssessment(state,label){
 function degradedActionAssessment(state,label,error){
  const inv=state.inventory||[],q=String(label||""),kind=localActionKind(q),requirements=[];
  if(state.player?.status==="DOWNED")return {verdict:"BLOCK",kind,normalizedAction:q,reason:"你目前失去行動能力。",requirements:["先恢復可行動狀態"],confidence:100,source:"ENGINE_DEGRADED",aiError:String(error?.message||error||"")};
- if(/使用|食用|喝|飲用|服用|展示|出示|交給|交出|贈送|give|show|use|eat|drink/i.test(q)&&!inv.some(x=>x?.name&&q.includes(x.name))){requirements.push("背包中需要有你指定的物品");return {verdict:"BLOCK",kind,normalizedAction:q,reason:"目前背包中找不到這個行動所指定的物品。",requirements,confidence:92,source:"ENGINE_DEGRADED",aiError:String(error?.message||error||"")}}
+ if(needsOwnedItem(q)&&!inv.some(x=>x?.name&&q.includes(x.name))){requirements.push("背包中需要有你指定的物品");return {verdict:"BLOCK",kind,normalizedAction:q,reason:"目前背包中找不到這個行動所指定的物品。",requirements,confidence:92,source:"ENGINE_DEGRADED",aiError:String(error?.message||error||"")}}
  if(/飛上天空|直接飛行|瞬間移動|teleport|fly into the sky/i.test(q)&&!(state.player?.magic?.knownSpells||[]).some(s=>/飛|傳送|移動|teleport|flight/i.test(String(s?.name||"")+" "+String(s?.effect||""))))return {verdict:"BLOCK",kind:"RISKY",normalizedAction:q,reason:"你目前沒有已知能力支持這種超常移動。",requirements:["需要相應能力、魔法或工具"],confidence:90,source:"ENGINE_DEGRADED",aiError:String(error?.message||error||"")};
  return {verdict:"ALLOW",kind,normalizedAction:q,reason:"AI 可行性判定暫時不可用；已改用保守 Engine 條件檢查，成功與否仍由正常判定處理。",requirements:[],confidence:35,source:"ENGINE_DEGRADED",aiError:String(error?.message||error||"")}
 }

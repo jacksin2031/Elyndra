@@ -29,7 +29,8 @@ export function inferActionIntent(action="",kind=""){
  if(/防禦|格擋|架盾|招架|defend|block|parry/i.test(q))intent="DEFEND";
  else if(/協助|支援|幫助|掩護|assist|help|support/i.test(q))intent="ASSIST";
  else if(/偷|竊|steal/i.test(q))intent="STEAL";
- else if(/攻擊|打|斬|砍|刺|射擊|attack|strike|slash|shoot/i.test(q))intent="ATTACK";
+ else if(/打聽|打听|打招呼|稱讚|称赞|讚美|赞美|誇獎|夸奖|道歉|賠罪|赔罪|inquire|compliment|praise|apolog/i.test(q))intent="TALK";
+ else if(/攻擊|打(?!聽|听|招呼|探|量|算|開|开|掃|扫|包|理|造|工|盹|水|獵|猎|擾|扰|聽)|斬|砍|刺|射擊|attack|strike|slash|shoot/i.test(q))intent="ATTACK";
  else if(/施法|魔法|術式|咒|cast|spell|magic/i.test(q))intent="CAST";
  else if(/製作|打造|合成|craft/i.test(q))intent="CRAFT";
  else if(/休息|睡眠|紮營|露營|住宿|rest|sleep|camp/i.test(q))intent="REST";

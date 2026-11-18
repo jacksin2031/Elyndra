@@ -12,7 +12,7 @@ import {resolveTalentAction} from "./talent-engine.js?v=60004";
 import {buildResolutionOutcome} from "./resolution-engine.js?v=60000";
 import {commitResolutionConsequences,primeStallBreaker,noteTurnQuietness} from "./consequence-engine.js?v=61009";
 import {mitigateTravelFailureWithTalent,useImprovisedToolTalent} from "./talent-rules.js?v=60004";
-import {resolveItemAction,ensureItemRuntime} from "./item-engine.js?v=60005";
+import {resolveItemAction,ensureItemRuntime,needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {findTravelPlan,locationAccessStatus,travelTo} from "./travel-engine.js?v=57025";
 import {isNpcPresent} from "./world-registry.js?v=57025";
 import {markEntityObserved} from "./visibility-lock.js?v=57025";
@@ -40,7 +40,7 @@ export function actionProfile(input=""){
  if(/施法|施放|施展|詠唱|魔法|術式|咒|spell|cast|magic/.test(q))return {kind:"RISKY",dc:13,minutes:20,magic:true};
  if(/購買|買下|出售|賣掉|賣出|buy|sell/.test(q))return {kind:"SOCIAL",dc:9,minutes:20,economy:true};
  if(/觀察|查看|檢查|搜尋|搜索|搜查|翻找|調查|聆聽|閱讀|inspect|search|observe|listen/.test(q))return {kind:"OBSERVE",...PROFILES.OBSERVE};
- if(/交談|詢問|說服|談判|打招呼|對話|talk|ask|persuade|negotiate/.test(q))return {kind:"SOCIAL",...PROFILES.SOCIAL};
+ if(/交談|詢問|說服|談判|打招呼|對話|打聽|打听|稱讚|称赞|讚美|赞美|誇獎|夸奖|道歉|賠罪|赔罪|威脅|威胁|恐嚇|恐吓|talk|ask|persuade|negotiate|inquire|compliment|praise|apolog|threaten/.test(q))return {kind:"SOCIAL",...PROFILES.SOCIAL};
  if(/前往|移動|探索|穿越|攀爬|跟隨|travel|move|explore|climb|follow/.test(q))return {kind:"TRAVEL",...PROFILES.TRAVEL};
  if(/攻擊|破壞|闖入|偷|強行|冒險|attack|break|steal|force/.test(q))return {kind:"RISKY",...PROFILES.RISKY};
  return {kind:"GENERAL",...PROFILES.GENERAL}
@@ -61,7 +61,7 @@ function localNarrative(state,label,roll,profile,effects={}){
 }
 function localNpcActionTarget(state,label,assessment=null){
  const intent=String(assessment?.actionIntent?.intent||assessment?.intent||"").toUpperCase(),targetId=clean(assessment?.actionIntent?.targetId||assessment?.targetId,120),rows=state?.world?.registry?.npcs||[];
- const socialIntent=["TALK","PERSUADE","THREATEN","GIVE_ITEM","SHOW_ITEM"].includes(intent)||/詢問|請教|交談|對話|攀談|告訴|回答|talk|ask|speak|tell/i.test(label);
+ const socialIntent=["TALK","PERSUADE","THREATEN","GIVE_ITEM","SHOW_ITEM"].includes(intent)||/詢問|請教|交談|對話|攀談|告訴|回答|打聽|打听|稱讚|称赞|讚美|誇獎|道歉|賠罪|威脅|威胁|恐嚇|說服|talk|ask|speak|tell|inquire|compliment|praise|apolog|threaten|persuade/i.test(label);
  if(!socialIntent)return null;
  const npc=rows.find(x=>x?.id===targetId||x?.name===targetId)||rows.find(x=>x?.name&&label.includes(x.name));
  return npc&&isNpcPresent(state,npc)?npc:null
@@ -83,8 +83,8 @@ function applyLocalNpcRelationshipOutcome(state,interaction,resolution,kind,labe
 export function resolveEngineFeasibility(state,label,assessment=null){
  const q=clean(label,180),intent=String(assessment?.actionIntent?.intent||assessment?.intent||"").toUpperCase(),targetId=String(assessment?.actionIntent?.targetId||assessment?.targetId||"");
  if(state.player?.status==="DOWNED")return {verdict:"BLOCK",reason:"你目前失去行動能力。",requirements:["先恢復可行動狀態"],source:"ENGINE_AUTHORITY"};
- const inventory=Array.isArray(state.inventory)?state.inventory:[],itemVerb=/使用|食用|進食|吃|喝|飲用|服用|展示|出示|交給|交出|贈送|裝備|穿上|卸下|脫下|use|eat|drink|show|give|equip|unequip/i;
- if(itemVerb.test(q)&&!inventory.some(x=>x?.name&&q.includes(x.name)))return {verdict:"BLOCK",reason:"背包中找不到你指定的物品。",requirements:["需要先擁有並明確指定該物品"],source:"ENGINE_AUTHORITY"};
+ const inventory=Array.isArray(state.inventory)?state.inventory:[];
+ if(needsOwnedItem(q)&&!inventory.some(x=>x?.name&&q.includes(x.name)))return {verdict:"BLOCK",reason:"背包中找不到你指定的物品。",requirements:["需要先擁有並明確指定該物品"],source:"ENGINE_AUTHORITY"};
  if(isCastRequest(state,q)&&!knownSpellNamed(state,q)&&!/學習|学习|研究|請教|请教|詢問|询问|learn|study|ask/i.test(q))return {verdict:"BLOCK",reason:unlearnedSpellText(state,q),requirements:[],source:"ENGINE_AUTHORITY"};
  if(/飛上天空|直接飛行|瞬間移動|傳送到|teleport|fly into the sky/i.test(q)){
   const spells=state.player?.magic?.knownSpells||[],supported=spells.some(s=>/飛|傳送|移動|teleport|flight/i.test(String(s?.name||"")+" "+String(s?.effect||"")));
@@ -151,7 +151,7 @@ function deterministicKnownTravel(state,label){
 }
 export function performAction(state,action="free",customText="",assessment=null){
  ensure(state);
- const originalLabel=clean(customText||action)||"觀察目前環境",proposedLabel=clean(assessment?.normalizedAction,180)||originalLabel,engineFeasibility=resolveEngineFeasibility(state,proposedLabel,assessment);
+ const originalLabel=canonicalItemLabel(state,clean(customText||action)||"觀察目前環境"),proposedLabel=canonicalItemLabel(state,clean(assessment?.normalizedAction,180)||originalLabel),engineFeasibility=resolveEngineFeasibility(state,proposedLabel,assessment);
  if(String(assessment?.verdict||"").toUpperCase()==="BLOCK"&&engineFeasibility.verdict!=="BLOCK"){state.events??=[];state.events.push({id:id(),type:"ACTION_ASSESSMENT_ENGINE_OVERRIDE",visibility:"INTERNAL",action:originalLabel,aiVerdict:"BLOCK",engineVerdict:engineFeasibility.verdict,aiReason:clean(assessment?.reason,320),engineReason:clean(engineFeasibility.reason,320),day:state.world.state.day,at:Date.now()})}
  if(engineFeasibility.verdict==="BLOCK"){
   const reason=engineFeasibility.reason,requirements=engineFeasibility.requirements||[],text=requirements.length?`${reason}\n需要先滿足：${requirements.join("、")}`:reason;
