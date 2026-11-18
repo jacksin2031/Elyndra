@@ -33,7 +33,7 @@ import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61009";
 import {needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
 import {isNpcPresent as npcHere} from "./world-registry.js?v=57025";
-import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand} from "./action-phrases.js?v=61009";
+import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest} from "./action-phrases.js?v=61009";
 import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61009";
 const API_BASE=(globalThis.ELYNDRA_API_BASE||"").replace(/\/$/,"");
 const apiPath=path=>API_BASE?API_BASE+path:path;
@@ -510,14 +510,15 @@ export function fastLocalActionAssessment(state,label){
  const eat=/食用|進食|吃|喝|飲用|eat|drink/i.test(q)&&(state.inventory||[]).some(x=>x?.name&&q.includes(x.name));
  const equipment=/裝備|穿上|卸下|脫下|equip|unequip|put on|take off/i.test(q)&&(state.inventory||[]).some(x=>x?.name&&q.includes(x.name));
  const presentItem=/交給|交出|贈送|送給|送|展示|出示|拿.*給.*看|give|show|hand over/i.test(q)&&!/偷|騙|威脅|steal|threat/i.test(q)&&(state.inventory||[]).some(x=>x?.name&&q.includes(x.name))&&(state.world?.registry?.npcs||[]).some(n=>n?.name&&n.known===true&&q.includes(n.name));
+ const companionAsk=Boolean(companionRequest(q))&&(state.world?.registry?.npcs||[]).some(n=>n?.name&&n.known===true&&q.includes(n.name));
  const questAnswer=Boolean(typedQuestResponse(state,q,n=>npcHere(state,n),{dryRun:true})?.ok);
  const knownLocation=(state.world?.registry?.locations||[]).find(x=>x?.known===true&&x?.name&&q.includes(x.name));
  const simpleTravel=kind==="TRAVEL"&&Boolean(knownLocation)&&!/闖|突破|潛入|偷渡|break in|sneak/i.test(q);
  const currentLoc=(state.world?.registry?.locations||[]).find(x=>x.name===state.player?.location),knownTrade=/購買|購入|買|买|出售|賣|卖|兌換|兑换|換錢|buy|purchase|sell|exchange/i.test(q)&&Boolean((currentLoc?.market?.goods||[]).some(x=>x?.name&&q.includes(x.name))||(state.inventory||[]).some(x=>x?.name&&q.includes(x.name))||(/兌換|兑换|換|exchange/i.test(q)&&(state.world?.economy?.currencies||[]).some(c=>c?.name&&q.includes(c.name))));
  // Dungeon map moves (src/dungeon-map.js) name a room of the dungeon at the player's location; the dungeon engine resolves them.
  const hereId=(state.world?.registry?.locations||[]).find(x=>x?.name===state.player?.location)?.id,dungeonMove=Boolean(hereId)&&/探索|搜索|explore|search/i.test(q)&&(state.world?.dungeons?.sites||[]).some(s=>s?.locationId===hereId&&s.status!=="SEALED"&&(s.rooms||[]).some(r=>{const full=String(r?.name||""),short=full.split(" · ").pop();return Boolean(full)&&(q.includes(full)||(short.length>=2&&q.includes(short)))}));
- if(!simpleObserve&&!simpleSocial&&!inventoryOnly&&!utilityOnly&&!rest&&!passTime&&!presentItem&&!questAnswer&&!eat&&!equipment&&!simpleTravel&&!knownTrade&&!dungeonMove)return null;
- const resolvedKind=dungeonMove?"RISKY":presentItem||questAnswer?"SOCIAL":inventoryOnly||utilityOnly||rest||passTime||eat||equipment||knownTrade?"GENERAL":kind,snapshot=actionFeasibilitySnapshot(state);
+ if(!simpleObserve&&!simpleSocial&&!inventoryOnly&&!utilityOnly&&!rest&&!passTime&&!presentItem&&!questAnswer&&!companionAsk&&!eat&&!equipment&&!simpleTravel&&!knownTrade&&!dungeonMove)return null;
+ const resolvedKind=dungeonMove?"RISKY":presentItem||questAnswer||companionAsk?"SOCIAL":inventoryOnly||utilityOnly||rest||passTime||eat||equipment||knownTrade?"GENERAL":kind,snapshot=actionFeasibilitySnapshot(state);
  return {verdict:"ALLOW",kind:resolvedKind,normalizedAction:q,reason:"這是 Engine 可以直接確認前提的基本行動，由 Fast Path 放行；若屬 deterministic utility，整個回合不會喚醒 AI。",requirements:[],confidence:99,source:"ENGINE_FASTPATH",actionIntent:normalizeActionIntent({},q,resolvedKind,snapshot)}
 }
 function degradedActionAssessment(state,label,error){

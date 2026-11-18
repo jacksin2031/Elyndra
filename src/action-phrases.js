@@ -42,3 +42,7 @@ export function isTimeQuestion(value){return TIME_QUESTION.test(String(value||""
 // Writing in a notebook is bookkeeping, not a check.
 export const NOTE_COMMAND=/^(?:我)?(?:把[^，。]{1,30})?(?:寫|写|記|记|做|整理)(?:下|一下|一些)?(?:筆記|笔记|紀錄|纪录|記錄|记录|備忘|备忘)|^(?:記下|记下|寫下|写下)|^(?:take|write|make|jot down)(?: down)? (?:some |a )?notes?\b|^(?:write|jot) (?:it|this|that) down/i;
 export function isNoteCommand(value){return NOTE_COMMAND.test(String(value||"").trim())}
+// Companions by typing: "邀請瑪爾塔同行", "請歐倫加入隊伍", "接受莉瑟的同行提議"; "讓歐倫離隊", "和莉瑟分開行動".
+export const COMPANION_INVITE=/同行|一起走|一起去|一起冒險|一起冒险|加入(?:我的)?(?:隊伍|队伍|旅程|隊|队)|跟我走|跟我一起|當(?:我的)?同伴|当(?:我的)?同伴|入隊|入队|\b(?:invite|ask)\b.*\b(?:join|along|come with)\b|\bjoin (?:me|my party|the party)\b/i;
+export const COMPANION_LEAVE=/離隊|离队|離開(?:隊伍|队伍|我的隊伍)|离开(?:队伍|我的队伍)|退出(?:隊伍|队伍)|分開行動|分开行动|分頭行動|分头行动|暫時離開|暂时离开|\bdismiss\b|\bpart ways\b|\bleave (?:the|my) party\b/i;
+export function companionRequest(value){const q=String(value||"").trim();if(!q||/[?？]|嗎|吗|要不要|是否|如果|假如|\bif\b|\bwhether\b/i.test(q))return null;if(COMPANION_LEAVE.test(q))return "LEAVE";if(COMPANION_INVITE.test(q))return "INVITE";return null}

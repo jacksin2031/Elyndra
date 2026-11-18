@@ -20,7 +20,8 @@ import {playerVisibleLocationName} from "./player-location-visibility.js?v=57025
 import {playerVisibleNpcName} from "./player-entity-visibility.js?v=57029";
 import {resolveSocialAction} from "./social-conflict-engine.js?v=60002";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
-import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand} from "./action-phrases.js?v=61009";
+import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest} from "./action-phrases.js?v=61009";
+import {inviteCompanion,acceptCompanionOffer,dismissCompanion} from "./npc-engine.js?v=57028";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const clean=(v,max=180)=>typeof v==="string"?v.trim().slice(0,max):"";
 const AMBIGUOUS_MUTATION=/(?:不想|不要|不打算|不會|別|並非要|不是要|沒有要|無意|如果|假如|若果|若|除非|是否|能否|可否|要不要|[?？]|[「」『』])/i;
@@ -142,6 +143,18 @@ function economyResultText(r){
  if(r?.action==="EXCHANGE")return `你用 ${r.spent} ${r.fromName||r.fromId} 換到 ${r.received} ${r.toName||r.toId}。`;
  return "交易完成。"
 }
+// Typed invitations and dismissals follow the same rules as the NPC panel: the person must be here,
+// an open offer is accepted, otherwise the invitation depends on the relationship.
+function typedCompanionAction(state,label){
+ const q=clean(label,180),request=companionRequest(q);if(!request)return null;
+ const npc=[...(state.world?.registry?.npcs||[])].filter(n=>n?.name&&n.known===true&&q.includes(n.name)).sort((a,b)=>b.name.length-a.name.length)[0];if(!npc)return null;
+ const name=npc.name,status=npc.companion?.status||"NONE";
+ if(request==="LEAVE"){if(status!=="ACTIVE")return {ok:false,request,npcId:npc.id,minutes:0,text:`${name} 目前不在你的隊伍裡。`};const ok=dismissCompanion(state,npc.id);return {ok,request,npcId:npc.id,minutes:ok?5:0,text:ok?`${name} 暫時離開了隊伍。`:"目前無法離隊。"}}
+ if(status==="ACTIVE")return {ok:true,request,npcId:npc.id,minutes:0,text:`${name} 已經和你同行。`};
+ if(!isNpcPresent(state,npc))return {ok:false,request,npcId:npc.id,minutes:0,text:`${name} 不在這裡，無法當面邀請同行。`};
+ if(status==="OFFERED"){const ok=acceptCompanionOffer(state,npc.id);return {ok,request,npcId:npc.id,minutes:5,text:ok?`${name} 正式加入旅程。`:"這個同行提議已經失效。"}}
+ const r=inviteCompanion(state,npc.id);return {ok:true,request,accepted:r.accepted===true,npcId:npc.id,minutes:10,text:r.accepted?`${name} 接受了同行邀請。`:`${name} 暫時沒有接受同行邀請。`}
+}
 function deterministicKnownTravel(state,label){
  const q=clean(label,180),target=(state.world?.registry?.locations||[]).find(x=>x.known===true&&x.name&&q.includes(x.name));if(!target||!explicitTravelCommand(q,target.name))return null;
  const gate=survivalActionGate(state,"TRAVEL");if(!gate.ok)return {handled:true,blocked:true,text:gate.message,reason:gate.reason};
@@ -162,6 +175,7 @@ export function performAction(state,action="free",customText="",assessment=null)
  }
  const label=assessment?.verdict==="ADJUST"&&proposedLabel?proposedLabel:originalLabel,npcInteraction=markLocalNpcInteraction(state,label,assessment);
  const info=deterministicInfoAction(state,label);if(info){state.narrative=info.text;state.events.push({id:id(),type:"PLAYER_UTILITY_ACTION",visibility:"PLAYER_KNOWN",utilityKind:info.kind,customText:label,day:state.world.state.day,at:Date.now()});return {deterministic:true,roll:null,text:info.text,minutes:0,actionKind:"GENERAL",check:null,training:null,ruleEffects:{utility:info,npcInteraction,engineFeasibility}}}
+ const companion=typedCompanionAction(state,label);if(companion){state.narrative=companion.text;state.events.push({id:id(),type:"PLAYER_COMPANION_REQUEST",visibility:"PLAYER_KNOWN",customText:label,npcId:companion.npcId,request:companion.request,ok:companion.ok,day:state.world.state.day,at:Date.now()});if(companion.minutes){advanceTime(state,companion.minutes);tickSurvival(state,companion.minutes,{kind:"SOCIAL"})}return {deterministic:companion.ok,blocked:!companion.ok,roll:null,text:companion.text,minutes:companion.minutes,actionKind:"SOCIAL",check:null,training:null,ruleEffects:{companion,npcInteraction,engineFeasibility}}}
  const questAnswer=explicitMutationCommand(label)?typedQuestResponse(state,label,npc=>isNpcPresent(state,npc)):null;if(questAnswer){const text=questAnswer.ok?questAnswer.text:questAnswer.reason==="QUEST_NOT_OPEN"?`「${questAnswer.quest?.title||""}」目前不是可以${questAnswer.action==="DECLINE"?"婉拒":"接下"}的委託。`:`這裡沒有人向你提出可以${questAnswer.action==="DECLINE"?"婉拒":"接下"}的委託。`,minutes=questAnswer.ok?5:0;if(minutes){advanceTime(state,minutes);tickSurvival(state,minutes,{kind:"SOCIAL"})}state.narrative=text;state.events.push({id:id(),type:"PLAYER_QUEST_RESPONSE",visibility:"PLAYER_KNOWN",customText:label,questId:questAnswer.quest?.id||null,response:questAnswer.action,ok:questAnswer.ok===true,day:state.world.state.day,at:Date.now()});const questProgress=questAnswer.ok?evaluateQuestState(state):null;return {deterministic:Boolean(questAnswer.ok),blocked:!questAnswer.ok,roll:null,text,minutes,actionKind:"SOCIAL",check:null,training:null,ruleEffects:{quest:questAnswer,questProgress,npcInteraction,engineFeasibility}}}
  const baseProfile=actionProfile(label),assessedKind=["OBSERVE","SOCIAL","TRAVEL","RISKY","GENERAL"].includes(String(assessment?.kind||"").toUpperCase())?String(assessment.kind).toUpperCase():baseProfile.kind;
  const namedMinutes=baseProfile.rest?null:parseDurationMinutes(label),profile={...baseProfile,kind:baseProfile.kind==="RISKY"?"RISKY":assessedKind,...(namedMinutes?{minutes:Math.max(1,Math.min(720,namedMinutes))}:{})},mutationFastPath=explicitMutationCommand(label),directItem=mutationFastPath?resolveItemAction(state,label,{success:true}):null;
