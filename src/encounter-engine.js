@@ -24,7 +24,10 @@ export function ensureEncounterFrame(combat){
 }
 export function activeEnemies(combat){return (Array.isArray(combat?.combatants)?combat.combatants:combat?.enemy?[combat.enemy]:[]).filter(x=>Number(x?.hp)>0&&!['RETREATED','SURRENDERED','DEFEATED'].includes(String(x?.combatState||"").toUpperCase()))}
 export function selectCombatTarget(combat,intent={}){
- ensureEncounterFrame(combat);const rows=activeEnemies(combat),ids=Array.isArray(intent?.targetIds)?intent.targetIds:[],wanted=[...ids,intent?.targetId].filter(Boolean).map(String),byId=rows.find(x=>wanted.includes(String(x.id)));if(byId)return byId;const label=String(intent?.target||intent?.raw||"");const byName=rows.find(x=>x?.name&&label.includes(x.name));if(byName)return byName;return rows.find(x=>x.id===combat?.enemy?.id)||rows[0]||null
+ ensureEncounterFrame(combat);const rows=activeEnemies(combat),ids=Array.isArray(intent?.targetIds)?intent.targetIds:[],wanted=[...ids,intent?.targetId].filter(Boolean).map(String),byId=rows.find(x=>wanted.includes(String(x.id)));const label=`${intent?.target||""} ${intent?.raw||""}`;
+ // The most specific name wins: "哥布林薩滿" is the shaman even though "哥布林" also matches; among same-name enemies keep the current target.
+ const named=rows.filter(x=>x?.name&&label.includes(x.name)),longest=Math.max(0,...named.map(x=>String(x.name).length)),best=named.filter(x=>String(x.name).length===longest),byName=best.find(x=>x.id===byId?.id)||best.find(x=>x.id===combat?.enemy?.id)||best[0];
+ if(byId&&(!byName||byName.name===byId.name))return byId;if(byName)return byName;if(byId)return byId;return rows.find(x=>x.id===combat?.enemy?.id)||rows[0]||null
 }
 export function setPrimaryEnemy(combat,target){if(target&&combat)combat.enemy=target;return target}
 export function playerZone(combat){return ensureEncounterFrame(combat)?.positions?.PLAYER||"NEAR"}

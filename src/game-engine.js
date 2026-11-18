@@ -5,7 +5,7 @@ import {tickWorld} from "./world-simulation.js?v=57028";
 import {ensureSurvival,tickSurvival,survivalActionGate} from "./survival-engine.js?v=57025";
 import {applyCultureAction} from "./culture-engine.js?v=57025";
 import {resolveEconomyAction,economyReasonText} from "./economy-engine.js?v=57025";
-import {resolveMagicAction,recoverMagic} from "./magic-engine.js?v=57025";
+import {resolveMagicAction,recoverMagic,isCastRequest,knownSpellNamed,unlearnedSpellText} from "./magic-engine.js?v=57025";
 import {tickMainQuest,evaluateQuestState} from "./quest-engine.js?v=60005";
 import {exploreDungeon} from "./dungeon-engine.js?v=57025";
 import {resolveTalentAction} from "./talent-engine.js?v=60004";
@@ -19,6 +19,7 @@ import {markEntityObserved} from "./visibility-lock.js?v=57025";
 import {playerVisibleLocationName} from "./player-location-visibility.js?v=57025";
 import {playerVisibleNpcName} from "./player-entity-visibility.js?v=57029";
 import {resolveSocialAction} from "./social-conflict-engine.js?v=60002";
+import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
 import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand} from "./action-phrases.js?v=61009";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const clean=(v,max=180)=>typeof v==="string"?v.trim().slice(0,max):"";
@@ -36,7 +37,7 @@ const PROFILES={
 export function actionProfile(input=""){
  const q=clean(input).toLowerCase();
  if(explicitRestCommand(q)||(/住宿|旅店|投宿|lodging|inn/.test(q)&&explicitMutationCommand(q)))return {kind:"GENERAL",dc:7,minutes:240,rest:true};
- if(/施法|魔法|術式|咒|spell|cast|magic/.test(q))return {kind:"RISKY",dc:13,minutes:20,magic:true};
+ if(/施法|施放|施展|詠唱|魔法|術式|咒|spell|cast|magic/.test(q))return {kind:"RISKY",dc:13,minutes:20,magic:true};
  if(/購買|買下|出售|賣掉|賣出|buy|sell/.test(q))return {kind:"SOCIAL",dc:9,minutes:20,economy:true};
  if(/觀察|查看|檢查|搜尋|搜索|搜查|翻找|調查|聆聽|閱讀|inspect|search|observe|listen/.test(q))return {kind:"OBSERVE",...PROFILES.OBSERVE};
  if(/交談|詢問|說服|談判|打招呼|對話|talk|ask|persuade|negotiate/.test(q))return {kind:"SOCIAL",...PROFILES.SOCIAL};
@@ -84,6 +85,7 @@ export function resolveEngineFeasibility(state,label,assessment=null){
  if(state.player?.status==="DOWNED")return {verdict:"BLOCK",reason:"你目前失去行動能力。",requirements:["先恢復可行動狀態"],source:"ENGINE_AUTHORITY"};
  const inventory=Array.isArray(state.inventory)?state.inventory:[],itemVerb=/使用|食用|進食|吃|喝|飲用|服用|展示|出示|交給|交出|贈送|裝備|穿上|卸下|脫下|use|eat|drink|show|give|equip|unequip/i;
  if(itemVerb.test(q)&&!inventory.some(x=>x?.name&&q.includes(x.name)))return {verdict:"BLOCK",reason:"背包中找不到你指定的物品。",requirements:["需要先擁有並明確指定該物品"],source:"ENGINE_AUTHORITY"};
+ if(isCastRequest(state,q)&&!knownSpellNamed(state,q)&&!/學習|学习|研究|請教|请教|詢問|询问|learn|study|ask/i.test(q))return {verdict:"BLOCK",reason:unlearnedSpellText(state,q),requirements:[],source:"ENGINE_AUTHORITY"};
  if(/飛上天空|直接飛行|瞬間移動|傳送到|teleport|fly into the sky/i.test(q)){
   const spells=state.player?.magic?.knownSpells||[],supported=spells.some(s=>/飛|傳送|移動|teleport|flight/i.test(String(s?.name||"")+" "+String(s?.effect||"")));
   if(!supported)return {verdict:"BLOCK",reason:"你還沒有學會能支援這種超常移動的能力。",requirements:["需要相應能力、魔法或工具"],source:"ENGINE_AUTHORITY"}
@@ -158,6 +160,7 @@ export function performAction(state,action="free",customText="",assessment=null)
  }
  const label=assessment?.verdict==="ADJUST"&&proposedLabel?proposedLabel:originalLabel,npcInteraction=markLocalNpcInteraction(state,label,assessment);
  const info=deterministicInfoAction(state,label);if(info){state.narrative=info.text;state.events.push({id:id(),type:"PLAYER_UTILITY_ACTION",visibility:"PLAYER_KNOWN",utilityKind:info.kind,customText:label,day:state.world.state.day,at:Date.now()});return {deterministic:true,roll:null,text:info.text,minutes:0,actionKind:"GENERAL",check:null,training:null,ruleEffects:{utility:info,npcInteraction,engineFeasibility}}}
+ const questAnswer=explicitMutationCommand(label)?typedQuestResponse(state,label,npc=>isNpcPresent(state,npc)):null;if(questAnswer){const text=questAnswer.ok?questAnswer.text:questAnswer.reason==="QUEST_NOT_OPEN"?`「${questAnswer.quest?.title||""}」目前不是可以${questAnswer.action==="DECLINE"?"婉拒":"接下"}的委託。`:`這裡沒有人向你提出可以${questAnswer.action==="DECLINE"?"婉拒":"接下"}的委託。`,minutes=questAnswer.ok?5:0;if(minutes){advanceTime(state,minutes);tickSurvival(state,minutes,{kind:"SOCIAL"})}state.narrative=text;state.events.push({id:id(),type:"PLAYER_QUEST_RESPONSE",visibility:"PLAYER_KNOWN",customText:label,questId:questAnswer.quest?.id||null,response:questAnswer.action,ok:questAnswer.ok===true,day:state.world.state.day,at:Date.now()});const questProgress=questAnswer.ok?evaluateQuestState(state):null;return {deterministic:Boolean(questAnswer.ok),blocked:!questAnswer.ok,roll:null,text,minutes,actionKind:"SOCIAL",check:null,training:null,ruleEffects:{quest:questAnswer,questProgress,npcInteraction,engineFeasibility}}}
  const baseProfile=actionProfile(label),assessedKind=["OBSERVE","SOCIAL","TRAVEL","RISKY","GENERAL"].includes(String(assessment?.kind||"").toUpperCase())?String(assessment.kind).toUpperCase():baseProfile.kind;
  const namedMinutes=baseProfile.rest?null:parseDurationMinutes(label),profile={...baseProfile,kind:baseProfile.kind==="RISKY"?"RISKY":assessedKind,...(namedMinutes?{minutes:Math.max(1,Math.min(720,namedMinutes))}:{})},mutationFastPath=explicitMutationCommand(label),directItem=mutationFastPath?resolveItemAction(state,label,{success:true}):null;
  if(directItem?.handled){
@@ -187,7 +190,7 @@ export function performAction(state,action="free",customText="",assessment=null)
  const survival=tickSurvival(state,effectiveMinutes,{kind:profile.kind,rest:restGranted});if(restGranted)recoverMagic(state,Math.max(8,Math.round(effectiveMinutes/20)));
  const consequence=commitResolutionConsequences(state,resolution,{kind:profile.kind});
  const culture=applyCultureAction(state,label,roll),magic=resolveMagicAction(state,label,roll),talent=resolveTalentAction(state,label),dungeon=exploreDungeon(state,label,roll);
- const baseText=localNarrative(state,label,roll,profile,{npcRelationship}),text=[baseText,improvised.applied?improvised.summary:"",travelMitigation.applied?travelMitigation.summary:""].filter(Boolean).join("\n");
+ const baseText=localNarrative(state,label,roll,profile,{npcRelationship}),text=[baseText,magic?.event?.summary||"",improvised.applied?improvised.summary:"",travelMitigation.applied?travelMitigation.summary:""].filter(Boolean).join("\n");
  state.narrative=text;
  state.events.push({id:id(),type:"PLAYER_ACTION",visibility:"PLAYER_KNOWN",action:"free",customText:label,originalAction:originalLabel,actionAssessment:assessment?{verdict:assessment.verdict,kind:assessment.kind,reason:assessment.reason,confidence:assessment.confidence}:null,actionKind:profile.kind,roll,resolutionTier:resolution.tier,...(consequence.summary?{summary:consequence.summary,consequenceSummary:consequence.promptSummary,consequences:consequence.changes}:{}),day:state.world.state.day,time:`${String(state.world.state.clock.hour).padStart(2,"0")}:${String(state.world.state.clock.minute).padStart(2,"0")}`,minutes:effectiveMinutes,at:Date.now()});
  primeStallBreaker(state);
