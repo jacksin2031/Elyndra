@@ -4,6 +4,7 @@
 // sentences joined together, or lines joined with "\n", still translate.
 const R=(re,en,ja)=>({re,en,ja});
 const RULES=[
+ R(/^你還沒解決的開場異常明顯惡化了，局勢不再給你慢慢觀察的餘地。$/u,"The opening anomaly you left unresolved has clearly worsened; the situation no longer gives you time to just watch.","放置していた冒頭の異変がはっきりと悪化し、もう様子見を続ける余裕はありません。"),
  R(/^你在(.+?)完成了「(.+?)」，結果比預期更順利。$/u,'You completed "$2" at $1, and it went better than expected.',"$1で「$2」を達成し、予想以上に順調な結果になりました。"),
  R(/^你在(.+?)完成了「(.+?)」。眼前是否真的出現新線索，還要看你實際觀察到(?:甚麼|什麼)。$/u,'You completed "$2" at $1. Whether a new clue has really appeared depends on what you actually notice.',"$1で「$2」を達成しました。目の前に本当に新しい手掛かりが現れたかは、実際に何を観察できたかで決まります。"),
  R(/^你在(.+?)完成了「(.+?)」。$/u,'You completed "$2" at $1.',"$1で「$2」を達成しました。"),

@@ -13,7 +13,7 @@ export function hasTalent(state,talentId){return ownedIds(state).has(String(tale
 export function talentRuleDefinition(talentId){const rule=TALENT_RULES[String(talentId||"")];return rule?{...rule}:null}
 
 export function ensureTalentRuleRuntime(state){
- const p=state.player??(state.player={});p.talentRuntime??={version:2,uses:{}};p.talentRuntime.version=2;p.talentRuntime.uses??={};return p.talentRuntime
+ const p=state.player??(state.player={});p.talentRuntime??={version:2,uses:{}};p.talentRuntime.version=2;p.talentRuntime.uses??={};const today=dayKey(state);for(const [key,use] of Object.entries(p.talentRuntime.uses))if(Number(use?.day)<today)delete p.talentRuntime.uses[key];return p.talentRuntime
 }
 function worldKey(state){return String(state?.world?.id||"world")}
 function dayKey(state){return Math.max(1,Math.round(Number(state?.world?.state?.day)||1))}

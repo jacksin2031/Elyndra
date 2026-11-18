@@ -308,6 +308,8 @@ export function visibleTranslationPayload(state,locale=loadLocale()){
  for(const key of ["label","background","worldKnowledgeBoundary","legalStatus","languagePolicy","knowledgePolicy","openingBias"])add(state.player?.origin?.[key]);for(const npc of registry.npcs||[]){if(npc?.known===true){add(npc.name);add(npc.role);add(npc.description)}}
  for(const loc of registry.locations||[]){if(loc?.known===true){add(loc.name);add(loc.description)}}
  for(const item of state.inventory||[]){add(item.name);add(item.description)}
+ const combat=state.combat?.active?state.combat:null;for(const c of combat?.combatants||[])add(c?.name);for(const x of combat?.encounter?.environment||combat?.environment||[])add(x?.name);for(const x of combat?.encounter?.objectives||combat?.objectives||[])add(x?.description)
+ const hereId=(registry.locations||[]).find(x=>x?.name===state.player?.location)?.id;for(const site of state.world?.dungeons?.sites||[])if(hereId&&site?.locationId===hereId)for(const r of site.rooms||[])if(r?.visited||r?.id===site.currentRoomId||Number(r?.depth)===0){add(r.name);add(String(r.name||"").split(" · ").pop())}
  const noteRows=Array.isArray(state.notes)?state.notes:(Array.isArray(state.notes?.entries)?state.notes.entries:[]);for(const note of noteRows){add(note?.title);add(note?.text||note?.content)}
  const id=normalizeLocale(locale),loc=ensureWorldLocale(state,id);return {sourceLocale:loc.sourceLocale,targetLocale:id,strings:rows.slice(0,220),volatileStrings:volatile.slice(0,80)}
 }

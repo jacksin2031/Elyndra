@@ -9,7 +9,8 @@ import {commitNpcInsightTalent,planNpcInsightTalent} from "./talent-rules.js?v=6
 const clean=(v,max=320)=>typeof v==="string"?v.trim().slice(0,max):"";
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number(n)||0));
 const REQUEST=/請你|拜託|讓我|允許|准許|給我|告訴我|帶我|幫我|協助我|跟我走|加入我|放我|借我|賣我|show me|tell me|give me|help me|allow me|let me|join me|come with me/i;
-const INTIMIDATE=/威脅|恐嚇|不然|否則|後果|後悔|你會後悔|別逼我|不讓.+(?:就|便|的話)|殺了你|揍你|摧毀|intimidat|threat|or else|you(?:'|’)ll regret/i;
+// 「不然／否則／後果／摧毀」在日常對話很常見（要不然我們走另一條路、一起摧毀魔王），只有指向對方的威脅才算恐嚇。
+const INTIMIDATE=/威脅|恐嚇|(?:不然|否則)[^。！？!?]{0,10}(?:你會|你就|你將|讓你|殺|揍|死|好看|後悔|不客氣|別怪我)|(?:承擔|自負|嘗到|嚐到|付出)[^。！？!?]{0,4}後果|後果自負|後悔|你會後悔|別逼我|不讓.+(?:就|便|的話)|殺了你|揍你|摧毀你|毀了你|intimidat|threat|or else|you(?:'|’)ll regret/i;
 const DECEIVE=/我騙|我說謊|假稱|謊稱|冒充|假裝自己|欺騙|deceiv|\blie\b|pretend to be/i;
 const BARGAIN=/交換|交易|報酬|付你|給你錢|條件|成交|討價還價|bargain|offer you|pay you|trade|deal/i;
 const PERSUADE=/說服|勸說|勸他|懇求|談判|協商|persuad|convince|plead|negotiate/i;

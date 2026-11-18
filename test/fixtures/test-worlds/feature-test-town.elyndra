@@ -1,0 +1,6472 @@
+{
+ "format": "elyndra-save",
+ "formatVersion": 12,
+ "exportedAt": "2026-10-16T00:00:00.000Z",
+ "state": {
+  "formatVersion": 12,
+  "world": {
+   "id": "1709c359-5232-45c1-8654-326302f7f69b",
+   "name": "試煉之境",
+   "seed": {
+    "playerName": "測試者",
+    "worldviewMode": "style",
+    "genre": "王道奇幻",
+    "scale": "中型",
+    "danger": 3,
+    "magic": 4,
+    "politics": 4,
+    "playHours": 15,
+    "prompt": "起源：穿越；定位：普通人\n文明6/10、科技4/10、魔法8/10、文明數4、種族4、語言5、政治統一4/10、宗教6/10、資源6/10、危險6/10、生存4/10、戰爭=TENSION、未知區域55%\n世界骨架=AUTO、路網=NORMAL、歷史深度=ESTABLISHED、波動=DYNAMIC、古代強權=1、遊牧勢力=0、獨立機構=2、失落文明=1、謎團=STANDARD、危機=STANDARD、玩家中心性=LOW",
+    "worldCreationSeed": "elyndra-feature-test-world-v1",
+    "blueprintProfile": {
+     "version": 1,
+     "origin": {
+      "type": "crossing",
+      "source": "USER",
+      "knowledgePolicy": "EARTH_ONLY",
+      "languagePolicy": "UNKNOWN",
+      "narrativeIdentity": {
+       "coreTension": "DISPLACEMENT",
+       "requiredSignals": [
+        "OUTSIDER_COGNITIVE_DISCONTINUITY"
+       ],
+       "forbiddenSignals": [
+        "UNEARNED_LOCAL_KNOWLEDGE",
+        "INSTANT_BELONGING"
+       ],
+       "proseContract": {
+        "mustShow": "從已知環境斷裂到陌生環境；第一幕用感官、限制或實際摩擦呈現玩家仍以外來者認知世界",
+        "mustAvoid": "直接解說世界真相、讓玩家立即熟悉地方文化或無代價融入當地"
+       }
+      }
+     },
+     "playerRole": {
+      "type": "ordinary",
+      "source": "USER"
+     },
+     "difficulty": {
+      "value": "normal",
+      "source": "USER"
+     },
+     "civilizationLevel": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "technologyLevel": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "magicLevel": {
+      "value": 8,
+      "source": "STYLE",
+      "locked": false
+     },
+     "civilizationCount": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "speciesCount": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "languageCount": {
+      "value": 5,
+      "source": "STYLE",
+      "locked": false
+     },
+     "politicalUnity": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "religionInfluence": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "resourceAbundance": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "worldDanger": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "warState": {
+      "value": "TENSION",
+      "source": "STYLE",
+      "locked": false
+     },
+     "unknownRatio": {
+      "value": 55,
+      "source": "STYLE",
+      "locked": false
+     },
+     "survivalIntensity": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "genesis": {
+      "worldShape": "AUTO",
+      "routeDensity": "NORMAL",
+      "historicalDepth": "ESTABLISHED",
+      "volatility": "DYNAMIC",
+      "ancientPowers": 1,
+      "nomadicPowers": 0,
+      "independentInstitutions": 2,
+      "lostCivilizations": 1,
+      "mysteryDensity": "STANDARD",
+      "crisisIntensity": "STANDARD",
+      "playerCentrality": "LOW"
+     },
+     "languageDifficulty": {
+      "value": "STANDARD",
+      "source": "USER"
+     },
+     "survivalRules": {
+      "hunger": true,
+      "fatigue": true,
+      "statusEffects": true,
+      "hpFloor": 0,
+      "injuryRecovery": "STANDARD",
+      "carryWeight": "STANDARD",
+      "environment": "STANDARD",
+      "permadeath": false
+     },
+     "mustExist": [],
+     "mayExist": [],
+     "forbidden": [],
+     "storyTendencies": [],
+     "inspiration": "",
+     "customStyleDescription": "",
+     "targetPlayHours": 15
+    },
+    "creationV2": {
+     "schemaVersion": 2,
+     "draft": {
+      "schemaVersion": 2,
+      "masterSeed": "elyndra-feature-test-world-v1",
+      "basic": {
+       "worldStyle": {
+        "mode": "fixed",
+        "value": "王道奇幻",
+        "locked": false
+       },
+       "worldScale": {
+        "mode": "fixed",
+        "value": "中型",
+        "locked": false
+       },
+       "targetPlayHours": 15,
+       "difficulty": "normal",
+       "customStyleDescription": ""
+      },
+      "advanced": {
+       "civilizationLevel": {
+        "mode": "style",
+        "value": 5,
+        "locked": false
+       },
+       "technologyLevel": {
+        "mode": "style",
+        "value": 4,
+        "locked": false
+       },
+       "magicLevel": {
+        "mode": "style",
+        "value": 7,
+        "locked": false
+       },
+       "civilizationCount": {
+        "mode": "style",
+        "value": 4,
+        "locked": false
+       },
+       "speciesCount": {
+        "mode": "style",
+        "value": 4,
+        "locked": false
+       },
+       "languageCount": {
+        "mode": "style",
+        "value": 5,
+        "locked": false
+       },
+       "politicalUnity": {
+        "mode": "style",
+        "value": 4,
+        "locked": false
+       },
+       "religionInfluence": {
+        "mode": "style",
+        "value": 5,
+        "locked": false
+       },
+       "resourceAbundance": {
+        "mode": "style",
+        "value": 5,
+        "locked": false
+       },
+       "worldDanger": {
+        "mode": "style",
+        "value": 5,
+        "locked": false
+       },
+       "warState": {
+        "mode": "style",
+        "value": "TENSION",
+        "locked": false
+       },
+       "unknownRatio": {
+        "mode": "style",
+        "value": 60,
+        "locked": false
+       },
+       "survivalIntensity": {
+        "mode": "style",
+        "value": 5,
+        "locked": false
+       }
+      },
+      "genesis": {
+       "worldShape": "AUTO",
+       "routeDensity": "NORMAL",
+       "historicalDepth": "ESTABLISHED",
+       "worldVolatility": "DYNAMIC",
+       "ancientPowerCount": 1,
+       "nomadicPowerCount": 0,
+       "independentInstitutionCount": 2,
+       "lostCivilizationCount": 1,
+       "mysteryDensity": "STANDARD",
+       "crisisIntensity": "STANDARD",
+       "playerCentrality": "LOW"
+      },
+      "player": {
+       "name": "測試者",
+       "origin": {
+        "type": "crossing",
+        "custom": ""
+       },
+       "role": {
+        "type": "ordinary",
+        "custom": ""
+       }
+      },
+      "customWorldDescription": "",
+      "storyPreferences": [],
+      "rules": {
+       "required": [],
+       "allowed": [],
+       "forbidden": []
+      }
+     },
+     "blueprint": {
+      "schemaVersion": 2,
+      "masterSeed": "elyndra-feature-test-world-v1",
+      "style": {
+       "value": "王道奇幻",
+       "source": "USER",
+       "locked": false
+      },
+      "scale": {
+       "value": "中型",
+       "source": "USER",
+       "locked": false
+      },
+      "targetPlayHours": 15,
+      "difficulty": "normal",
+      "customStyleDescription": "",
+      "advanced": {
+       "civilizationLevel": {
+        "value": 6,
+        "source": "STYLE",
+        "locked": false
+       },
+       "technologyLevel": {
+        "value": 4,
+        "source": "STYLE",
+        "locked": false
+       },
+       "magicLevel": {
+        "value": 8,
+        "source": "STYLE",
+        "locked": false
+       },
+       "civilizationCount": {
+        "value": 4,
+        "source": "STYLE",
+        "locked": false
+       },
+       "speciesCount": {
+        "value": 4,
+        "source": "STYLE",
+        "locked": false
+       },
+       "languageCount": {
+        "value": 5,
+        "source": "STYLE",
+        "locked": false
+       },
+       "politicalUnity": {
+        "value": 4,
+        "source": "STYLE",
+        "locked": false
+       },
+       "religionInfluence": {
+        "value": 6,
+        "source": "STYLE",
+        "locked": false
+       },
+       "resourceAbundance": {
+        "value": 6,
+        "source": "STYLE",
+        "locked": false
+       },
+       "worldDanger": {
+        "value": 6,
+        "source": "STYLE",
+        "locked": false
+       },
+       "warState": {
+        "value": "TENSION",
+        "source": "STYLE",
+        "locked": false
+       },
+       "unknownRatio": {
+        "value": 55,
+        "source": "STYLE",
+        "locked": false
+       },
+       "survivalIntensity": {
+        "value": 4,
+        "source": "STYLE",
+        "locked": false
+       }
+      },
+      "genesis": {
+       "worldShape": "AUTO",
+       "routeDensity": "NORMAL",
+       "historicalDepth": "ESTABLISHED",
+       "volatility": "DYNAMIC",
+       "ancientPowers": 1,
+       "nomadicPowers": 0,
+       "independentInstitutions": 2,
+       "lostCivilizations": 1,
+       "mysteryDensity": "STANDARD",
+       "crisisIntensity": "STANDARD",
+       "playerCentrality": "LOW"
+      },
+      "player": {
+       "name": "測試者",
+       "origin": {
+        "type": "crossing",
+        "custom": ""
+       },
+       "role": {
+        "type": "ordinary",
+        "custom": ""
+       }
+      },
+      "customWorldDescription": "",
+      "storyPreferences": [],
+      "rules": {
+       "required": [],
+       "allowed": [],
+       "forbidden": []
+      }
+     },
+     "blueprintProfile": {
+      "version": 1,
+      "origin": {
+       "type": "crossing",
+       "source": "USER",
+       "knowledgePolicy": "EARTH_ONLY",
+       "languagePolicy": "UNKNOWN",
+       "narrativeIdentity": {
+        "coreTension": "DISPLACEMENT",
+        "requiredSignals": [
+         "OUTSIDER_COGNITIVE_DISCONTINUITY"
+        ],
+        "forbiddenSignals": [
+         "UNEARNED_LOCAL_KNOWLEDGE",
+         "INSTANT_BELONGING"
+        ],
+        "proseContract": {
+         "mustShow": "從已知環境斷裂到陌生環境；第一幕用感官、限制或實際摩擦呈現玩家仍以外來者認知世界",
+         "mustAvoid": "直接解說世界真相、讓玩家立即熟悉地方文化或無代價融入當地"
+        }
+       }
+      },
+      "playerRole": {
+       "type": "ordinary",
+       "source": "USER"
+      },
+      "difficulty": {
+       "value": "normal",
+       "source": "USER"
+      },
+      "civilizationLevel": {
+       "value": 6,
+       "source": "STYLE",
+       "locked": false
+      },
+      "technologyLevel": {
+       "value": 4,
+       "source": "STYLE",
+       "locked": false
+      },
+      "magicLevel": {
+       "value": 8,
+       "source": "STYLE",
+       "locked": false
+      },
+      "civilizationCount": {
+       "value": 4,
+       "source": "STYLE",
+       "locked": false
+      },
+      "speciesCount": {
+       "value": 4,
+       "source": "STYLE",
+       "locked": false
+      },
+      "languageCount": {
+       "value": 5,
+       "source": "STYLE",
+       "locked": false
+      },
+      "politicalUnity": {
+       "value": 4,
+       "source": "STYLE",
+       "locked": false
+      },
+      "religionInfluence": {
+       "value": 6,
+       "source": "STYLE",
+       "locked": false
+      },
+      "resourceAbundance": {
+       "value": 6,
+       "source": "STYLE",
+       "locked": false
+      },
+      "worldDanger": {
+       "value": 6,
+       "source": "STYLE",
+       "locked": false
+      },
+      "warState": {
+       "value": "TENSION",
+       "source": "STYLE",
+       "locked": false
+      },
+      "unknownRatio": {
+       "value": 55,
+       "source": "STYLE",
+       "locked": false
+      },
+      "survivalIntensity": {
+       "value": 4,
+       "source": "STYLE",
+       "locked": false
+      },
+      "genesis": {
+       "worldShape": "AUTO",
+       "routeDensity": "NORMAL",
+       "historicalDepth": "ESTABLISHED",
+       "volatility": "DYNAMIC",
+       "ancientPowers": 1,
+       "nomadicPowers": 0,
+       "independentInstitutions": 2,
+       "lostCivilizations": 1,
+       "mysteryDensity": "STANDARD",
+       "crisisIntensity": "STANDARD",
+       "playerCentrality": "LOW"
+      },
+      "languageDifficulty": {
+       "value": "STANDARD",
+       "source": "USER"
+      },
+      "survivalRules": {
+       "hunger": true,
+       "fatigue": true,
+       "statusEffects": true,
+       "hpFloor": 0,
+       "injuryRecovery": "STANDARD",
+       "carryWeight": "STANDARD",
+       "environment": "STANDARD",
+       "permadeath": false
+      },
+      "mustExist": [],
+      "mayExist": [],
+      "forbidden": [],
+      "storyTendencies": [],
+      "inspiration": "",
+      "customStyleDescription": "",
+      "targetPlayHours": 15
+     },
+     "constitution": {
+      "version": 2,
+      "hardRules": [
+       {
+        "id": "WC2-CIVILIZATION_COUNT",
+        "kind": "COUNT_REQUIREMENT",
+        "target": "CIVILIZATION",
+        "minimum": 4,
+        "text": "主要文明／部落至少 4 個"
+       },
+       {
+        "id": "WC2-SPECIES_COUNT",
+        "kind": "COUNT_REQUIREMENT",
+        "target": "SPECIES",
+        "minimum": 4,
+        "text": "智慧種族至少 4 個"
+       },
+       {
+        "id": "WC2-LANGUAGE_COUNT",
+        "kind": "COUNT_REQUIREMENT",
+        "target": "LANGUAGE",
+        "minimum": 5,
+        "text": "語言至少 5 個"
+       },
+       {
+        "id": "WC2-DIFFICULTY",
+        "kind": "DIFFICULTY",
+        "text": "難度規則：普通"
+       },
+       {
+        "id": "WC2-ORIGIN",
+        "kind": "ORIGIN",
+        "text": "玩家起源：穿越"
+       }
+      ],
+      "softRules": []
+     },
+     "difficultyRules": {
+      "id": "normal",
+      "label": "普通",
+      "hunger": true,
+      "fatigue": true,
+      "statusEffects": true,
+      "hpFloor": 0,
+      "savePolicy": "FREE",
+      "languageBarrier": "STANDARD",
+      "injuryRecovery": "STANDARD",
+      "carryWeight": "STANDARD",
+      "environment": "STANDARD",
+      "permadeath": false
+     },
+     "originProfile": {
+      "id": "WC2_CROSSING",
+      "label": "穿越",
+      "era": "contemporary",
+      "originWorld": "Earth",
+      "background": "穿越起源；具體身份、開局位置與因果由 World Compiler 依 World Constitution 建立。",
+      "commonKnowledge": [
+       "保留現代地球的一般生活、衛生與基礎科學常識。",
+       "現代常識不等於異世界 Canon。"
+      ],
+      "defaultValues": [],
+      "initialAssumptions": [
+       "合法身份：NONE",
+       "語言起點：UNKNOWN",
+       "知識邊界：EARTH_ONLY"
+      ],
+      "worldKnowledgeBoundary": "World Creation 2.0 origin policy=EARTH_ONLY; 不得把 hidden/director truth 當成玩家已知資訊。",
+      "legalStatus": "NONE",
+      "languagePolicy": "UNKNOWN",
+      "knowledgePolicy": "EARTH_ONLY",
+      "openingBias": "ARRIVAL_ANOMALY",
+      "narrativeIdentity": {
+       "coreTension": "DISPLACEMENT",
+       "requiredSignals": [
+        "OUTSIDER_COGNITIVE_DISCONTINUITY"
+       ],
+       "forbiddenSignals": [
+        "UNEARNED_LOCAL_KNOWLEDGE",
+        "INSTANT_BELONGING"
+       ],
+       "proseContract": {
+        "mustShow": "從已知環境斷裂到陌生環境；第一幕用感官、限制或實際摩擦呈現玩家仍以外來者認知世界",
+        "mustAvoid": "直接解說世界真相、讓玩家立即熟悉地方文化或無代價融入當地"
+       }
+      }
+     },
+     "role": {
+      "id": "ordinary",
+      "label": "普通人",
+      "custom": "",
+      "bias": {
+       "heroicOpportunity": 1,
+       "factionAttention": 1,
+       "highRiskExposure": 1
+      }
+     },
+     "contract": null
+    }
+   },
+   "seedContract": {
+    "worldviewMode": "style",
+    "genre": "王道奇幻",
+    "theme": "燈塔熄滅後的沿海冒險",
+    "scale": "中型",
+    "danger": 3,
+    "magic": 4,
+    "politics": 4,
+    "prompt": "起源：穿越；定位：普通人\n文明6/10、科技4/10、魔法8/10、文明數4、種族4、語言5、政治統一4/10、宗教6/10、資源6/10、危險6/10、生存4/10、戰爭=TENSION、未知區域55%\n世界骨架=AUTO、路網=NORMAL、歷史深度=ESTABLISHED、波動=DYNAMIC、古代強權=1、遊牧勢力=0、獨立機構=2、失落文明=1、謎團=STANDARD、危機=STANDARD、玩家中心性=LOW",
+    "targetPlayHours": 15,
+    "styleFoundation": "以可探索的大陸、城鎮與未知區域構成的冒險世界；文明與荒野並存，超自然力量普遍但有規則與代價。",
+    "blueprintProfile": {
+     "version": 1,
+     "origin": {
+      "type": "crossing",
+      "source": "USER",
+      "knowledgePolicy": "EARTH_ONLY",
+      "languagePolicy": "UNKNOWN",
+      "narrativeIdentity": {
+       "coreTension": "DISPLACEMENT",
+       "requiredSignals": [
+        "OUTSIDER_COGNITIVE_DISCONTINUITY"
+       ],
+       "forbiddenSignals": [
+        "UNEARNED_LOCAL_KNOWLEDGE",
+        "INSTANT_BELONGING"
+       ],
+       "proseContract": {
+        "mustShow": "從已知環境斷裂到陌生環境；第一幕用感官、限制或實際摩擦呈現玩家仍以外來者認知世界",
+        "mustAvoid": "直接解說世界真相、讓玩家立即熟悉地方文化或無代價融入當地"
+       }
+      }
+     },
+     "playerRole": {
+      "type": "ordinary",
+      "source": "USER"
+     },
+     "difficulty": {
+      "value": "normal",
+      "source": "USER"
+     },
+     "civilizationLevel": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "technologyLevel": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "magicLevel": {
+      "value": 8,
+      "source": "STYLE",
+      "locked": false
+     },
+     "civilizationCount": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "speciesCount": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "languageCount": {
+      "value": 5,
+      "source": "STYLE",
+      "locked": false
+     },
+     "politicalUnity": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "religionInfluence": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "resourceAbundance": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "worldDanger": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "warState": {
+      "value": "TENSION",
+      "source": "STYLE",
+      "locked": false
+     },
+     "unknownRatio": {
+      "value": 55,
+      "source": "STYLE",
+      "locked": false
+     },
+     "survivalIntensity": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "genesis": {
+      "worldShape": "AUTO",
+      "routeDensity": "NORMAL",
+      "historicalDepth": "ESTABLISHED",
+      "volatility": "DYNAMIC",
+      "ancientPowers": 1,
+      "nomadicPowers": 0,
+      "independentInstitutions": 2,
+      "lostCivilizations": 1,
+      "mysteryDensity": "STANDARD",
+      "crisisIntensity": "STANDARD",
+      "playerCentrality": "LOW"
+     },
+     "languageDifficulty": {
+      "value": "STANDARD",
+      "source": "USER"
+     },
+     "survivalRules": {
+      "hunger": true,
+      "fatigue": true,
+      "statusEffects": true,
+      "hpFloor": 0,
+      "injuryRecovery": "STANDARD",
+      "carryWeight": "STANDARD",
+      "environment": "STANDARD",
+      "permadeath": false
+     },
+     "mustExist": [],
+     "mayExist": [],
+     "forbidden": [],
+     "storyTendencies": [],
+     "inspiration": "",
+     "customStyleDescription": "",
+     "targetPlayHours": 15
+    }
+   },
+   "seedCompliance": {
+    "genre": {
+     "value": "王道奇幻",
+     "evidence": "世界以「王道奇幻」作為整體風格基礎。"
+    },
+    "theme": {
+     "value": "燈塔熄滅後的沿海冒險",
+     "evidence": "世界核心主題由測試資料固定為「燈塔熄滅後的沿海冒險」。"
+    },
+    "scale": {
+     "value": "中型",
+     "evidence": "世界採用「中型」規模並保留 lazy generation 空間。"
+    },
+    "danger": {
+     "value": 3,
+     "evidence": "危險度採用 3/5 並影響生存壓力與事件風險。"
+    },
+    "magic": {
+     "value": 4,
+     "evidence": "魔法普及度採用 4/5 並影響社會與施法規則。"
+    },
+    "politics": {
+     "value": 4,
+     "evidence": "政治複雜度採用 4/5 並影響勢力與利益關係。"
+    },
+    "prompt": {
+     "value": "起源：穿越；定位：普通人\n文明6/10、科技4/10、魔法8/10、文明數4、種族4、語言5、政治統一4/10、宗教6/10、資源6/10、危險6/10、生存4/10、戰爭=TENSION、未知區域55%\n世界骨架=AUTO、路網=NORMAL、歷史深度=ESTABLISHED、波動=DYNAMIC、古代強權=1、遊牧勢力=0、獨立機構=2、失落文明=1、謎團=STANDARD、危機=STANDARD、玩家中心性=LOW",
+     "evidence": "玩家自訂要求被視為不可忽略的世界生成條件。"
+    }
+   },
+   "timelinePacing": {
+    "targetPlayHours": 15,
+    "majorEventCount": 6,
+    "horizonDays": 10,
+    "averageGapDays": 1,
+    "phases": {
+     "early": {
+      "fromDay": 2,
+      "toDay": 4
+     },
+     "middle": {
+      "fromDay": 4,
+      "toDay": 8
+     },
+     "late": {
+      "fromDay": 7,
+      "toDay": 10
+     }
+    }
+   },
+   "timeline": [
+    {
+     "id": "TL-1-1983304736",
+     "title": "哥布林劫掠商隊",
+     "category": "WORLD_EVENT",
+     "earliestDay": 2,
+     "latestDay": 4,
+     "triggerDay": 2,
+     "baseTriggerDay": 2,
+     "impactOffsetDays": 0,
+     "intensityModifier": 0,
+     "impactHistory": [],
+     "directorTruth": "「哥布林劫掠商隊」背後由遺跡迴響的擴散推動。",
+     "observableEffect": "鎮上的人開始談論「哥布林劫掠商隊」的徵兆。",
+     "pressure": 2,
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 10,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "links": {
+      "historyRefs": [],
+      "locationRefs": []
+     },
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "status": "SCHEDULED",
+     "triggeredDay": null
+    },
+    {
+     "id": "TL-2-222613641",
+     "title": "遺跡封印鬆動",
+     "category": "WORLD_EVENT",
+     "earliestDay": 4,
+     "latestDay": 6,
+     "triggerDay": 4,
+     "baseTriggerDay": 4,
+     "impactOffsetDays": 0,
+     "intensityModifier": 0,
+     "impactHistory": [],
+     "directorTruth": "「遺跡封印鬆動」背後由遺跡迴響的擴散推動。",
+     "observableEffect": "鎮上的人開始談論「遺跡封印鬆動」的徵兆。",
+     "pressure": 3,
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 15,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "links": {
+      "historyRefs": [],
+      "locationRefs": []
+     },
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "status": "SCHEDULED",
+     "triggeredDay": null
+    },
+    {
+     "id": "TL-3-2042290510",
+     "title": "鹽價暴漲",
+     "category": "WORLD_EVENT",
+     "earliestDay": 5,
+     "latestDay": 7,
+     "triggerDay": 6,
+     "baseTriggerDay": 6,
+     "impactOffsetDays": 0,
+     "intensityModifier": 0,
+     "impactHistory": [],
+     "directorTruth": "「鹽價暴漲」背後由遺跡迴響的擴散推動。",
+     "observableEffect": "鎮上的人開始談論「鹽價暴漲」的徵兆。",
+     "pressure": 4,
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 20,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "links": {
+      "historyRefs": [],
+      "locationRefs": []
+     },
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "status": "SCHEDULED",
+     "triggeredDay": null
+    },
+    {
+     "id": "TL-4-165981800",
+     "title": "守望內部分裂",
+     "category": "WORLD_EVENT",
+     "earliestDay": 7,
+     "latestDay": 9,
+     "triggerDay": 8,
+     "baseTriggerDay": 8,
+     "impactOffsetDays": 0,
+     "intensityModifier": 0,
+     "impactHistory": [],
+     "directorTruth": "「守望內部分裂」背後由遺跡迴響的擴散推動。",
+     "observableEffect": "鎮上的人開始談論「守望內部分裂」的徵兆。",
+     "pressure": 5,
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 25,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "links": {
+      "historyRefs": [],
+      "locationRefs": []
+     },
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "status": "SCHEDULED",
+     "triggeredDay": null
+    },
+    {
+     "id": "TL-5-965912553",
+     "title": "魔力潮大爆發",
+     "category": "WORLD_EVENT",
+     "earliestDay": 8,
+     "latestDay": 10,
+     "triggerDay": 8,
+     "baseTriggerDay": 8,
+     "impactOffsetDays": 0,
+     "intensityModifier": 0,
+     "impactHistory": [],
+     "directorTruth": "「魔力潮大爆發」背後由遺跡迴響的擴散推動。",
+     "observableEffect": "鎮上的人開始談論「魔力潮大爆發」的徵兆。",
+     "pressure": 6,
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 30,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "links": {
+      "historyRefs": [],
+      "locationRefs": []
+     },
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "status": "SCHEDULED",
+     "triggeredDay": null
+    },
+    {
+     "id": "TL-6-199405759",
+     "title": "燈塔重新點亮",
+     "category": "WORLD_EVENT",
+     "earliestDay": 10,
+     "latestDay": 10,
+     "triggerDay": 10,
+     "baseTriggerDay": 10,
+     "impactOffsetDays": 0,
+     "intensityModifier": 0,
+     "impactHistory": [],
+     "directorTruth": "「燈塔重新點亮」背後由遺跡迴響的擴散推動。",
+     "observableEffect": "鎮上的人開始談論「燈塔重新點亮」的徵兆。",
+     "pressure": 7,
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 35,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "links": {
+      "historyRefs": [],
+      "locationRefs": []
+     },
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "status": "SCHEDULED",
+     "triggeredDay": null
+    }
+   ],
+   "history": [
+    {
+     "id": "HIST-1",
+     "order": 1,
+     "era": "燈塔紀1",
+     "title": "古王國統一",
+     "category": "歷史",
+     "summary": "王國以魔力燈塔統一沿海諸城",
+     "causes": [
+      "燈塔網路的興衰"
+     ],
+     "legacies": [
+      "燈塔網路仍是現在道路與市集的骨架"
+     ],
+     "regions": [
+      "潮聲海岸"
+     ],
+     "factions": [],
+     "discoverKeywords": [
+      "古王國統"
+     ],
+     "canonical": true,
+     "mutable": false
+    },
+    {
+     "id": "HIST-2",
+     "order": 2,
+     "era": "燈塔紀2",
+     "title": "燈塔熄滅之夜",
+     "category": "歷史",
+     "summary": "一夜之間七座燈塔同時熄滅",
+     "causes": [
+      "燈塔網路的興衰"
+     ],
+     "legacies": [
+      "沿海城邦失去聯繫，各自武裝"
+     ],
+     "regions": [
+      "潮聲海岸"
+     ],
+     "factions": [],
+     "discoverKeywords": [
+      "燈塔熄滅"
+     ],
+     "canonical": true,
+     "mutable": false
+    },
+    {
+     "id": "HIST-3",
+     "order": 3,
+     "era": "燈塔紀3",
+     "title": "迴響遺跡封印",
+     "category": "歷史",
+     "summary": "法師團把失控的迴響封進地下神殿",
+     "causes": [
+      "燈塔網路的興衰"
+     ],
+     "legacies": [
+      "遺跡至今禁止平民進入"
+     ],
+     "regions": [
+      "潮聲海岸"
+     ],
+     "factions": [],
+     "discoverKeywords": [
+      "迴響遺跡"
+     ],
+     "canonical": true,
+     "mutable": false
+    },
+    {
+     "id": "HIST-4",
+     "order": 4,
+     "era": "燈塔紀4",
+     "title": "灰燼守望成立",
+     "category": "歷史",
+     "summary": "倖存的衛兵組成灰燼守望維持治安",
+     "causes": [
+      "燈塔網路的興衰"
+     ],
+     "legacies": [
+      "守望成為試煉鎮實際的管理者"
+     ],
+     "regions": [
+      "潮聲海岸"
+     ],
+     "factions": [
+      "灰燼守望"
+     ],
+     "discoverKeywords": [
+      "灰燼守望"
+     ],
+     "canonical": true,
+     "mutable": false
+    },
+    {
+     "id": "HIST-5",
+     "order": 5,
+     "era": "燈塔紀5",
+     "title": "鹽路復通",
+     "category": "歷史",
+     "summary": "商隊重新打通沿海鹽路",
+     "causes": [
+      "燈塔網路的興衰"
+     ],
+     "legacies": [
+      "鹽與魔晶成為最主要的交易品"
+     ],
+     "regions": [
+      "潮聲海岸"
+     ],
+     "factions": [
+      "灰燼守望"
+     ],
+     "discoverKeywords": [
+      "鹽路復通"
+     ],
+     "canonical": true,
+     "mutable": false
+    }
+   ],
+   "calendar": {
+    "name": "潮汐曆",
+    "epochName": "燈塔紀",
+    "dayTerm": "日",
+    "cycleTerm": "潮",
+    "longCycleTerm": "紀",
+    "daysPerCycle": 10,
+    "cyclesPerLongCycle": 12,
+    "cycles": [
+     "初潮",
+     "滿潮",
+     "退潮"
+    ],
+    "periods": [
+     {
+      "name": "夜潮",
+      "fromMinute": 0,
+      "toMinute": 359
+     },
+     {
+      "name": "晨潮",
+      "fromMinute": 360,
+      "toMinute": 719
+     },
+     {
+      "name": "午潮",
+      "fromMinute": 720,
+      "toMinute": 1079
+     },
+     {
+      "name": "暮潮",
+      "fromMinute": 1080,
+      "toMinute": 1439
+     }
+    ]
+   },
+   "weather": {
+    "version": 1,
+    "currentId": "WTH-FOG",
+    "startedMinute": 0,
+    "nextChangeMinute": 90,
+    "locationKey": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+    "sequence": 1,
+    "history": [
+     {
+      "weatherId": "WTH-FOG",
+      "minute": 0,
+      "locationKey": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce"
+     }
+    ],
+    "legacyNeutral": false
+   },
+   "economy": {
+    "currencyExists": true,
+    "currencyName": "",
+    "currencySymbol": "",
+    "startingAmount": 0,
+    "questReward": 8,
+    "combatReward": 4,
+    "currencyModel": "REGIONAL_MULTI_CURRENCY",
+    "currencies": [
+     {
+      "id": "CUR-TIDE-SILVER",
+      "name": "潮銀",
+      "symbol": "銀",
+      "issuer": "灰燼守望",
+      "description": "刻著燈塔紋的銀幣"
+     },
+     {
+      "id": "CUR-SALT-SCRIP",
+      "name": "鹽券",
+      "symbol": "券",
+      "issuer": "潮銀商會",
+      "description": "蓋著商會印的紙券"
+     }
+    ],
+    "tradeModes": [
+     "mixed",
+     "barter"
+    ],
+    "reconciledAt": 1795025502030
+   },
+   "createdAt": 1795025501996,
+   "version": 5,
+   "constitution": [
+    {
+     "id": "C-001",
+     "text": "已 Canonize 的事實不可被敘事 AI 改寫"
+    },
+    {
+     "id": "C-002",
+     "text": "真正死亡不可逆轉，除非世界種子明確定義例外"
+    },
+    {
+     "id": "C-003",
+     "text": "NPC 只能使用其 knowledgeScope、親身記憶與明確取得的資訊"
+    },
+    {
+     "id": "C-004",
+     "text": "骰子與規則結果由 Game Engine 決定，AI 只能提出符合結果的候選變化"
+    },
+    {
+     "id": "C-005",
+     "text": "新生成內容必須通過 Canon、時間線與依賴驗證"
+    },
+    {
+     "id": "C-006",
+     "text": "snapshot.player.origin／state.player.origin 是玩家起源、初始知識、語言與價值觀的唯一權威；不得自行假設現代地球背景。任何超出 origin 授權的地名、魔法、貨幣、文化或世界規則都必須由證據取得"
+    },
+    {
+     "id": "C-007",
+     "text": "Engine 不得硬編碼任何特定世界的地名、人物、勢力、貨幣或敵人"
+    },
+    {
+     "id": "C-008",
+     "text": "世界不得默認採用現實地球曆法、國家制度或全球通用貨幣；地方文化與交易制度必須由 Canon 定義"
+    },
+    {
+     "id": "C-009",
+     "text": "世界未來事件在創世時只 Canonize 為 Director 層的潛在事件；Engine 必須同時檢查 activation／cancel／escalation conditions，玩家可以在規則允許時阻止、延遲或加速，不得把偏好當成必然劇情"
+    },
+    {
+     "id": "C-010",
+     "text": "世界過去歷史 Skeleton 在創世時 Canonize 並不可改寫；玩家研究後可 Lazy Deepen 尚未定義的人物、文獻、遺物、地點痕跡與不同記錄版本，但不得改變既有 title、summary、causes、legacies、era、category 或已發生因果；生成隱藏細節本身不等於玩家已知。"
+    },
+    {
+     "id": "C-011",
+     "text": "天氣由世界 Canon 定義並由 Engine 按世界時間與地區推進；天氣可為異世界獨有現象，不得被敘事 AI 臨時改寫"
+    },
+    {
+     "id": "C-012",
+     "text": "角色年齡、世代與世界歷史必須時間一致；若仍存活角色被設定為百年前、數百年前或更早時期的第一代、始祖、創建者或直接見證者，Canon 必須明確定義足以解釋其存活的長壽、延命、不老、休眠或等價機制，否則必須改為後代、傳承者或記錄持有人"
+    },
+    {
+     "id": "C-013",
+     "text": "Opening 必須同時符合 Epistemic、World-State、Opening Legality、Narrative Identity 四層 Origin Contract；Narrative Identity 只能塑造敘事張力與可感知信號，不得覆寫 Canon、知識邊界或 Engine 規則"
+    },
+    {
+     "id": "WC2-CIVILIZATION_COUNT",
+     "kind": "COUNT_REQUIREMENT",
+     "target": "CIVILIZATION",
+     "minimum": 4,
+     "text": "主要文明／部落至少 4 個"
+    },
+    {
+     "id": "WC2-SPECIES_COUNT",
+     "kind": "COUNT_REQUIREMENT",
+     "target": "SPECIES",
+     "minimum": 4,
+     "text": "智慧種族至少 4 個"
+    },
+    {
+     "id": "WC2-LANGUAGE_COUNT",
+     "kind": "COUNT_REQUIREMENT",
+     "target": "LANGUAGE",
+     "minimum": 5,
+     "text": "語言至少 5 個"
+    },
+    {
+     "id": "WC2-DIFFICULTY",
+     "kind": "DIFFICULTY",
+     "text": "難度規則：普通"
+    },
+    {
+     "id": "WC2-ORIGIN",
+     "kind": "ORIGIN",
+     "text": "玩家起源：穿越"
+    }
+   ],
+   "canon": {
+    "facts": [
+     {
+      "id": "F-origin",
+      "type": "premise",
+      "visibility": "hidden",
+      "text": "World Seed：基礎風格「王道奇幻」，世界主題由 AI 決定，規模「中型」、危險度 3/5、魔法普及度 4/5、政治複雜度 4/5。 玩家硬性要求：起源：穿越；定位：普通人\n文明6/10、科技4/10、魔法8/10、文明數4、種族4、語言5、政治統一4/10、宗教6/10、資源6/10、危險6/10、生存4/10、戰爭=TENSION、未知區域55%\n世界骨架=AUTO、路網=NORMAL、歷史深度=ESTABLISHED、波動=DYNAMIC、古代強權=1、遊牧勢力=0、獨立機構=2、失落文明=1、謎團=STANDARD、危機=STANDARD、玩家中心性=LOW",
+      "canonical": true
+     },
+     {
+      "id": "F-magic",
+      "type": "rule",
+      "visibility": "hidden",
+      "text": "World Seed 規定魔法普及度為 4/5；具體魔法制度由符合 Seed Contract 的世界 Canon 決定。",
+      "canonical": true
+     },
+     {
+      "id": "F-politics",
+      "type": "rule",
+      "visibility": "hidden",
+      "text": "World Seed 規定政治複雜度為 4/5；勢力與關係網必須符合此強度。",
+      "canonical": true
+     },
+     {
+      "id": "AI-F-1795025502004-0",
+      "type": "ai_candidate",
+      "visibility": "public",
+      "text": "試煉鎮由灰燼守望管理",
+      "canonical": true
+     },
+     {
+      "id": "AI-F-1795025502004-1",
+      "type": "ai_candidate",
+      "visibility": "public",
+      "text": "迴響遺跡禁止平民進入",
+      "canonical": true
+     },
+     {
+      "id": "AI-F-1795025502004-2",
+      "type": "ai_candidate",
+      "visibility": "public",
+      "text": "潮銀是沿海通用貨幣",
+      "canonical": true
+     },
+     {
+      "id": "AI-F-1795025502004-3",
+      "type": "ai_candidate",
+      "visibility": "hidden",
+      "text": "燈塔其實是封住迴響的封印網",
+      "canonical": true
+     },
+     {
+      "id": "F-TEST-SPELLBOOK",
+      "type": "magic",
+      "visibility": "public",
+      "text": "莉瑟的入門法術書記載了「火花術」「治癒微光」與「燈塔結界」；燈塔結界需要消耗魔晶粉。",
+      "canonical": true
+     }
+    ],
+    "relations": []
+   },
+   "state": {
+    "day": 1,
+    "location": "試煉鎮廣場",
+    "clock": {
+     "day": 1,
+     "hour": 8,
+     "minute": 0,
+     "totalMinutes": 0
+    },
+    "simulation": {
+     "tension": 10,
+     "lastEventMinute": 0,
+     "lastTickMinute": 0,
+     "npcCursor": 0,
+     "factionCursor": 0,
+     "flags": {}
+    },
+    "flags": {},
+    "region": "潮聲海岸",
+    "locationId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+    "crisis": {
+     "stage": "DORMANT",
+     "pressure": 0,
+     "lastStageDay": 1,
+     "history": []
+    },
+    "statusTags": [],
+    "structures": []
+   },
+   "registry": {
+    "locations": [
+     {
+      "id": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+      "name": "試煉鎮廣場",
+      "type": "城鎮",
+      "region": "潮聲海岸",
+      "description": "石板廣場四周有商店、酒館與灰燼守望的哨站，是測試交易、交涉與任務的起點。",
+      "historyRefs": [],
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "lore": null,
+      "culture": {
+       "identity": "",
+       "etiquette": [],
+       "taboos": [
+        "在廣場拔劍"
+       ],
+       "food": [
+        "烤魚",
+        "海藻湯"
+       ],
+       "beliefs": [],
+       "architecture": [],
+       "clothing": [],
+       "hospitality": [],
+       "namingStyle": "",
+       "languageNotes": []
+      },
+      "trade": {
+       "mode": "mixed",
+       "currencies": [
+        {
+         "id": "CUR-TIDE-SILVER",
+         "name": "潮銀",
+         "symbol": "銀",
+         "issuer": "灰燼守望",
+         "description": "刻著燈塔紋的銀幣"
+        }
+       ],
+       "commonBarter": [
+        "鹽",
+        "魔晶粉",
+        "月光草",
+        "治療藥水",
+        "短劍",
+        "乾糧"
+       ],
+       "foreignAcceptance": [],
+       "priceCulture": "明碼標價，熟客可以殺價",
+       "questReward": 8,
+       "combatReward": 4
+      },
+      "weatherProfile": {
+       "zone": "",
+       "affinities": [],
+       "suppressions": []
+      },
+      "accessRequirements": [],
+      "worldState": {
+       "safety": 50,
+       "prosperity": 50,
+       "supply": 50,
+       "infrastructure": 50,
+       "stability": 50,
+       "statusTags": [],
+       "structures": []
+      },
+      "canonical": true,
+      "createdDay": 1,
+      "visibilityHint": null,
+      "nameKnown": true,
+      "encountered": false,
+      "market": {
+       "version": 1,
+       "goods": [
+        {
+         "id": "GOOD-610671674",
+         "name": "鹽",
+         "basePrice": 14,
+         "stock": 3
+        },
+        {
+         "id": "GOOD-1555108400",
+         "name": "魔晶粉",
+         "basePrice": 6,
+         "stock": 5
+        },
+        {
+         "id": "GOOD-1542076209",
+         "name": "月光草",
+         "basePrice": 15,
+         "stock": 6
+        },
+        {
+         "id": "GOOD-612331565",
+         "name": "治療藥水",
+         "basePrice": 8,
+         "stock": 8
+        },
+        {
+         "id": "GOOD-1751237609",
+         "name": "短劍",
+         "basePrice": 10,
+         "stock": 8
+        },
+        {
+         "id": "GOOD-1751555584",
+         "name": "乾糧",
+         "basePrice": 12,
+         "stock": 9
+        },
+        {
+         "id": "GOOD-1751274803",
+         "name": "烤魚",
+         "basePrice": 6,
+         "stock": 6
+        },
+        {
+         "id": "GOOD-1544071828",
+         "name": "海藻湯",
+         "basePrice": 6,
+         "stock": 9
+        }
+       ],
+       "lastMinute": 0
+      }
+     },
+     {
+      "id": "LOC-db3c1a69-e308-4361-a882-62fdd15fb7d2",
+      "name": "迴響遺跡",
+      "type": "遺跡",
+      "region": "潮聲海岸",
+      "description": "崩塌的地下神殿，牆上刻著燈塔符文，深處傳出奇異回音。用來測試地城探索。",
+      "historyRefs": [],
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "lore": null,
+      "culture": {
+       "identity": "",
+       "etiquette": [],
+       "taboos": [],
+       "food": [],
+       "beliefs": [],
+       "architecture": [],
+       "clothing": [],
+       "hospitality": [],
+       "namingStyle": "",
+       "languageNotes": []
+      },
+      "trade": {
+       "mode": "barter",
+       "currencies": [],
+       "commonBarter": [],
+       "foreignAcceptance": [],
+       "priceCulture": "",
+       "questReward": 0,
+       "combatReward": 0
+      },
+      "weatherProfile": {
+       "zone": "",
+       "affinities": [],
+       "suppressions": []
+      },
+      "accessRequirements": [],
+      "worldState": {
+       "safety": 50,
+       "prosperity": 50,
+       "supply": 50,
+       "infrastructure": 50,
+       "stability": 50,
+       "statusTags": [],
+       "structures": []
+      },
+      "canonical": true,
+      "createdDay": 1,
+      "visibilityHint": null,
+      "nameKnown": true,
+      "encountered": false
+     },
+     {
+      "id": "LOC-faf145af-bff1-4a9e-ad22-abda568e2405",
+      "name": "霧林道",
+      "type": "森林",
+      "region": "潮聲海岸",
+      "description": "連接試煉鎮與港口的林間小路，常有哥布林出沒。用來測試旅行、天氣與遭遇戰。",
+      "historyRefs": [],
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "lore": null,
+      "culture": {
+       "identity": "",
+       "etiquette": [],
+       "taboos": [],
+       "food": [],
+       "beliefs": [],
+       "architecture": [],
+       "clothing": [],
+       "hospitality": [],
+       "namingStyle": "",
+       "languageNotes": []
+      },
+      "trade": {
+       "mode": "barter",
+       "currencies": [],
+       "commonBarter": [],
+       "foreignAcceptance": [],
+       "priceCulture": "",
+       "questReward": 0,
+       "combatReward": 0
+      },
+      "weatherProfile": {
+       "zone": "",
+       "affinities": [],
+       "suppressions": []
+      },
+      "accessRequirements": [],
+      "worldState": {
+       "safety": 25,
+       "prosperity": 50,
+       "supply": 50,
+       "infrastructure": 50,
+       "stability": 50,
+       "statusTags": [],
+       "structures": []
+      },
+      "canonical": true,
+      "createdDay": 1,
+      "visibilityHint": null,
+      "nameKnown": true,
+      "encountered": false
+     },
+     {
+      "id": "LOC-1076592f-232a-468a-9005-a511ed59ba08",
+      "name": "潮銀港",
+      "type": "港口",
+      "region": "潮聲海岸",
+      "description": "潮銀商會控制的港口，只收鹽券，也能用潮銀兌換。用來測試換匯與第二個市場。",
+      "historyRefs": [],
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "lore": null,
+      "culture": {
+       "identity": "",
+       "etiquette": [],
+       "taboos": [],
+       "food": [],
+       "beliefs": [],
+       "architecture": [],
+       "clothing": [],
+       "hospitality": [],
+       "namingStyle": "",
+       "languageNotes": []
+      },
+      "trade": {
+       "mode": "mixed",
+       "currencies": [
+        {
+         "id": "CUR-SALT-SCRIP",
+         "name": "鹽券",
+         "symbol": "券",
+         "issuer": "潮銀商會",
+         "description": "蓋著商會印的紙券"
+        }
+       ],
+       "commonBarter": [
+        "魚乾",
+        "繩索",
+        "提燈"
+       ],
+       "foreignAcceptance": [
+        "潮銀"
+       ],
+       "priceCulture": "一切照商會牌價",
+       "questReward": 0,
+       "combatReward": 0
+      },
+      "weatherProfile": {
+       "zone": "",
+       "affinities": [],
+       "suppressions": []
+      },
+      "accessRequirements": [],
+      "worldState": {
+       "safety": 50,
+       "prosperity": 50,
+       "supply": 50,
+       "infrastructure": 50,
+       "stability": 50,
+       "statusTags": [],
+       "structures": []
+      },
+      "canonical": true,
+      "createdDay": 1,
+      "visibilityHint": null,
+      "nameKnown": true,
+      "encountered": false
+     }
+    ],
+    "npcs": [
+     {
+      "id": "NPC-cf6a4d0d-1cb7-4438-9fee-d9689a1d9f64",
+      "name": "瑪爾塔",
+      "role": "雜貨商人",
+      "description": "精明的雜貨店老闆，什麼都賣，也什麼都想買。",
+      "personality": "精打細算但守信",
+      "goal": "在鹽價暴漲前囤貨",
+      "agency": {
+       "want": "在鹽價暴漲前囤貨",
+       "fear": "害怕失去目前僅有的安全生活",
+       "secret": "",
+       "boundary": "",
+       "currentPlan": "先處理自己的日常責任與近期目標",
+       "lifeWithoutPlayer": "即使沒有玩家出現，也會按照自己的工作、關係與風險判斷繼續生活"
+      },
+      "behaviorProfile": {
+       "mannerisms": [
+        "遇到意外時習慣先壓低聲音再靠近確認"
+       ],
+       "speechPatterns": [
+        "願意幫忙時通常不會直接說熱心話，而是先提出具體做法",
+        "說話方式會持續反映這項性格：精打細算但守信"
+       ],
+       "habits": [
+        "到陌生地方後會先記住出口與人流方向"
+       ],
+       "values": [
+        "重視可靠資訊與可兌現的交換"
+       ],
+       "fears": [
+        "害怕失去目前僅有的安全生活"
+       ],
+       "contradictions": [
+        "希望事情保持可控，卻又會被強烈好奇心推著冒險"
+       ],
+       "promises": [],
+       "grudges": []
+      },
+      "locationId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+      "factionId": null,
+      "historyRefs": [],
+      "knowledgeScope": [],
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "encountered": true,
+      "remoteContact": {
+       "established": false,
+       "blocked": false
+      },
+      "lore": null,
+      "alive": true,
+      "trust": 20,
+      "companionProfile": {
+       "joinThreshold": 35,
+       "leaveThreshold": 10,
+       "motives": [],
+       "boundaries": []
+      },
+      "companion": {
+       "status": "NONE",
+       "joinedDay": null,
+       "leftDay": null,
+       "offeredDay": null,
+       "reason": ""
+      },
+      "worldState": {
+       "statusTags": [],
+       "structures": []
+      },
+      "memories": [
+       {
+        "id": "MEM-a26ccafd-f5c9-47e2-8023-e2c03246a17c",
+        "type": "quest_completed",
+        "summary": "玩家完成了「初次跑腿」。",
+        "subject": "",
+        "entityRefs": [
+         "SQ-9aa4bc5c-4273-4cd8-a2df-ac8a723a03f7"
+        ],
+        "emotionalTag": "",
+        "source": "QUEST",
+        "importance": 5,
+        "day": 1,
+        "minute": 0,
+        "grounded": false,
+        "mode": ""
+       },
+       {
+        "id": "MEM-33fbc3f1-6655-4deb-8a9b-662aefaa910e",
+        "type": "quest_offered",
+        "summary": "瑪爾塔 向你提出支線：「鹽路護衛」——護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
+        "subject": "",
+        "entityRefs": [
+         "SQ-1da0541c-8987-4337-bd3e-ad5c4be22edb"
+        ],
+        "emotionalTag": "",
+        "source": "QUEST",
+        "importance": 4,
+        "day": 1,
+        "minute": 0,
+        "grounded": false,
+        "mode": ""
+       },
+       {
+        "id": "MEM-b37152b1-631e-4adc-9a73-d7ff5d3a55ce",
+        "type": "relationship_change",
+        "summary": "玩家完成了「初次跑腿」。",
+        "subject": "",
+        "entityRefs": [
+         "PLAYER"
+        ],
+        "emotionalTag": "",
+        "source": "",
+        "importance": 1,
+        "day": 1,
+        "minute": 0,
+        "grounded": false,
+        "mode": ""
+       }
+      ],
+      "lastActionMinute": 0,
+      "canonical": true,
+      "visibilityHint": null,
+      "cognition": {
+       "version": 1,
+       "memory": {
+        "recent": [
+         {
+          "id": "MEM-b37152b1-631e-4adc-9a73-d7ff5d3a55ce",
+          "type": "RELATIONSHIP_CHANGE",
+          "summary": "玩家完成了「初次跑腿」。",
+          "subject": "",
+          "entityRefs": [
+           "PLAYER"
+          ],
+          "emotionalTag": "",
+          "source": "",
+          "importance": 1,
+          "day": 1,
+          "minute": 0,
+          "grounded": false,
+          "mode": ""
+         },
+         {
+          "id": "MEM-a26ccafd-f5c9-47e2-8023-e2c03246a17c",
+          "type": "QUEST_COMPLETED",
+          "summary": "玩家完成了「初次跑腿」。",
+          "subject": "",
+          "entityRefs": [
+           "SQ-9aa4bc5c-4273-4cd8-a2df-ac8a723a03f7"
+          ],
+          "emotionalTag": "",
+          "source": "QUEST",
+          "importance": 5,
+          "day": 1,
+          "minute": 0,
+          "grounded": false,
+          "mode": ""
+         },
+         {
+          "id": "MEM-33fbc3f1-6655-4deb-8a9b-662aefaa910e",
+          "type": "QUEST_OFFERED",
+          "summary": "瑪爾塔 向你提出支線：「鹽路護衛」——護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
+          "subject": "",
+          "entityRefs": [
+           "SQ-1da0541c-8987-4337-bd3e-ad5c4be22edb"
+          ],
+          "emotionalTag": "",
+          "source": "QUEST",
+          "importance": 4,
+          "day": 1,
+          "minute": 0,
+          "grounded": false,
+          "mode": ""
+         }
+        ],
+        "longTerm": [
+         {
+          "id": "MEM-a26ccafd-f5c9-47e2-8023-e2c03246a17c",
+          "type": "QUEST_COMPLETED",
+          "summary": "玩家完成了「初次跑腿」。",
+          "subject": "",
+          "entityRefs": [
+           "SQ-9aa4bc5c-4273-4cd8-a2df-ac8a723a03f7"
+          ],
+          "emotionalTag": "",
+          "source": "QUEST",
+          "importance": 5,
+          "day": 1,
+          "minute": 0,
+          "grounded": false,
+          "mode": ""
+         },
+         {
+          "id": "MEM-33fbc3f1-6655-4deb-8a9b-662aefaa910e",
+          "type": "QUEST_OFFERED",
+          "summary": "瑪爾塔 向你提出支線：「鹽路護衛」——護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
+          "subject": "",
+          "entityRefs": [
+           "SQ-1da0541c-8987-4337-bd3e-ad5c4be22edb"
+          ],
+          "emotionalTag": "",
+          "source": "QUEST",
+          "importance": 4,
+          "day": 1,
+          "minute": 0,
+          "grounded": false,
+          "mode": ""
+         }
+        ]
+       },
+       "beliefs": [],
+       "relationships": {
+        "player": {
+         "trust": 20,
+         "respect": 2,
+         "fear": 0,
+         "obligation": 3,
+         "relationType": "",
+         "tags": [],
+         "updatedDay": 1
+        },
+        "npcs": {},
+        "factions": {}
+       },
+       "commitments": [],
+       "planner": {
+        "goal": "在鹽價暴漲前囤貨",
+        "currentPlan": "先處理自己的日常責任與近期目標",
+        "nextStep": "",
+        "priority": "GOAL",
+        "updatedMinute": 0
+       }
+      },
+      "life": {
+       "hp": 30,
+       "maxHp": 30,
+       "energy": 70,
+       "hunger": 20,
+       "occupation": "雜貨商人",
+       "schedulePhase": "ACTIVE",
+       "homeLocationId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+       "lastMoveMinute": 0,
+       "lastWorkMinute": 0,
+       "needs": [],
+       "equipment": []
+      },
+      "skills": {
+       "OBSERVE": 0,
+       "SOCIAL": 2,
+       "TRAVEL": 0,
+       "RISKY": 0,
+       "GENERAL": 1
+      }
+     },
+     {
+      "id": "NPC-f838f0b5-9e0f-4e53-86ef-305cb6e85188",
+      "name": "歐倫",
+      "role": "灰燼守望隊長",
+      "description": "臉上有燒傷疤痕的隊長，正為遺跡的異狀煩惱。",
+      "personality": "嚴肅、重承諾",
+      "goal": "查清遺跡封印鬆動的原因",
+      "agency": {
+       "want": "查清遺跡封印鬆動的原因",
+       "fear": "害怕失去目前僅有的安全生活",
+       "secret": "",
+       "boundary": "",
+       "currentPlan": "先處理自己的日常責任與近期目標",
+       "lifeWithoutPlayer": "即使沒有玩家出現，也會按照自己的工作、關係與風險判斷繼續生活"
+      },
+      "behaviorProfile": {
+       "mannerisms": [
+        "遇到意外時習慣先壓低聲音再靠近確認"
+       ],
+       "speechPatterns": [
+        "願意幫忙時通常不會直接說熱心話，而是先提出具體做法",
+        "說話方式會持續反映這項性格：嚴肅、重承諾"
+       ],
+       "habits": [
+        "到陌生地方後會先記住出口與人流方向"
+       ],
+       "values": [
+        "保護自己認定需要照顧的人"
+       ],
+       "fears": [
+        "害怕失去目前僅有的安全生活"
+       ],
+       "contradictions": [
+        "希望事情保持可控，卻又會被強烈好奇心推著冒險"
+       ],
+       "promises": [],
+       "grudges": []
+      },
+      "locationId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+      "factionId": "FAC-fe5e8e83-a688-4e22-9ada-2a371d57b63b",
+      "historyRefs": [],
+      "knowledgeScope": [],
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "encountered": true,
+      "remoteContact": {
+       "established": false,
+       "blocked": false
+      },
+      "lore": null,
+      "alive": true,
+      "trust": 0,
+      "companionProfile": {
+       "joinThreshold": 35,
+       "leaveThreshold": 10,
+       "motives": [],
+       "boundaries": []
+      },
+      "companion": {
+       "status": "NONE",
+       "joinedDay": null,
+       "leftDay": null,
+       "offeredDay": null,
+       "reason": ""
+      },
+      "worldState": {
+       "statusTags": [],
+       "structures": []
+      },
+      "memories": [],
+      "lastActionMinute": 0,
+      "canonical": true,
+      "visibilityHint": null,
+      "life": {
+       "hp": 30,
+       "maxHp": 30,
+       "energy": 70,
+       "hunger": 20,
+       "occupation": "灰燼守望隊長",
+       "schedulePhase": "ACTIVE",
+       "homeLocationId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+       "lastMoveMinute": 0,
+       "lastWorkMinute": 0,
+       "needs": [],
+       "equipment": []
+      },
+      "skills": {
+       "OBSERVE": 0,
+       "SOCIAL": 0,
+       "TRAVEL": 0,
+       "RISKY": 0,
+       "GENERAL": 1
+      },
+      "cognition": {
+       "version": 1,
+       "memory": {
+        "recent": [],
+        "longTerm": []
+       },
+       "beliefs": [],
+       "relationships": {
+        "player": {
+         "trust": 0,
+         "respect": 0,
+         "fear": 0,
+         "obligation": 0,
+         "relationType": "",
+         "tags": [],
+         "updatedDay": 1
+        },
+        "npcs": {},
+        "factions": {}
+       },
+       "commitments": [],
+       "planner": {
+        "goal": "查清遺跡封印鬆動的原因",
+        "currentPlan": "先處理自己的日常責任與近期目標",
+        "nextStep": "",
+        "priority": "GOAL",
+        "updatedMinute": 0
+       }
+      }
+     },
+     {
+      "id": "NPC-79e5fe02-9e1e-4d04-9aa4-f530fadbfb8d",
+      "name": "莉瑟",
+      "role": "魔法學者",
+      "description": "研究燈塔符文的年輕學者，願意教外地人基礎法術。",
+      "personality": "好奇、話多",
+      "goal": "解讀迴響遺跡的符文",
+      "agency": {
+       "want": "解讀迴響遺跡的符文",
+       "fear": "害怕自己掌握的資訊落到不可信的人手上",
+       "secret": "",
+       "boundary": "",
+       "currentPlan": "先處理自己的日常責任與近期目標",
+       "lifeWithoutPlayer": "即使沒有玩家出現，也會按照自己的工作、關係與風險判斷繼續生活"
+      },
+      "behaviorProfile": {
+       "mannerisms": [
+        "說到不願觸碰的話題時會短暫移開視線"
+       ],
+       "speechPatterns": [
+        "面對陌生人時避免誇張承諾，傾向留下退路",
+        "說話方式會持續反映這項性格：好奇、話多"
+       ],
+       "habits": [
+        "休息前會回想當天仍未處理完的事情"
+       ],
+       "values": [
+        "重視可靠資訊與可兌現的交換"
+       ],
+       "fears": [
+        "害怕自己掌握的資訊落到不可信的人手上"
+       ],
+       "contradictions": [
+        "表面上不喜歡欠人情，實際上會把別人的幫助記很久"
+       ],
+       "promises": [],
+       "grudges": []
+      },
+      "locationId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+      "factionId": null,
+      "historyRefs": [],
+      "knowledgeScope": [],
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "encountered": true,
+      "remoteContact": {
+       "established": false,
+       "blocked": false
+      },
+      "lore": null,
+      "alive": true,
+      "trust": 0,
+      "companionProfile": {
+       "joinThreshold": 35,
+       "leaveThreshold": 10,
+       "motives": [],
+       "boundaries": []
+      },
+      "companion": {
+       "status": "NONE",
+       "joinedDay": null,
+       "leftDay": null,
+       "offeredDay": null,
+       "reason": ""
+      },
+      "worldState": {
+       "statusTags": [],
+       "structures": []
+      },
+      "memories": [],
+      "lastActionMinute": 0,
+      "canonical": true,
+      "visibilityHint": null,
+      "life": {
+       "hp": 30,
+       "maxHp": 30,
+       "energy": 70,
+       "hunger": 20,
+       "occupation": "魔法學者",
+       "schedulePhase": "ACTIVE",
+       "homeLocationId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+       "lastMoveMinute": 0,
+       "lastWorkMinute": 0,
+       "needs": [],
+       "equipment": []
+      },
+      "skills": {
+       "OBSERVE": 2,
+       "SOCIAL": 0,
+       "TRAVEL": 0,
+       "RISKY": 0,
+       "GENERAL": 1
+      },
+      "cognition": {
+       "version": 1,
+       "memory": {
+        "recent": [],
+        "longTerm": []
+       },
+       "beliefs": [],
+       "relationships": {
+        "player": {
+         "trust": 0,
+         "respect": 0,
+         "fear": 0,
+         "obligation": 0,
+         "relationType": "",
+         "tags": [],
+         "updatedDay": 1
+        },
+        "npcs": {},
+        "factions": {}
+       },
+       "commitments": [],
+       "planner": {
+        "goal": "解讀迴響遺跡的符文",
+        "currentPlan": "先處理自己的日常責任與近期目標",
+        "nextStep": "",
+        "priority": "GOAL",
+        "updatedMinute": 0
+       }
+      }
+     },
+     {
+      "id": "NPC-ec14ca40-b681-40ed-a0df-bbdda73bf84c",
+      "name": "拉斯",
+      "role": "商會掮客",
+      "description": "潮銀商會的掮客，笑容可掬但從不吃虧。",
+      "personality": "圓滑、愛討價還價",
+      "goal": "替商會拉攏外地人",
+      "agency": {
+       "want": "替商會拉攏外地人",
+       "fear": "害怕失去目前僅有的安全生活",
+       "secret": "",
+       "boundary": "",
+       "currentPlan": "先處理自己的日常責任與近期目標",
+       "lifeWithoutPlayer": "即使沒有玩家出現，也會按照自己的工作、關係與風險判斷繼續生活"
+      },
+      "behaviorProfile": {
+       "mannerisms": [
+        "遇到意外時習慣先壓低聲音再靠近確認"
+       ],
+       "speechPatterns": [
+        "願意幫忙時通常不會直接說熱心話，而是先提出具體做法",
+        "說話方式會持續反映這項性格：圓滑、愛討價還價"
+       ],
+       "habits": [
+        "到陌生地方後會先記住出口與人流方向"
+       ],
+       "values": [
+        "重視可靠資訊與可兌現的交換"
+       ],
+       "fears": [
+        "害怕失去目前僅有的安全生活"
+       ],
+       "contradictions": [
+        "希望事情保持可控，卻又會被強烈好奇心推著冒險"
+       ],
+       "promises": [],
+       "grudges": []
+      },
+      "locationId": "LOC-1076592f-232a-468a-9005-a511ed59ba08",
+      "factionId": "FAC-1ad4b82a-3f4c-415e-92bb-547c91a1f268",
+      "historyRefs": [],
+      "knowledgeScope": [],
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "encountered": false,
+      "remoteContact": {
+       "established": false,
+       "blocked": false
+      },
+      "lore": null,
+      "alive": true,
+      "trust": 0,
+      "companionProfile": {
+       "joinThreshold": 35,
+       "leaveThreshold": 10,
+       "motives": [],
+       "boundaries": []
+      },
+      "companion": {
+       "status": "NONE",
+       "joinedDay": null,
+       "leftDay": null,
+       "offeredDay": null,
+       "reason": ""
+      },
+      "worldState": {
+       "statusTags": [],
+       "structures": []
+      },
+      "memories": [],
+      "lastActionMinute": 0,
+      "canonical": true,
+      "visibilityHint": null,
+      "life": {
+       "hp": 30,
+       "maxHp": 30,
+       "energy": 70,
+       "hunger": 20,
+       "occupation": "商會掮客",
+       "schedulePhase": "ACTIVE",
+       "homeLocationId": "LOC-1076592f-232a-468a-9005-a511ed59ba08",
+       "lastMoveMinute": 0,
+       "lastWorkMinute": 0,
+       "needs": [],
+       "equipment": []
+      },
+      "skills": {
+       "OBSERVE": 0,
+       "SOCIAL": 0,
+       "TRAVEL": 0,
+       "RISKY": 0,
+       "GENERAL": 1
+      },
+      "cognition": {
+       "version": 1,
+       "memory": {
+        "recent": [],
+        "longTerm": []
+       },
+       "beliefs": [],
+       "relationships": {
+        "player": {
+         "trust": 0,
+         "respect": 0,
+         "fear": 0,
+         "obligation": 0,
+         "relationType": "",
+         "tags": [],
+         "updatedDay": 1
+        },
+        "npcs": {},
+        "factions": {}
+       },
+       "commitments": [],
+       "planner": {
+        "goal": "替商會拉攏外地人",
+        "currentPlan": "先處理自己的日常責任與近期目標",
+        "nextStep": "",
+        "priority": "GOAL",
+        "updatedMinute": 0
+       }
+      }
+     }
+    ],
+    "factions": [
+     {
+      "id": "FAC-fe5e8e83-a688-4e22-9ada-2a371d57b63b",
+      "name": "灰燼守望",
+      "goal": "維持試煉鎮秩序並重新封印迴響遺跡",
+      "description": "由倖存衛兵組成的自治武裝，掌管鎮上治安。",
+      "historyRefs": [],
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "lore": null,
+      "culture": {
+       "identity": "",
+       "etiquette": [],
+       "taboos": [],
+       "food": [],
+       "beliefs": [],
+       "architecture": [],
+       "clothing": [],
+       "hospitality": [],
+       "namingStyle": "",
+       "languageNotes": []
+      },
+      "trade": {
+       "mode": "barter",
+       "currencies": [],
+       "commonBarter": [],
+       "foreignAcceptance": [],
+       "priceCulture": "",
+       "questReward": 0,
+       "combatReward": 0
+      },
+      "agency": {
+       "goal": "維持試煉鎮秩序並重新封印迴響遺跡",
+       "fear": "失去賴以維持影響力的資源與支持",
+       "resources": [],
+       "dependencies": [],
+       "internalConflicts": [],
+       "currentPlan": "維持現有安排並觀察局勢",
+       "nextActionIfPlayerDoesNothing": "按照自身目標繼續推進既有計畫"
+      },
+      "resources": 50,
+      "influence": 25,
+      "playerReputation": 10,
+      "relations": {
+       "FAC-1ad4b82a-3f4c-415e-92bb-547c91a1f268": -30
+      },
+      "worldState": {
+       "stability": 50,
+       "statusTags": [],
+       "structures": []
+      },
+      "lastActionMinute": 0,
+      "canonical": true,
+      "visibilityHint": null,
+      "encountered": false,
+      "diplomacy": {},
+      "strategy": "HOLD"
+     },
+     {
+      "id": "FAC-1ad4b82a-3f4c-415e-92bb-547c91a1f268",
+      "name": "潮銀商會",
+      "goal": "壟斷鹽路貿易",
+      "description": "掌控港口與鹽價的商人聯盟，和灰燼守望關係緊張。",
+      "historyRefs": [],
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "lore": null,
+      "culture": {
+       "identity": "",
+       "etiquette": [],
+       "taboos": [],
+       "food": [],
+       "beliefs": [],
+       "architecture": [],
+       "clothing": [],
+       "hospitality": [],
+       "namingStyle": "",
+       "languageNotes": []
+      },
+      "trade": {
+       "mode": "barter",
+       "currencies": [],
+       "commonBarter": [],
+       "foreignAcceptance": [],
+       "priceCulture": "",
+       "questReward": 0,
+       "combatReward": 0
+      },
+      "agency": {
+       "goal": "壟斷鹽路貿易",
+       "fear": "失去賴以維持影響力的資源與支持",
+       "resources": [],
+       "dependencies": [],
+       "internalConflicts": [],
+       "currentPlan": "維持現有安排並觀察局勢",
+       "nextActionIfPlayerDoesNothing": "按照自身目標繼續推進既有計畫"
+      },
+      "resources": 50,
+      "influence": 25,
+      "playerReputation": 0,
+      "relations": {
+       "FAC-fe5e8e83-a688-4e22-9ada-2a371d57b63b": -30
+      },
+      "worldState": {
+       "stability": 50,
+       "statusTags": [],
+       "structures": []
+      },
+      "lastActionMinute": 0,
+      "canonical": true,
+      "visibilityHint": null,
+      "encountered": false,
+      "diplomacy": {},
+      "strategy": "HOLD"
+     }
+    ],
+    "sideQuests": [
+     {
+      "id": "SQ-f5acf2c9-9553-4a7c-b335-8d5ba38b6369",
+      "title": "遺跡的回音",
+      "objective": "替歐倫隊長調查迴響遺跡，找到封印鬆動的證據並回報",
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "status": "ACTIVE",
+      "progress": 0,
+      "target": 3,
+      "evidence": [],
+      "evidenceKeywords": [
+       "符文",
+       "回音",
+       "封印"
+      ],
+      "matchedKeywords": [],
+      "conditions": [],
+      "matchedConditions": [],
+      "historyRefs": [],
+      "locationId": "LOC-db3c1a69-e308-4361-a882-62fdd15fb7d2",
+      "issuerNpcId": "NPC-f838f0b5-9e0f-4e53-86ef-305cb6e85188",
+      "factionId": "FAC-fe5e8e83-a688-4e22-9ada-2a371d57b63b",
+      "continuityMode": "NEW_THREAD",
+      "predecessorQuestIds": [],
+      "arcId": "SQ-f5acf2c9-9553-4a7c-b335-8d5ba38b6369",
+      "chainDepth": 0,
+      "motivation": "",
+      "stakes": "",
+      "completionConsequences": [],
+      "failureConsequences": [],
+      "createdDay": 1,
+      "canonical": true,
+      "visibilityHint": null,
+      "interactionTriggers": [],
+      "issuerNpcName": "",
+      "offerText": "",
+      "hintText": "",
+      "dueDay": 0
+     },
+     {
+      "id": "SQ-9aa4bc5c-4273-4cd8-a2df-ac8a723a03f7",
+      "title": "初次跑腿",
+      "objective": "幫瑪爾塔把一袋鹽送到廣場哨站",
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "status": "COMPLETED",
+      "progress": 1,
+      "target": 1,
+      "evidence": [
+       "已把鹽送到哨站"
+      ],
+      "evidenceKeywords": [],
+      "matchedKeywords": [],
+      "conditions": [],
+      "matchedConditions": [],
+      "historyRefs": [],
+      "locationId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+      "issuerNpcId": "NPC-cf6a4d0d-1cb7-4438-9fee-d9689a1d9f64",
+      "factionId": null,
+      "continuityMode": "NEW_THREAD",
+      "predecessorQuestIds": [],
+      "arcId": "SQ-9aa4bc5c-4273-4cd8-a2df-ac8a723a03f7",
+      "chainDepth": 0,
+      "motivation": "",
+      "stakes": "",
+      "completionConsequences": [],
+      "failureConsequences": [],
+      "createdDay": 1,
+      "canonical": true,
+      "visibilityHint": null,
+      "completedDay": 1,
+      "outcome": {
+       "status": "COMPLETED",
+       "day": 1,
+       "eventId": "0273249c-3008-4ccb-80f1-db1d0ae78fcc",
+       "summary": "完成支線任務：初次跑腿，獲得 8 潮銀"
+      },
+      "interactionTriggers": [],
+      "issuerNpcName": "",
+      "offerText": "",
+      "hintText": "",
+      "dueDay": 0
+     },
+     {
+      "id": "SQ-1da0541c-8987-4337-bd3e-ad5c4be22edb",
+      "title": "鹽路護衛",
+      "objective": "護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
+      "known": true,
+      "visibilityLock": "KNOWN",
+      "status": "OFFERED",
+      "progress": 0,
+      "target": 3,
+      "evidence": [],
+      "evidenceKeywords": [
+       "哥布林",
+       "商隊",
+       "霧林道"
+      ],
+      "matchedKeywords": [],
+      "conditions": [],
+      "matchedConditions": [],
+      "historyRefs": [],
+      "locationId": "LOC-faf145af-bff1-4a9e-ad22-abda568e2405",
+      "issuerNpcId": "NPC-cf6a4d0d-1cb7-4438-9fee-d9689a1d9f64",
+      "factionId": null,
+      "continuityMode": "FOLLOW_UP",
+      "predecessorQuestIds": [
+       "SQ-9aa4bc5c-4273-4cd8-a2df-ac8a723a03f7"
+      ],
+      "arcId": "SQ-9aa4bc5c-4273-4cd8-a2df-ac8a723a03f7",
+      "chainDepth": 1,
+      "motivation": "上次跑腿讓瑪爾塔開始信任你",
+      "stakes": "",
+      "completionConsequences": [],
+      "failureConsequences": [],
+      "createdDay": 1,
+      "canonical": true,
+      "visibilityHint": null,
+      "interactionTriggers": [],
+      "issuerNpcName": "",
+      "offerText": "",
+      "hintText": "",
+      "dueDay": 0,
+      "offeredDay": 1,
+      "offerReason": "測試世界預設：瑪爾塔已提出護衛委託"
+     }
+    ]
+   },
+   "generationDiagnostics": {
+    "summary": {
+     "stageCount": 0,
+     "aiSucceeded": 0,
+     "fallbackCount": 0,
+     "failedCount": 0
+    },
+    "quality": "TEST_FIXTURE"
+   },
+   "quality": null,
+   "evolution": {
+    "lastMinute": -9999,
+    "lastVersion": 0,
+    "count": 0,
+    "lastReason": ""
+   },
+   "ledger": {
+    "version": 1,
+    "revision": 9,
+    "entries": [
+     {
+      "id": "LEDGER-bb1cadfc-c433-4f98-812c-71ab2eaf2213",
+      "revision": 1,
+      "sourceEventId": "e1f9827f-a67f-407c-8054-385251243130",
+      "type": "WORLD_CREATED",
+      "summary": "WORLD_CREATED",
+      "worldDay": 1,
+      "worldMinute": 0,
+      "visibility": "PLAYER_KNOWN",
+      "significance": "HISTORIC",
+      "causeRefs": [],
+      "entityRefs": [],
+      "historyRefs": [],
+      "effects": [],
+      "at": 1795025501997
+     },
+     {
+      "id": "LEDGER-4c825043-0c85-4b39-a290-b491c8aa39eb",
+      "revision": 2,
+      "sourceEventId": "EV-85c8bf60-2133-444d-bb39-a74a29b00212",
+      "type": "OPENING_HOOK_PRESENTED",
+      "summary": "開局事件已進入玩家可直接感知的場景。",
+      "worldDay": 1,
+      "worldMinute": 0,
+      "visibility": "INTERNAL",
+      "significance": "ROUTINE",
+      "causeRefs": [],
+      "entityRefs": [],
+      "historyRefs": [],
+      "effects": [],
+      "at": 1795025502006
+     },
+     {
+      "id": "LEDGER-595bc071-0dd8-4569-965c-33dcd6b7b423",
+      "revision": 3,
+      "sourceEventId": "WTH-EV-1-0",
+      "type": "WEATHER_CHANGED",
+      "summary": "十步外的樹影已經看不清。",
+      "worldDay": 1,
+      "worldMinute": 0,
+      "visibility": "OBSERVABLE",
+      "significance": "ROUTINE",
+      "causeRefs": [],
+      "entityRefs": [],
+      "historyRefs": [],
+      "effects": [],
+      "at": 1795025502013
+     },
+     {
+      "id": "LEDGER-469879c1-dbc8-4cf2-bc26-0d1c2001afb0",
+      "revision": 4,
+      "sourceEventId": "EV-eb53e0b7-8105-4dd5-b7c0-18369b202e45",
+      "type": "WORLD_CANON_EXPANDED",
+      "summary": "locations +2 · npcs +2 · factions +1 · sideQuests +1",
+      "worldDay": 1,
+      "worldMinute": 0,
+      "visibility": "INTERNAL",
+      "significance": "ROUTINE",
+      "causeRefs": [],
+      "entityRefs": [],
+      "historyRefs": [],
+      "effects": [],
+      "at": 1795025502013
+     },
+     {
+      "id": "LEDGER-a0a421a5-5aaf-4d33-b5af-129d3262cb5e",
+      "revision": 5,
+      "sourceEventId": "EV-ORIGIN-1709c359-5232-45c1-8654-326302f7f69b",
+      "type": "ORIGIN_RUNTIME_APPLIED",
+      "summary": "ORIGIN_RUNTIME_APPLIED",
+      "worldDay": 1,
+      "worldMinute": 0,
+      "visibility": "INTERNAL",
+      "significance": "ROUTINE",
+      "causeRefs": [],
+      "entityRefs": [],
+      "historyRefs": [],
+      "effects": [],
+      "at": 1795025502020
+     },
+     {
+      "id": "LEDGER-fabbc1f5-e8b6-4cb8-8062-b3416076a246",
+      "revision": 6,
+      "sourceEventId": "EV-4558bb7b-6d0c-41bf-96d6-a6a1fd22d059",
+      "type": "WORLD_CANON_EXPANDED",
+      "summary": "locations +2 · npcs +2 · factions +1 · sideQuests +1",
+      "worldDay": 1,
+      "worldMinute": 0,
+      "visibility": "INTERNAL",
+      "significance": "ROUTINE",
+      "causeRefs": [],
+      "entityRefs": [],
+      "historyRefs": [],
+      "effects": [],
+      "at": 1795025502021
+     },
+     {
+      "id": "LEDGER-821cba88-7fe6-48f1-9ec3-29636d3b9925",
+      "revision": 7,
+      "sourceEventId": "0273249c-3008-4ccb-80f1-db1d0ae78fcc",
+      "type": "QUEST_COMPLETED",
+      "summary": "完成支線任務：初次跑腿，獲得 8 潮銀",
+      "worldDay": 1,
+      "worldMinute": 0,
+      "visibility": "PLAYER_KNOWN",
+      "significance": "ROUTINE",
+      "causeRefs": [],
+      "entityRefs": [],
+      "historyRefs": [],
+      "effects": [],
+      "at": 1795025502021
+     },
+     {
+      "id": "LEDGER-c71b17a9-7bcd-40e5-97ca-0b3b56327484",
+      "revision": 8,
+      "sourceEventId": "EV-efa8d3f8-d088-43e0-a9db-9d8d5e9a4f3c",
+      "type": "WORLD_CANON_EXPANDED",
+      "summary": "sideQuests +1",
+      "worldDay": 1,
+      "worldMinute": 0,
+      "visibility": "INTERNAL",
+      "significance": "ROUTINE",
+      "causeRefs": [],
+      "entityRefs": [],
+      "historyRefs": [],
+      "effects": [],
+      "at": 1795025502022
+     },
+     {
+      "id": "LEDGER-8be681ce-541b-4780-b133-4fae0b0c3bf6",
+      "revision": 9,
+      "sourceEventId": "EV-27a7e18c-d728-49a6-b705-25bca9316dea",
+      "type": "SIDE_QUEST_OFFERED",
+      "summary": "瑪爾塔 向你提出支線：「鹽路護衛」——護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
+      "worldDay": 1,
+      "worldMinute": 0,
+      "visibility": "PLAYER_KNOWN",
+      "significance": "ROUTINE",
+      "causeRefs": [],
+      "entityRefs": [],
+      "historyRefs": [],
+      "effects": [],
+      "at": 1795025502026
+     }
+    ]
+   },
+   "catalog": {
+    "version": 2,
+    "civilizations": [
+     {
+      "id": "DEF-CIVILIZATION-SLOT-15asves",
+      "kind": "CIVILIZATION",
+      "name": "__CIVILIZATION_SLOT_1__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 1,
+      "createdRevision": 1
+     },
+     {
+      "id": "DEF-CIVILIZATION-SLOT-164rohp",
+      "kind": "CIVILIZATION",
+      "name": "__CIVILIZATION_SLOT_2__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 2,
+      "createdRevision": 1
+     },
+     {
+      "id": "DEF-CIVILIZATION-SLOT-15us2sq",
+      "kind": "CIVILIZATION",
+      "name": "__CIVILIZATION_SLOT_3__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 3,
+      "createdRevision": 1
+     },
+     {
+      "id": "DEF-CIVILIZATION-SLOT-14gu2bv",
+      "kind": "CIVILIZATION",
+      "name": "__CIVILIZATION_SLOT_4__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 4,
+      "createdRevision": 1
+     }
+    ],
+    "species": [
+     {
+      "id": "DEF-SPECIES-SLOT-1psxf9b",
+      "kind": "SPECIES",
+      "name": "__SPECIES_SLOT_1__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 1,
+      "createdRevision": 1
+     },
+     {
+      "id": "DEF-SPECIES-SLOT-1q2x0ya",
+      "kind": "SPECIES",
+      "name": "__SPECIES_SLOT_2__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 2,
+      "createdRevision": 1
+     },
+     {
+      "id": "DEF-SPECIES-SLOT-1qcwmn9",
+      "kind": "SPECIES",
+      "name": "__SPECIES_SLOT_3__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 3,
+      "createdRevision": 1
+     },
+     {
+      "id": "DEF-SPECIES-SLOT-1oezesg",
+      "kind": "SPECIES",
+      "name": "__SPECIES_SLOT_4__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 4,
+      "createdRevision": 1
+     }
+    ],
+    "languages": [
+     {
+      "id": "DEF-LANGUAGE-SLOT-nfvtwv",
+      "kind": "LANGUAGE",
+      "name": "__LANGUAGE_SLOT_1__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 1,
+      "createdRevision": 1
+     },
+     {
+      "id": "DEF-LANGUAGE-SLOT-npvflu",
+      "kind": "LANGUAGE",
+      "name": "__LANGUAGE_SLOT_2__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 2,
+      "createdRevision": 1
+     },
+     {
+      "id": "DEF-LANGUAGE-SLOT-nzv1at",
+      "kind": "LANGUAGE",
+      "name": "__LANGUAGE_SLOT_3__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 3,
+      "createdRevision": 1
+     },
+     {
+      "id": "DEF-LANGUAGE-SLOT-m1xtg0",
+      "kind": "LANGUAGE",
+      "name": "__LANGUAGE_SLOT_4__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 4,
+      "createdRevision": 1
+     },
+     {
+      "id": "DEF-LANGUAGE-SLOT-mbxf4z",
+      "kind": "LANGUAGE",
+      "name": "__LANGUAGE_SLOT_5__",
+      "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
+      "traits": [],
+      "regions": [],
+      "historyRefs": [],
+      "claimRefs": [],
+      "known": false,
+      "canonical": true,
+      "placeholder": true,
+      "slotIndex": 5,
+      "createdRevision": 1
+     }
+    ]
+   },
+   "generationClaims": {
+    "version": 3,
+    "claims": [
+     {
+      "id": "CLAIM-vr8xnu",
+      "key": "BLUEPRINT_DEFINITION:CIVILIZATION:1",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "主要文明／部落 #1",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "CIVILIZATION",
+      "slotIndex": 1,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-vh9byv",
+      "key": "BLUEPRINT_DEFINITION:CIVILIZATION:2",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "主要文明／部落 #2",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "CIVILIZATION",
+      "slotIndex": 2,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-v79q9w",
+      "key": "BLUEPRINT_DEFINITION:CIVILIZATION:3",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "主要文明／部落 #3",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "CIVILIZATION",
+      "slotIndex": 3,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-uxa4kx",
+      "key": "BLUEPRINT_DEFINITION:CIVILIZATION:4",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "主要文明／部落 #4",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "CIVILIZATION",
+      "slotIndex": 4,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-66oksp",
+      "key": "BLUEPRINT_DEFINITION:SPECIES:1",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "智慧種族 #1",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "SPECIES",
+      "slotIndex": 1,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-5cprps",
+      "key": "BLUEPRINT_DEFINITION:SPECIES:2",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "智慧種族 #2",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "SPECIES",
+      "slotIndex": 2,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-5mpder",
+      "key": "BLUEPRINT_DEFINITION:SPECIES:3",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "智慧種族 #3",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "SPECIES",
+      "slotIndex": 3,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-70ndvm",
+      "key": "BLUEPRINT_DEFINITION:SPECIES:4",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "智慧種族 #4",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "SPECIES",
+      "slotIndex": 4,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-1av4nc1",
+      "key": "BLUEPRINT_DEFINITION:LANGUAGE:1",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "語言 #1",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "LANGUAGE",
+      "slotIndex": 1,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-1a15u94",
+      "key": "BLUEPRINT_DEFINITION:LANGUAGE:2",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "語言 #2",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "LANGUAGE",
+      "slotIndex": 2,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-1ab5fy3",
+      "key": "BLUEPRINT_DEFINITION:LANGUAGE:3",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "語言 #3",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "LANGUAGE",
+      "slotIndex": 3,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-1bp3gey",
+      "key": "BLUEPRINT_DEFINITION:LANGUAGE:4",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "語言 #4",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "LANGUAGE",
+      "slotIndex": 4,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-1bz323x",
+      "key": "BLUEPRINT_DEFINITION:LANGUAGE:5",
+      "type": "BLUEPRINT_DEFINITION",
+      "label": "語言 #5",
+      "requiredBy": "BLUEPRINT",
+      "ruleId": null,
+      "sourceRef": null,
+      "historyRefs": [],
+      "definitionKind": "LANGUAGE",
+      "slotIndex": 5,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 1,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-1dyeae7",
+      "key": "HISTORY_ANCHOR:HIST-1",
+      "type": "HISTORY_ANCHOR",
+      "label": "可探索的歷史遺產：古王國統一",
+      "requiredBy": "HISTORY",
+      "ruleId": null,
+      "sourceRef": "HIST-1",
+      "historyRefs": [
+       "HIST-1"
+      ],
+      "definitionKind": null,
+      "slotIndex": 0,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 2,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-1e8dw36",
+      "key": "HISTORY_ANCHOR:HIST-2",
+      "type": "HISTORY_ANCHOR",
+      "label": "可探索的歷史遺產：燈塔熄滅之夜",
+      "requiredBy": "HISTORY",
+      "ruleId": null,
+      "sourceRef": "HIST-2",
+      "historyRefs": [
+       "HIST-2"
+      ],
+      "definitionKind": null,
+      "slotIndex": 0,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 2,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-1eidhs5",
+      "key": "HISTORY_ANCHOR:HIST-3",
+      "type": "HISTORY_ANCHOR",
+      "label": "可探索的歷史遺產：迴響遺跡封印",
+      "requiredBy": "HISTORY",
+      "ruleId": null,
+      "sourceRef": "HIST-3",
+      "historyRefs": [
+       "HIST-3"
+      ],
+      "definitionKind": null,
+      "slotIndex": 0,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 2,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-1ckg9xc",
+      "key": "HISTORY_ANCHOR:HIST-4",
+      "type": "HISTORY_ANCHOR",
+      "label": "可探索的歷史遺產：灰燼守望成立",
+      "requiredBy": "HISTORY",
+      "ruleId": null,
+      "sourceRef": "HIST-4",
+      "historyRefs": [
+       "HIST-4"
+      ],
+      "definitionKind": null,
+      "slotIndex": 0,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 2,
+      "materializedRevision": null,
+      "reservation": null
+     },
+     {
+      "id": "CLAIM-1cufvmb",
+      "key": "HISTORY_ANCHOR:HIST-5",
+      "type": "HISTORY_ANCHOR",
+      "label": "可探索的歷史遺產：鹽路復通",
+      "requiredBy": "HISTORY",
+      "ruleId": null,
+      "sourceRef": "HIST-5",
+      "historyRefs": [
+       "HIST-5"
+      ],
+      "definitionKind": null,
+      "slotIndex": 0,
+      "status": "UNMATERIALIZED",
+      "entityRefs": [],
+      "createdRevision": 2,
+      "materializedRevision": null,
+      "reservation": null
+     }
+    ]
+   },
+   "futures": [
+    {
+     "id": "FUT-TL-1-1983304736",
+     "title": "哥布林劫掠商隊",
+     "hiddenCause": "「哥布林劫掠商隊」背後由遺跡迴響的擴散推動。",
+     "pressure": 0,
+     "stage": "DORMANT",
+     "earliestDay": 2,
+     "latestDay": 4,
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "historicalLinks": [],
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 10,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "legacyMirror": false,
+     "pressureLog": []
+    },
+    {
+     "id": "FUT-TL-2-222613641",
+     "title": "遺跡封印鬆動",
+     "hiddenCause": "「遺跡封印鬆動」背後由遺跡迴響的擴散推動。",
+     "pressure": 0,
+     "stage": "DORMANT",
+     "earliestDay": 4,
+     "latestDay": 6,
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "historicalLinks": [],
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 15,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "legacyMirror": false,
+     "pressureLog": []
+    },
+    {
+     "id": "FUT-TL-3-2042290510",
+     "title": "鹽價暴漲",
+     "hiddenCause": "「鹽價暴漲」背後由遺跡迴響的擴散推動。",
+     "pressure": 0,
+     "stage": "DORMANT",
+     "earliestDay": 5,
+     "latestDay": 7,
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "historicalLinks": [],
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 20,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "legacyMirror": false,
+     "pressureLog": []
+    },
+    {
+     "id": "FUT-TL-4-165981800",
+     "title": "守望內部分裂",
+     "hiddenCause": "「守望內部分裂」背後由遺跡迴響的擴散推動。",
+     "pressure": 0,
+     "stage": "DORMANT",
+     "earliestDay": 7,
+     "latestDay": 9,
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "historicalLinks": [],
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 25,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "legacyMirror": false,
+     "pressureLog": []
+    },
+    {
+     "id": "FUT-TL-5-965912553",
+     "title": "魔力潮大爆發",
+     "hiddenCause": "「魔力潮大爆發」背後由遺跡迴響的擴散推動。",
+     "pressure": 0,
+     "stage": "DORMANT",
+     "earliestDay": 8,
+     "latestDay": 10,
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "historicalLinks": [],
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 30,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "legacyMirror": false,
+     "pressureLog": []
+    },
+    {
+     "id": "FUT-TL-6-199405759",
+     "title": "燈塔重新點亮",
+     "hiddenCause": "「燈塔重新點亮」背後由遺跡迴響的擴散推動。",
+     "pressure": 0,
+     "stage": "DORMANT",
+     "earliestDay": 10,
+     "latestDay": 10,
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "historicalLinks": [],
+     "impactScope": "REGIONAL",
+     "affectedRegions": [],
+     "intensity": 35,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "legacyMirror": false,
+     "pressureLog": []
+    },
+    {
+     "id": "FUT-LEGACY-CRISIS",
+     "title": "迴響遺跡的封印正在鬆動，哥布林被迴響驅趕到地表",
+     "hiddenCause": "燈塔其實是封住迴響的封印網",
+     "pressure": 0,
+     "stage": "DORMANT",
+     "earliestDay": 1,
+     "latestDay": null,
+     "activationConditions": [],
+     "cancelConditions": [],
+     "escalationConditions": [],
+     "historicalLinks": [],
+     "impactScope": "WORLD",
+     "affectedRegions": [],
+     "intensity": 50,
+     "duration": null,
+     "domains": [
+      "SECURITY"
+     ],
+     "playerCanPrevent": true,
+     "playerCanAccelerate": true,
+     "playerCanMitigate": true,
+     "playerCanRedirect": true,
+     "legacyMirror": true,
+     "pressureLog": []
+    }
+   ],
+   "itemHeritage": {
+    "version": 1,
+    "materials": [],
+    "weaponCultures": [],
+    "equipmentCultures": [],
+    "dailyGoods": [],
+    "knowledgeMedia": [],
+    "seeds": [
+     {
+      "id": "HERITAGE-HISTORY-HIST-1",
+      "kind": "RELIC",
+      "label": "與「古王國統一」相關的遺物或文獻",
+      "culture": "",
+      "era": "燈塔紀1",
+      "historyRefs": [
+       "HIST-1"
+      ],
+      "futureRefs": [],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     },
+     {
+      "id": "HERITAGE-HISTORY-HIST-2",
+      "kind": "RELIC",
+      "label": "與「燈塔熄滅之夜」相關的遺物或文獻",
+      "culture": "",
+      "era": "燈塔紀2",
+      "historyRefs": [
+       "HIST-2"
+      ],
+      "futureRefs": [],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     },
+     {
+      "id": "HERITAGE-HISTORY-HIST-3",
+      "kind": "RELIC",
+      "label": "與「迴響遺跡封印」相關的遺物或文獻",
+      "culture": "",
+      "era": "燈塔紀3",
+      "historyRefs": [
+       "HIST-3"
+      ],
+      "futureRefs": [],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     },
+     {
+      "id": "HERITAGE-HISTORY-HIST-4",
+      "kind": "RELIC",
+      "label": "與「灰燼守望成立」相關的遺物或文獻",
+      "culture": "",
+      "era": "燈塔紀4",
+      "historyRefs": [
+       "HIST-4"
+      ],
+      "futureRefs": [],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     },
+     {
+      "id": "HERITAGE-HISTORY-HIST-5",
+      "kind": "RELIC",
+      "label": "與「鹽路復通」相關的遺物或文獻",
+      "culture": "",
+      "era": "燈塔紀5",
+      "historyRefs": [
+       "HIST-5"
+      ],
+      "futureRefs": [],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     },
+     {
+      "id": "HERITAGE-FUTURE-FUT-TL-1-1983304736",
+      "kind": "FUTURE_RELEVANT_ITEM",
+      "label": "可影響未來事件的物證或工具",
+      "culture": "",
+      "era": "",
+      "historyRefs": [],
+      "futureRefs": [
+       "FUT-TL-1-1983304736"
+      ],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     },
+     {
+      "id": "HERITAGE-FUTURE-FUT-TL-2-222613641",
+      "kind": "FUTURE_RELEVANT_ITEM",
+      "label": "可影響未來事件的物證或工具",
+      "culture": "",
+      "era": "",
+      "historyRefs": [],
+      "futureRefs": [
+       "FUT-TL-2-222613641"
+      ],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     },
+     {
+      "id": "HERITAGE-FUTURE-FUT-TL-3-2042290510",
+      "kind": "FUTURE_RELEVANT_ITEM",
+      "label": "可影響未來事件的物證或工具",
+      "culture": "",
+      "era": "",
+      "historyRefs": [],
+      "futureRefs": [
+       "FUT-TL-3-2042290510"
+      ],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     },
+     {
+      "id": "HERITAGE-FUTURE-FUT-TL-4-165981800",
+      "kind": "FUTURE_RELEVANT_ITEM",
+      "label": "可影響未來事件的物證或工具",
+      "culture": "",
+      "era": "",
+      "historyRefs": [],
+      "futureRefs": [
+       "FUT-TL-4-165981800"
+      ],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     },
+     {
+      "id": "HERITAGE-FUTURE-FUT-TL-5-965912553",
+      "kind": "FUTURE_RELEVANT_ITEM",
+      "label": "可影響未來事件的物證或工具",
+      "culture": "",
+      "era": "",
+      "historyRefs": [],
+      "futureRefs": [
+       "FUT-TL-5-965912553"
+      ],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     },
+     {
+      "id": "HERITAGE-FUTURE-FUT-TL-6-199405759",
+      "kind": "FUTURE_RELEVANT_ITEM",
+      "label": "可影響未來事件的物證或工具",
+      "culture": "",
+      "era": "",
+      "historyRefs": [],
+      "futureRefs": [
+       "FUT-TL-6-199405759"
+      ],
+      "materializedItemIds": [],
+      "status": "UNMATERIALIZED"
+     }
+    ]
+   },
+   "documents": {
+    "version": 1,
+    "documents": []
+   },
+   "lazyGeneration": {
+    "version": 2,
+    "generationRevision": 0,
+    "plans": [],
+    "commits": []
+   },
+   "historyDepth": {
+    "version": 1,
+    "records": [
+     {
+      "historyId": "HIST-1",
+      "depth": "SKELETON",
+      "requestedDepth": "SKELETON",
+      "status": "IDLE",
+      "detail": {
+       "actors": [],
+       "places": [],
+       "chronology": [],
+       "accounts": [],
+       "documents": [],
+       "relics": [],
+       "solutionClues": []
+      },
+      "requestReasons": [],
+      "planId": null,
+      "lastError": "",
+      "updatedAt": 0
+     },
+     {
+      "historyId": "HIST-2",
+      "depth": "SKELETON",
+      "requestedDepth": "SKELETON",
+      "status": "IDLE",
+      "detail": {
+       "actors": [],
+       "places": [],
+       "chronology": [],
+       "accounts": [],
+       "documents": [],
+       "relics": [],
+       "solutionClues": []
+      },
+      "requestReasons": [],
+      "planId": null,
+      "lastError": "",
+      "updatedAt": 0
+     },
+     {
+      "historyId": "HIST-3",
+      "depth": "SKELETON",
+      "requestedDepth": "SKELETON",
+      "status": "IDLE",
+      "detail": {
+       "actors": [],
+       "places": [],
+       "chronology": [],
+       "accounts": [],
+       "documents": [],
+       "relics": [],
+       "solutionClues": []
+      },
+      "requestReasons": [],
+      "planId": null,
+      "lastError": "",
+      "updatedAt": 0
+     },
+     {
+      "historyId": "HIST-4",
+      "depth": "SKELETON",
+      "requestedDepth": "SKELETON",
+      "status": "IDLE",
+      "detail": {
+       "actors": [],
+       "places": [],
+       "chronology": [],
+       "accounts": [],
+       "documents": [],
+       "relics": [],
+       "solutionClues": []
+      },
+      "requestReasons": [],
+      "planId": null,
+      "lastError": "",
+      "updatedAt": 0
+     },
+     {
+      "historyId": "HIST-5",
+      "depth": "SKELETON",
+      "requestedDepth": "SKELETON",
+      "status": "IDLE",
+      "detail": {
+       "actors": [],
+       "places": [],
+       "chronology": [],
+       "accounts": [],
+       "documents": [],
+       "relics": [],
+       "solutionClues": []
+      },
+      "requestReasons": [],
+      "planId": null,
+      "lastError": "",
+      "updatedAt": 0
+     }
+    ]
+   },
+   "historyLegacy": {
+    "version": 1,
+    "records": []
+   },
+   "visibilityLocks": {
+    "version": 1
+   },
+   "causalCore": {
+    "version": 2,
+    "initializedAt": 1795025501999
+   },
+   "creation": {
+    "schemaVersion": 2,
+    "draft": {
+     "schemaVersion": 2,
+     "masterSeed": "elyndra-feature-test-world-v1",
+     "basic": {
+      "worldStyle": {
+       "mode": "fixed",
+       "value": "王道奇幻",
+       "locked": false
+      },
+      "worldScale": {
+       "mode": "fixed",
+       "value": "中型",
+       "locked": false
+      },
+      "targetPlayHours": 15,
+      "difficulty": "normal",
+      "customStyleDescription": ""
+     },
+     "advanced": {
+      "civilizationLevel": {
+       "mode": "style",
+       "value": 5,
+       "locked": false
+      },
+      "technologyLevel": {
+       "mode": "style",
+       "value": 4,
+       "locked": false
+      },
+      "magicLevel": {
+       "mode": "style",
+       "value": 7,
+       "locked": false
+      },
+      "civilizationCount": {
+       "mode": "style",
+       "value": 4,
+       "locked": false
+      },
+      "speciesCount": {
+       "mode": "style",
+       "value": 4,
+       "locked": false
+      },
+      "languageCount": {
+       "mode": "style",
+       "value": 5,
+       "locked": false
+      },
+      "politicalUnity": {
+       "mode": "style",
+       "value": 4,
+       "locked": false
+      },
+      "religionInfluence": {
+       "mode": "style",
+       "value": 5,
+       "locked": false
+      },
+      "resourceAbundance": {
+       "mode": "style",
+       "value": 5,
+       "locked": false
+      },
+      "worldDanger": {
+       "mode": "style",
+       "value": 5,
+       "locked": false
+      },
+      "warState": {
+       "mode": "style",
+       "value": "TENSION",
+       "locked": false
+      },
+      "unknownRatio": {
+       "mode": "style",
+       "value": 60,
+       "locked": false
+      },
+      "survivalIntensity": {
+       "mode": "style",
+       "value": 5,
+       "locked": false
+      }
+     },
+     "genesis": {
+      "worldShape": "AUTO",
+      "routeDensity": "NORMAL",
+      "historicalDepth": "ESTABLISHED",
+      "worldVolatility": "DYNAMIC",
+      "ancientPowerCount": 1,
+      "nomadicPowerCount": 0,
+      "independentInstitutionCount": 2,
+      "lostCivilizationCount": 1,
+      "mysteryDensity": "STANDARD",
+      "crisisIntensity": "STANDARD",
+      "playerCentrality": "LOW"
+     },
+     "player": {
+      "name": "測試者",
+      "origin": {
+       "type": "crossing",
+       "custom": ""
+      },
+      "role": {
+       "type": "ordinary",
+       "custom": ""
+      }
+     },
+     "customWorldDescription": "",
+     "storyPreferences": [],
+     "rules": {
+      "required": [],
+      "allowed": [],
+      "forbidden": []
+     }
+    },
+    "blueprint": {
+     "schemaVersion": 2,
+     "masterSeed": "elyndra-feature-test-world-v1",
+     "style": {
+      "value": "王道奇幻",
+      "source": "USER",
+      "locked": false
+     },
+     "scale": {
+      "value": "中型",
+      "source": "USER",
+      "locked": false
+     },
+     "targetPlayHours": 15,
+     "difficulty": "normal",
+     "customStyleDescription": "",
+     "advanced": {
+      "civilizationLevel": {
+       "value": 6,
+       "source": "STYLE",
+       "locked": false
+      },
+      "technologyLevel": {
+       "value": 4,
+       "source": "STYLE",
+       "locked": false
+      },
+      "magicLevel": {
+       "value": 8,
+       "source": "STYLE",
+       "locked": false
+      },
+      "civilizationCount": {
+       "value": 4,
+       "source": "STYLE",
+       "locked": false
+      },
+      "speciesCount": {
+       "value": 4,
+       "source": "STYLE",
+       "locked": false
+      },
+      "languageCount": {
+       "value": 5,
+       "source": "STYLE",
+       "locked": false
+      },
+      "politicalUnity": {
+       "value": 4,
+       "source": "STYLE",
+       "locked": false
+      },
+      "religionInfluence": {
+       "value": 6,
+       "source": "STYLE",
+       "locked": false
+      },
+      "resourceAbundance": {
+       "value": 6,
+       "source": "STYLE",
+       "locked": false
+      },
+      "worldDanger": {
+       "value": 6,
+       "source": "STYLE",
+       "locked": false
+      },
+      "warState": {
+       "value": "TENSION",
+       "source": "STYLE",
+       "locked": false
+      },
+      "unknownRatio": {
+       "value": 55,
+       "source": "STYLE",
+       "locked": false
+      },
+      "survivalIntensity": {
+       "value": 4,
+       "source": "STYLE",
+       "locked": false
+      }
+     },
+     "genesis": {
+      "worldShape": "AUTO",
+      "routeDensity": "NORMAL",
+      "historicalDepth": "ESTABLISHED",
+      "volatility": "DYNAMIC",
+      "ancientPowers": 1,
+      "nomadicPowers": 0,
+      "independentInstitutions": 2,
+      "lostCivilizations": 1,
+      "mysteryDensity": "STANDARD",
+      "crisisIntensity": "STANDARD",
+      "playerCentrality": "LOW"
+     },
+     "player": {
+      "name": "測試者",
+      "origin": {
+       "type": "crossing",
+       "custom": ""
+      },
+      "role": {
+       "type": "ordinary",
+       "custom": ""
+      }
+     },
+     "customWorldDescription": "",
+     "storyPreferences": [],
+     "rules": {
+      "required": [],
+      "allowed": [],
+      "forbidden": []
+     }
+    },
+    "blueprintProfile": {
+     "version": 1,
+     "origin": {
+      "type": "crossing",
+      "source": "USER",
+      "knowledgePolicy": "EARTH_ONLY",
+      "languagePolicy": "UNKNOWN",
+      "narrativeIdentity": {
+       "coreTension": "DISPLACEMENT",
+       "requiredSignals": [
+        "OUTSIDER_COGNITIVE_DISCONTINUITY"
+       ],
+       "forbiddenSignals": [
+        "UNEARNED_LOCAL_KNOWLEDGE",
+        "INSTANT_BELONGING"
+       ],
+       "proseContract": {
+        "mustShow": "從已知環境斷裂到陌生環境；第一幕用感官、限制或實際摩擦呈現玩家仍以外來者認知世界",
+        "mustAvoid": "直接解說世界真相、讓玩家立即熟悉地方文化或無代價融入當地"
+       }
+      }
+     },
+     "playerRole": {
+      "type": "ordinary",
+      "source": "USER"
+     },
+     "difficulty": {
+      "value": "normal",
+      "source": "USER"
+     },
+     "civilizationLevel": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "technologyLevel": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "magicLevel": {
+      "value": 8,
+      "source": "STYLE",
+      "locked": false
+     },
+     "civilizationCount": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "speciesCount": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "languageCount": {
+      "value": 5,
+      "source": "STYLE",
+      "locked": false
+     },
+     "politicalUnity": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "religionInfluence": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "resourceAbundance": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "worldDanger": {
+      "value": 6,
+      "source": "STYLE",
+      "locked": false
+     },
+     "warState": {
+      "value": "TENSION",
+      "source": "STYLE",
+      "locked": false
+     },
+     "unknownRatio": {
+      "value": 55,
+      "source": "STYLE",
+      "locked": false
+     },
+     "survivalIntensity": {
+      "value": 4,
+      "source": "STYLE",
+      "locked": false
+     },
+     "genesis": {
+      "worldShape": "AUTO",
+      "routeDensity": "NORMAL",
+      "historicalDepth": "ESTABLISHED",
+      "volatility": "DYNAMIC",
+      "ancientPowers": 1,
+      "nomadicPowers": 0,
+      "independentInstitutions": 2,
+      "lostCivilizations": 1,
+      "mysteryDensity": "STANDARD",
+      "crisisIntensity": "STANDARD",
+      "playerCentrality": "LOW"
+     },
+     "languageDifficulty": {
+      "value": "STANDARD",
+      "source": "USER"
+     },
+     "survivalRules": {
+      "hunger": true,
+      "fatigue": true,
+      "statusEffects": true,
+      "hpFloor": 0,
+      "injuryRecovery": "STANDARD",
+      "carryWeight": "STANDARD",
+      "environment": "STANDARD",
+      "permadeath": false
+     },
+     "mustExist": [],
+     "mayExist": [],
+     "forbidden": [],
+     "storyTendencies": [],
+     "inspiration": "",
+     "customStyleDescription": "",
+     "targetPlayHours": 15
+    },
+    "constitution": {
+     "version": 2,
+     "hardRules": [
+      {
+       "id": "WC2-CIVILIZATION_COUNT",
+       "kind": "COUNT_REQUIREMENT",
+       "target": "CIVILIZATION",
+       "minimum": 4,
+       "text": "主要文明／部落至少 4 個"
+      },
+      {
+       "id": "WC2-SPECIES_COUNT",
+       "kind": "COUNT_REQUIREMENT",
+       "target": "SPECIES",
+       "minimum": 4,
+       "text": "智慧種族至少 4 個"
+      },
+      {
+       "id": "WC2-LANGUAGE_COUNT",
+       "kind": "COUNT_REQUIREMENT",
+       "target": "LANGUAGE",
+       "minimum": 5,
+       "text": "語言至少 5 個"
+      },
+      {
+       "id": "WC2-DIFFICULTY",
+       "kind": "DIFFICULTY",
+       "text": "難度規則：普通"
+      },
+      {
+       "id": "WC2-ORIGIN",
+       "kind": "ORIGIN",
+       "text": "玩家起源：穿越"
+      }
+     ],
+     "softRules": []
+    },
+    "difficultyRules": {
+     "id": "normal",
+     "label": "普通",
+     "hunger": true,
+     "fatigue": true,
+     "statusEffects": true,
+     "hpFloor": 0,
+     "savePolicy": "FREE",
+     "languageBarrier": "STANDARD",
+     "injuryRecovery": "STANDARD",
+     "carryWeight": "STANDARD",
+     "environment": "STANDARD",
+     "permadeath": false
+    },
+    "originProfile": {
+     "id": "WC2_CROSSING",
+     "label": "穿越",
+     "era": "contemporary",
+     "originWorld": "Earth",
+     "background": "穿越起源；具體身份、開局位置與因果由 World Compiler 依 World Constitution 建立。",
+     "commonKnowledge": [
+      "保留現代地球的一般生活、衛生與基礎科學常識。",
+      "現代常識不等於異世界 Canon。"
+     ],
+     "defaultValues": [],
+     "initialAssumptions": [
+      "合法身份：NONE",
+      "語言起點：UNKNOWN",
+      "知識邊界：EARTH_ONLY"
+     ],
+     "worldKnowledgeBoundary": "World Creation 2.0 origin policy=EARTH_ONLY; 不得把 hidden/director truth 當成玩家已知資訊。",
+     "legalStatus": "NONE",
+     "languagePolicy": "UNKNOWN",
+     "knowledgePolicy": "EARTH_ONLY",
+     "openingBias": "ARRIVAL_ANOMALY",
+     "narrativeIdentity": {
+      "coreTension": "DISPLACEMENT",
+      "requiredSignals": [
+       "OUTSIDER_COGNITIVE_DISCONTINUITY"
+      ],
+      "forbiddenSignals": [
+       "UNEARNED_LOCAL_KNOWLEDGE",
+       "INSTANT_BELONGING"
+      ],
+      "proseContract": {
+       "mustShow": "從已知環境斷裂到陌生環境；第一幕用感官、限制或實際摩擦呈現玩家仍以外來者認知世界",
+       "mustAvoid": "直接解說世界真相、讓玩家立即熟悉地方文化或無代價融入當地"
+      }
+     }
+    },
+    "role": {
+     "id": "ordinary",
+     "label": "普通人",
+     "custom": "",
+     "bias": {
+      "heroicOpportunity": 1,
+      "factionAttention": 1,
+      "highRiskExposure": 1
+     }
+    },
+    "contract": {
+     "version": 2,
+     "title": "世界契約",
+     "worldStyle": "王道奇幻",
+     "worldScale": "中型",
+     "targetPlayHours": 15,
+     "difficulty": "普通",
+     "origin": "穿越",
+     "role": "普通人",
+     "metrics": {
+      "civilization": 6,
+      "technology": 4,
+      "magic": 8,
+      "civilizations": 4,
+      "species": 4,
+      "languages": 5,
+      "politicalUnity": 4,
+      "religion": 6,
+      "resources": 6,
+      "danger": 6,
+      "survival": 4,
+      "unknownRatio": 55,
+      "warState": "TENSION"
+     },
+     "difficultyFlags": {
+      "hunger": true,
+      "fatigue": true,
+      "statusEffects": true,
+      "savePolicy": "FREE",
+      "languageBarrier": "STANDARD",
+      "permadeath": false
+     },
+     "structure": [
+      "文明程度 6/10 · 科技 4/10 · 魔法 8/10",
+      "主要文明／部落約 4 · 智慧種族約 4 · 語言約 5",
+      "政治統一 4/10 · 宗教影響 6/10 · 資源 6/10",
+      "世界危險 6/10 · 生存強度 4/10 · 未知區域約 55% · TENSION"
+     ],
+     "difficultyRules": [
+      "飢餓系統啟用",
+      "疲勞系統啟用",
+      "負面狀態啟用",
+      "可自由存檔",
+      "標準語言障礙",
+      "預設不使用永久死亡"
+     ],
+     "storyPreferences": [],
+     "required": [],
+     "allowed": [],
+     "forbidden": [],
+     "unknown": [
+      "世界真正歷史",
+      "主要勢力真正目的",
+      "尚未探索區域與文明",
+      "隱藏世界真相",
+      "故事傾向是否、何時以及如何發生"
+     ],
+     "customWorldDescription": ""
+    }
+   },
+   "language": "zh-Hant",
+   "originOpeningAcceptance": {
+    "status": "VERIFIED",
+    "complianceStatus": "PASS",
+    "semanticSource": "TEST_FIXTURE"
+   },
+   "theme": "燈塔熄滅後的沿海冒險",
+   "bible": {
+    "era": "燈塔紀",
+    "centralConflict": "燈塔熄滅後，灰燼守望與商會爭奪沿海秩序",
+    "magicCost": "施法會消耗體內魔力，強力法術需要魔晶粉或月光草等施法材料",
+    "startingRegion": "潮聲海岸",
+    "startingSettlement": "試煉鎮",
+    "startingLocation": "試煉鎮廣場",
+    "ancientTruth": "燈塔其實是封住迴響的封印網",
+    "currentCrisis": "迴響遺跡的封印正在鬆動，哥布林被迴響驅趕到地表",
+    "tone": "冒險而明亮，但危險真實存在",
+    "civilization": {
+     "level": 5,
+     "stage": "城邦文明",
+     "infrastructure": "石板道路、燈塔殘骸與港口",
+     "literacy": "商人與書記識字",
+     "mobility": "商隊沿鹽路往來"
+    },
+    "communication": {
+     "name": "潮聲貝",
+     "medium": "成對的海螺貝",
+     "description": "對著潮聲貝說話，配對的另一枚會傳出聲音",
+     "latency": "NEAR_INSTANT",
+     "range": "REGIONAL",
+     "accessRule": "ENCOUNTERED",
+     "constraints": "需先與對方交換潮聲貝",
+     "realtime": true,
+     "civilizationLevel": 5,
+     "magicLevel": 4,
+     "capability": {
+      "maxLatency": "INSTANT",
+      "maxRange": "WORLD",
+      "downgraded": false
+     }
+    },
+    "designLogic": null,
+    "weatherSystem": {
+     "identity": "試煉之境的天氣由海風與魔力潮共同推動",
+     "source": "海風與魔力潮",
+     "cycle": "晴、霧、雷雨在數個時段間輪替",
+     "forecastability": "MEDIUM",
+     "phenomena": [
+      {
+       "id": "WTH-CLEAR",
+       "name": "晴空",
+       "observableName": "天空晴朗",
+       "description": "海風平穩",
+       "sensoryCue": "陽光照在石板路上。",
+       "rarity": "COMMON",
+       "weight": 45,
+       "durationMin": 120,
+       "durationMax": 300,
+       "danger": 0,
+       "actionModifiers": {},
+       "tags": [],
+       "transitions": []
+      },
+      {
+       "id": "WTH-FOG",
+       "name": "濃霧",
+       "observableName": "白霧吞沒遠處",
+       "description": "海霧倒灌進林道",
+       "sensoryCue": "十步外的樹影已經看不清。",
+       "rarity": "UNCOMMON",
+       "weight": 25,
+       "durationMin": 60,
+       "durationMax": 180,
+       "danger": 1,
+       "actionModifiers": {
+        "OBSERVE": -2,
+        "TRAVEL": -1
+       },
+       "tags": [],
+       "transitions": []
+      },
+      {
+       "id": "WTH-STORM",
+       "name": "雷雨",
+       "observableName": "雷聲與暴雨",
+       "description": "魔力潮引來帶電的暴雨",
+       "sensoryCue": "雨點砸在屋簷上，遠方雷光一閃。",
+       "rarity": "UNCOMMON",
+       "weight": 20,
+       "durationMin": 60,
+       "durationMax": 150,
+       "danger": 2,
+       "actionModifiers": {
+        "TRAVEL": -2,
+        "RISKY": -1
+       },
+       "tags": [],
+       "transitions": []
+      },
+      {
+       "id": "WTH-MANA",
+       "name": "魔力潮",
+       "observableName": "空氣裡浮著藍色光點",
+       "description": "魔力潮湧上地表",
+       "sensoryCue": "指尖碰到的光點帶著微微刺痛。",
+       "rarity": "RARE",
+       "weight": 10,
+       "durationMin": 45,
+       "durationMax": 120,
+       "danger": 1,
+       "actionModifiers": {
+        "OBSERVE": 1
+       },
+       "tags": [],
+       "transitions": []
+      }
+     ],
+     "seedMagic": 4
+    }
+   },
+   "summary": "手工建立的功能測試世界：沿海小鎮、遺跡地城、哥布林威脅、商店、魔法與勢力都已就緒，不需要 AI 生成。",
+   "storyArchitectureEvaluation": {
+    "version": 2,
+    "status": "REVIEW",
+    "valid": true,
+    "legacy": true,
+    "score": 60,
+    "checks": [],
+    "findings": [],
+    "hardErrors": [],
+    "reason": "LEGACY_ARCHITECTURE"
+   },
+   "originOpeningCompliance": {
+    "status": "PASS",
+    "valid": true,
+    "errors": [],
+    "coreTension": {
+     "type": "DISPLACEMENT",
+     "status": "PASS",
+     "evidence": "開場由現代街頭斷裂到陌生石板廣場。"
+    },
+    "requiredSignals": {
+     "passed": 1,
+     "total": 1,
+     "rows": [
+      {
+       "signal": "OUTSIDER_COGNITIVE_DISCONTINUITY",
+       "status": "PASS",
+       "evidence": "摸向手機卻只摸到粗布、聽不懂叫賣聲。",
+       "violation": false
+      }
+     ]
+    },
+    "forbiddenSignals": {
+     "violations": 0,
+     "total": 2,
+     "rows": [
+      {
+       "signal": "UNEARNED_LOCAL_KNOWLEDGE",
+       "status": "ABSENT",
+       "evidence": "",
+       "violation": false
+      },
+      {
+       "signal": "INSTANT_BELONGING",
+       "status": "ABSENT",
+       "evidence": "",
+       "violation": false
+      }
+     ]
+    },
+    "epistemicOverride": false,
+    "openingOverride": false,
+    "narrativeAuthorityOverride": false,
+    "knowledgeLeakCodes": [],
+    "semanticSource": "TEST_FIXTURE",
+    "semanticError": "",
+    "notes": []
+   },
+   "genesisEvaluation": {
+    "version": 1,
+    "provenance": "RECONSTRUCTED",
+    "status": "PARTIAL",
+    "valid": true,
+    "score": 72,
+    "summary": {
+     "total": 18,
+     "pass": 8,
+     "partial": 10,
+     "fail": 0
+    },
+    "dimensions": {
+     "TOPOLOGY": {
+      "status": "PARTIAL",
+      "score": 67,
+      "checks": [
+       {
+        "dimension": "TOPOLOGY",
+        "code": "TOPOLOGY_START_ANCHOR",
+        "status": "PASS",
+        "evidence": "Bible=潮聲海岸/試煉鎮廣場; generatedLocation=試煉鎮廣場",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "TOPOLOGY",
+        "code": "TOPOLOGY_SHAPE_EVIDENCE",
+        "status": "PARTIAL",
+        "evidence": "requested=AUTO; evidence=no explicit topology evidence",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "TOPOLOGY",
+        "code": "TOPOLOGY_ROUTE_DENSITY",
+        "status": "PARTIAL",
+        "evidence": "requested=NORMAL targetEdges=2 actualEdges=0",
+        "provenance": "RECONSTRUCTED"
+       }
+      ]
+     },
+     "CIVILIZATION": {
+      "status": "PARTIAL",
+      "score": 67,
+      "checks": [
+       {
+        "dimension": "CIVILIZATION",
+        "code": "CIVILIZATION_PROFILE_COMPLETE",
+        "status": "PASS",
+        "evidence": "present=5/5",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "CIVILIZATION",
+        "code": "CIVILIZATION_BLUEPRINT_COUNTS",
+        "status": "PARTIAL",
+        "evidence": "civilizations=0/4; species=0/4; languages=0/5",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "CIVILIZATION",
+        "code": "CIVILIZATION_LOCAL_VARIATION",
+        "status": "PARTIAL",
+        "evidence": "distinctCultureIdentities=0",
+        "provenance": "RECONSTRUCTED"
+       }
+      ]
+     },
+     "POLITICAL_GRAPH": {
+      "status": "PARTIAL",
+      "score": 67,
+      "checks": [
+       {
+        "dimension": "POLITICAL_GRAPH",
+        "code": "POLITICAL_POWER_TARGETS",
+        "status": "PARTIAL",
+        "evidence": "configuredGroups=3; openingFactions=1",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "POLITICAL_GRAPH",
+        "code": "POLITICAL_RELATIONS",
+        "status": "PARTIAL",
+        "evidence": "explicitRelationEdges=0",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "POLITICAL_GRAPH",
+        "code": "POLITICAL_PRESSURE_LINK",
+        "status": "PASS",
+        "evidence": "crisis=true; linkedTimelinePressure=true",
+        "provenance": "RECONSTRUCTED"
+       }
+      ]
+     },
+     "ORIGIN_COMPATIBILITY": {
+      "status": "PARTIAL",
+      "score": 75,
+      "checks": [
+       {
+        "dimension": "ORIGIN_COMPATIBILITY",
+        "code": "ORIGIN_FOUR_LAYER_COMPLIANCE",
+        "status": "PASS",
+        "evidence": "status=PASS; errors=none",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "ORIGIN_COMPATIBILITY",
+        "code": "ORIGIN_SPAWN_ANCHOR",
+        "status": "PARTIAL",
+        "evidence": "origin=CROSSING; knowledgePolicy=EARTH_ONLY; spawnPolicy=<missing>; anchor=試煉鎮廣場",
+        "provenance": "RECONSTRUCTED"
+       }
+      ]
+     },
+     "PROGRESSIVE_REALIZATION": {
+      "status": "PARTIAL",
+      "score": 83,
+      "checks": [
+       {
+        "dimension": "PROGRESSIVE_REALIZATION",
+        "code": "PROGRESSIVE_HIDDEN_FACT_SEPARATION",
+        "status": "PASS",
+        "evidence": "no exact hidden-fact disclosure found in opening or public facts",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "PROGRESSIVE_REALIZATION",
+        "code": "PROGRESSIVE_BOOTSTRAP_SCOPE",
+        "status": "PARTIAL",
+        "evidence": "openingCounts=locations:2,npcs:2,factions:1,sideQuests:1; targetCaps=locations:1,npcs:1,factions:1,sideQuests:1",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "PROGRESSIVE_REALIZATION",
+        "code": "PROGRESSIVE_PLAYER_CENTRALITY",
+        "status": "PASS",
+        "evidence": "requested=LOW; exclusiveHeroClaim=false; storyEngines=0",
+        "provenance": "RECONSTRUCTED"
+       }
+      ]
+     },
+     "HISTORY_INTEGRATION": {
+      "status": "PARTIAL",
+      "score": 75,
+      "checks": [
+       {
+        "dimension": "HISTORY_INTEGRATION",
+        "code": "HISTORY_DEPTH_REALIZATION",
+        "status": "PASS",
+        "evidence": "requested=ESTABLISHED; records=5; reconstructedFloor=4",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "HISTORY_INTEGRATION",
+        "code": "HISTORY_REFERENCE_INTEGRITY",
+        "status": "PARTIAL",
+        "evidence": "historyIds=5; referencedIds=0",
+        "provenance": "RECONSTRUCTED"
+       }
+      ]
+     },
+     "MYSTERY_INTEGRITY": {
+      "status": "PARTIAL",
+      "score": 75,
+      "checks": [
+       {
+        "dimension": "MYSTERY_INTEGRITY",
+        "code": "MYSTERY_DENSITY_REALIZATION",
+        "status": "PARTIAL",
+        "evidence": "requested=STANDARD; hiddenFacts=1; reconstructedFloor=2",
+        "provenance": "RECONSTRUCTED"
+       },
+       {
+        "dimension": "MYSTERY_INTEGRITY",
+        "code": "MYSTERY_PUBLIC_HIDDEN_SPLIT",
+        "status": "PASS",
+        "evidence": "publicFacts=3; hiddenFacts=1",
+        "provenance": "RECONSTRUCTED"
+       }
+      ]
+     }
+    },
+    "checks": [
+     {
+      "dimension": "TOPOLOGY",
+      "code": "TOPOLOGY_START_ANCHOR",
+      "status": "PASS",
+      "evidence": "Bible=潮聲海岸/試煉鎮廣場; generatedLocation=試煉鎮廣場",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "TOPOLOGY",
+      "code": "TOPOLOGY_SHAPE_EVIDENCE",
+      "status": "PARTIAL",
+      "evidence": "requested=AUTO; evidence=no explicit topology evidence",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "TOPOLOGY",
+      "code": "TOPOLOGY_ROUTE_DENSITY",
+      "status": "PARTIAL",
+      "evidence": "requested=NORMAL targetEdges=2 actualEdges=0",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "CIVILIZATION",
+      "code": "CIVILIZATION_PROFILE_COMPLETE",
+      "status": "PASS",
+      "evidence": "present=5/5",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "CIVILIZATION",
+      "code": "CIVILIZATION_BLUEPRINT_COUNTS",
+      "status": "PARTIAL",
+      "evidence": "civilizations=0/4; species=0/4; languages=0/5",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "CIVILIZATION",
+      "code": "CIVILIZATION_LOCAL_VARIATION",
+      "status": "PARTIAL",
+      "evidence": "distinctCultureIdentities=0",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "POLITICAL_GRAPH",
+      "code": "POLITICAL_POWER_TARGETS",
+      "status": "PARTIAL",
+      "evidence": "configuredGroups=3; openingFactions=1",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "POLITICAL_GRAPH",
+      "code": "POLITICAL_RELATIONS",
+      "status": "PARTIAL",
+      "evidence": "explicitRelationEdges=0",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "POLITICAL_GRAPH",
+      "code": "POLITICAL_PRESSURE_LINK",
+      "status": "PASS",
+      "evidence": "crisis=true; linkedTimelinePressure=true",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "ORIGIN_COMPATIBILITY",
+      "code": "ORIGIN_FOUR_LAYER_COMPLIANCE",
+      "status": "PASS",
+      "evidence": "status=PASS; errors=none",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "ORIGIN_COMPATIBILITY",
+      "code": "ORIGIN_SPAWN_ANCHOR",
+      "status": "PARTIAL",
+      "evidence": "origin=CROSSING; knowledgePolicy=EARTH_ONLY; spawnPolicy=<missing>; anchor=試煉鎮廣場",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "PROGRESSIVE_REALIZATION",
+      "code": "PROGRESSIVE_HIDDEN_FACT_SEPARATION",
+      "status": "PASS",
+      "evidence": "no exact hidden-fact disclosure found in opening or public facts",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "PROGRESSIVE_REALIZATION",
+      "code": "PROGRESSIVE_BOOTSTRAP_SCOPE",
+      "status": "PARTIAL",
+      "evidence": "openingCounts=locations:2,npcs:2,factions:1,sideQuests:1; targetCaps=locations:1,npcs:1,factions:1,sideQuests:1",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "PROGRESSIVE_REALIZATION",
+      "code": "PROGRESSIVE_PLAYER_CENTRALITY",
+      "status": "PASS",
+      "evidence": "requested=LOW; exclusiveHeroClaim=false; storyEngines=0",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "HISTORY_INTEGRATION",
+      "code": "HISTORY_DEPTH_REALIZATION",
+      "status": "PASS",
+      "evidence": "requested=ESTABLISHED; records=5; reconstructedFloor=4",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "HISTORY_INTEGRATION",
+      "code": "HISTORY_REFERENCE_INTEGRITY",
+      "status": "PARTIAL",
+      "evidence": "historyIds=5; referencedIds=0",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "MYSTERY_INTEGRITY",
+      "code": "MYSTERY_DENSITY_REALIZATION",
+      "status": "PARTIAL",
+      "evidence": "requested=STANDARD; hiddenFacts=1; reconstructedFloor=2",
+      "provenance": "RECONSTRUCTED"
+     },
+     {
+      "dimension": "MYSTERY_INTEGRITY",
+      "code": "MYSTERY_PUBLIC_HIDDEN_SPLIT",
+      "status": "PASS",
+      "evidence": "publicFacts=3; hiddenFacts=1",
+      "provenance": "RECONSTRUCTED"
+     }
+    ],
+    "findings": [
+     {
+      "code": "TOPOLOGY_SHAPE_EVIDENCE",
+      "dimension": "TOPOLOGY",
+      "severity": "MEDIUM",
+      "status": "PARTIAL",
+      "evidence": "requested=AUTO; evidence=no explicit topology evidence",
+      "problem": "Blueprint scope is not fully realized yet.",
+      "recommendation": "Keep this item explicitly deferred and realize it through the existing pipeline when its dependencies are available.",
+      "requiresRegeneration": false
+     },
+     {
+      "code": "TOPOLOGY_ROUTE_DENSITY",
+      "dimension": "TOPOLOGY",
+      "severity": "MEDIUM",
+      "status": "PARTIAL",
+      "evidence": "requested=NORMAL targetEdges=2 actualEdges=0",
+      "problem": "Blueprint scope is not fully realized yet.",
+      "recommendation": "Keep this item explicitly deferred and realize it through the existing pipeline when its dependencies are available.",
+      "requiresRegeneration": false
+     },
+     {
+      "code": "CIVILIZATION_BLUEPRINT_COUNTS",
+      "dimension": "CIVILIZATION",
+      "severity": "MEDIUM",
+      "status": "PARTIAL",
+      "evidence": "civilizations=0/4; species=0/4; languages=0/5",
+      "problem": "Blueprint scope is not fully realized yet.",
+      "recommendation": "Keep this item explicitly deferred and realize it through the existing pipeline when its dependencies are available.",
+      "requiresRegeneration": false
+     },
+     {
+      "code": "CIVILIZATION_LOCAL_VARIATION",
+      "dimension": "CIVILIZATION",
+      "severity": "MEDIUM",
+      "status": "PARTIAL",
+      "evidence": "distinctCultureIdentities=0",
+      "problem": "Blueprint scope is not fully realized yet.",
+      "recommendation": "Keep this item explicitly deferred and realize it through the existing pipeline when its dependencies are available.",
+      "requiresRegeneration": false
+     },
+     {
+      "code": "POLITICAL_POWER_TARGETS",
+      "dimension": "POLITICAL_GRAPH",
+      "severity": "MEDIUM",
+      "status": "PARTIAL",
+      "evidence": "configuredGroups=3; openingFactions=1",
+      "problem": "Blueprint scope is not fully realized yet.",
+      "recommendation": "Keep this item explicitly deferred and realize it through the existing pipeline when its dependencies are available.",
+      "requiresRegeneration": false
+     },
+     {
+      "code": "POLITICAL_RELATIONS",
+      "dimension": "POLITICAL_GRAPH",
+      "severity": "MEDIUM",
+      "status": "PARTIAL",
+      "evidence": "explicitRelationEdges=0",
+      "problem": "Blueprint scope is not fully realized yet.",
+      "recommendation": "Keep this item explicitly deferred and realize it through the existing pipeline when its dependencies are available.",
+      "requiresRegeneration": false
+     },
+     {
+      "code": "ORIGIN_SPAWN_ANCHOR",
+      "dimension": "ORIGIN_COMPATIBILITY",
+      "severity": "MEDIUM",
+      "status": "PARTIAL",
+      "evidence": "origin=CROSSING; knowledgePolicy=EARTH_ONLY; spawnPolicy=<missing>; anchor=試煉鎮廣場",
+      "problem": "Blueprint scope is not fully realized yet.",
+      "recommendation": "Keep this item explicitly deferred and realize it through the existing pipeline when its dependencies are available.",
+      "requiresRegeneration": false
+     },
+     {
+      "code": "PROGRESSIVE_BOOTSTRAP_SCOPE",
+      "dimension": "PROGRESSIVE_REALIZATION",
+      "severity": "MEDIUM",
+      "status": "PARTIAL",
+      "evidence": "openingCounts=locations:2,npcs:2,factions:1,sideQuests:1; targetCaps=locations:1,npcs:1,factions:1,sideQuests:1",
+      "problem": "Blueprint scope is not fully realized yet.",
+      "recommendation": "Keep this item explicitly deferred and realize it through the existing pipeline when its dependencies are available.",
+      "requiresRegeneration": false
+     },
+     {
+      "code": "HISTORY_REFERENCE_INTEGRITY",
+      "dimension": "HISTORY_INTEGRATION",
+      "severity": "MEDIUM",
+      "status": "PARTIAL",
+      "evidence": "historyIds=5; referencedIds=0",
+      "problem": "Blueprint scope is not fully realized yet.",
+      "recommendation": "Keep this item explicitly deferred and realize it through the existing pipeline when its dependencies are available.",
+      "requiresRegeneration": false
+     },
+     {
+      "code": "MYSTERY_DENSITY_REALIZATION",
+      "dimension": "MYSTERY_INTEGRITY",
+      "severity": "MEDIUM",
+      "status": "PARTIAL",
+      "evidence": "requested=STANDARD; hiddenFacts=1; reconstructedFloor=2",
+      "problem": "Blueprint scope is not fully realized yet.",
+      "recommendation": "Keep this item explicitly deferred and realize it through the existing pipeline when its dependencies are available.",
+      "requiresRegeneration": false
+     }
+    ],
+    "hardErrors": [],
+    "partialRealization": [
+     {
+      "dimension": "TOPOLOGY",
+      "code": "TOPOLOGY_SHAPE_EVIDENCE",
+      "reason": "世界敘述尚未明確落實所選骨架；需由地理階段提供可核對的地形證據。"
+     },
+     {
+      "dimension": "TOPOLOGY",
+      "code": "TOPOLOGY_ROUTE_DENSITY",
+      "reason": "候選尚未包含足夠的明確路網；把剩餘路網列為 lazy realization，不推定路線已存在。"
+     },
+     {
+      "dimension": "CIVILIZATION",
+      "code": "CIVILIZATION_BLUEPRINT_COUNTS",
+      "reason": "尚未實現的文明／種族／語言目標保留為延後 realization，不能視為已達成。"
+     },
+     {
+      "dimension": "CIVILIZATION",
+      "code": "CIVILIZATION_LOCAL_VARIATION",
+      "reason": "現有開局樣本未能證明多個地方制度或文化差異。"
+     },
+     {
+      "dimension": "POLITICAL_GRAPH",
+      "code": "POLITICAL_POWER_TARGETS",
+      "reason": "Blueprint 所需政治群體仍未全部具體化；列為 deferred scope。"
+     },
+     {
+      "dimension": "POLITICAL_GRAPH",
+      "code": "POLITICAL_RELATIONS",
+      "reason": "尚無可驗證的勢力關係邊；需要在後續社會／政治 realization 建立。"
+     },
+     {
+      "dimension": "ORIGIN_COMPATIBILITY",
+      "code": "ORIGIN_SPAWN_ANCHOR",
+      "reason": "需要確認開局地點存在且 World Opening 明列起源生成／裝備政策；不因此公開地點 Canon 名稱。"
+     },
+     {
+      "dimension": "PROGRESSIVE_REALIZATION",
+      "code": "PROGRESSIVE_BOOTSTRAP_SCOPE",
+      "reason": "開局候選超出建議 bootstrap cap；需要確認額外內容不會一次揭露未知世界。"
+     },
+     {
+      "dimension": "HISTORY_INTEGRATION",
+      "code": "HISTORY_REFERENCE_INTEGRITY",
+      "reason": "generation 與 Timeline 的 historyRefs 必須指向本候選既有 HIST ID。"
+     },
+     {
+      "dimension": "MYSTERY_INTEGRITY",
+      "code": "MYSTERY_DENSITY_REALIZATION",
+      "reason": "Hidden mystery inventory 尚未達到 Blueprint 建議的初始 floor。"
+     }
+    ],
+    "blueprintPlan": {
+     "version": 1,
+     "provenance": "RECONSTRUCTED",
+     "topology": {
+      "worldShape": "AUTO",
+      "routeDensity": "NORMAL",
+      "anchor": {
+       "region": "BLUEPRINT_STARTING_REGION",
+       "location": "BLUEPRINT_STARTING_LOCATION"
+      },
+      "routeTargets": 2
+     },
+     "civilization": {
+      "levels": {
+       "civilization": 6,
+       "technology": 4,
+       "magic": 8
+      },
+      "targetCounts": {
+       "civilizations": 4,
+       "species": 4,
+       "languages": 5
+      },
+      "deferredUntilRealized": true
+     },
+     "politicalGraph": {
+      "targetGroups": 3,
+      "ancientPowers": 1,
+      "nomadicPowers": 0,
+      "independentInstitutions": 2,
+      "requireRelations": true
+     },
+     "originCompatibility": {
+      "originId": "CROSSING",
+      "knowledgePolicy": "EARTH_ONLY",
+      "languagePolicy": "UNKNOWN",
+      "preserveUnknownWorldName": true
+     },
+     "history": {
+      "depth": "ESTABLISHED",
+      "openingHistoryMinimum": 3,
+      "realizationFloor": 4,
+      "lostCivilizationTarget": 1
+     },
+     "mystery": {
+      "density": "STANDARD",
+      "openingHiddenFactFloor": 2,
+      "keepHiddenFactsOutOfOpening": true
+     },
+     "progressiveRealization": {
+      "volatility": "DYNAMIC",
+      "crisisIntensity": "STANDARD",
+      "playerCentrality": "LOW",
+      "initialEntityCaps": {
+       "locations": 1,
+       "npcs": 1,
+       "factions": 1,
+       "sideQuests": 1
+      },
+      "deferredScopes": [
+       "ROUTE_NETWORK",
+       "CIVILIZATION_CATALOG",
+       "POLITICAL_RELATIONS",
+       "HISTORY_DEEPENING",
+       "MYSTERY_EVIDENCE"
+      ]
+     },
+     "milestones": {
+      "bootstrap": [
+       "WORLD_IDENTITY",
+       "STARTING_REGION",
+       "STARTING_LOCATION",
+       "ORIGIN_OPENING",
+       "HISTORY_SKELETON"
+      ],
+      "deferred": [
+       "ROUTE_NETWORK",
+       "REMAINING_BLUEPRINT_COUNTS",
+       "POLITICAL_GRAPH",
+       "HISTORY_DEEPENING",
+       "MYSTERY_EVIDENCE"
+      ]
+     }
+    }
+   },
+   "genesisPlan": {
+    "version": 1,
+    "provenance": "RECONSTRUCTED",
+    "topology": {
+     "worldShape": "AUTO",
+     "routeDensity": "NORMAL",
+     "anchor": {
+      "region": "BLUEPRINT_STARTING_REGION",
+      "location": "BLUEPRINT_STARTING_LOCATION"
+     },
+     "routeTargets": 2
+    },
+    "civilization": {
+     "levels": {
+      "civilization": 6,
+      "technology": 4,
+      "magic": 8
+     },
+     "targetCounts": {
+      "civilizations": 4,
+      "species": 4,
+      "languages": 5
+     },
+     "deferredUntilRealized": true
+    },
+    "politicalGraph": {
+     "targetGroups": 3,
+     "ancientPowers": 1,
+     "nomadicPowers": 0,
+     "independentInstitutions": 2,
+     "requireRelations": true
+    },
+    "originCompatibility": {
+     "originId": "CROSSING",
+     "knowledgePolicy": "EARTH_ONLY",
+     "languagePolicy": "UNKNOWN",
+     "preserveUnknownWorldName": true
+    },
+    "history": {
+     "depth": "ESTABLISHED",
+     "openingHistoryMinimum": 3,
+     "realizationFloor": 4,
+     "lostCivilizationTarget": 1
+    },
+    "mystery": {
+     "density": "STANDARD",
+     "openingHiddenFactFloor": 2,
+     "keepHiddenFactsOutOfOpening": true
+    },
+    "progressiveRealization": {
+     "volatility": "DYNAMIC",
+     "crisisIntensity": "STANDARD",
+     "playerCentrality": "LOW",
+     "initialEntityCaps": {
+      "locations": 1,
+      "npcs": 1,
+      "factions": 1,
+      "sideQuests": 1
+     },
+     "deferredScopes": [
+      "ROUTE_NETWORK",
+      "CIVILIZATION_CATALOG",
+      "POLITICAL_RELATIONS",
+      "HISTORY_DEEPENING",
+      "MYSTERY_EVIDENCE"
+     ]
+    },
+    "milestones": {
+     "bootstrap": [
+      "WORLD_IDENTITY",
+      "STARTING_REGION",
+      "STARTING_LOCATION",
+      "ORIGIN_OPENING",
+      "HISTORY_SKELETON"
+     ],
+     "deferred": [
+      "ROUTE_NETWORK",
+      "REMAINING_BLUEPRINT_COUNTS",
+      "POLITICAL_GRAPH",
+      "HISTORY_DEEPENING",
+      "MYSTERY_EVIDENCE"
+     ]
+    }
+   },
+   "experience": {
+    "version": 1,
+    "opening": {
+     "hookPresented": true,
+     "hookEngaged": false,
+     "hookId": "HOOK-f9e4ce20-9d5e-42d0-b3b3-ef835f98e676",
+     "presentedDay": 1,
+     "engagedDay": null
+    },
+    "projection": {
+     "cursor": 1,
+     "projectedEventIds": []
+    },
+    "session": {
+     "lastCheckpointDay": 1,
+     "checkpoints": []
+    }
+   },
+   "graph": {
+    "nodes": [
+     {
+      "id": "EVN-0273249c-3008-4ccb-80f1-db1d0ae78fcc",
+      "type": "event",
+      "label": "完成支線任務：初次跑腿，獲得 8 潮銀",
+      "visibility": "public",
+      "eventId": "0273249c-3008-4ccb-80f1-db1d0ae78fcc",
+      "day": 1,
+      "canonical": true
+     },
+     {
+      "id": "66893847-c136-4ba2-b278-f3ec1378746c",
+      "type": "conflict",
+      "label": "燈塔熄滅後，灰燼守望與商會爭奪沿海秩序",
+      "visibility": "discoverable",
+      "canonical": true
+     },
+     {
+      "id": "d69e6724-8812-48d8-9a77-88acef3d5b73",
+      "type": "secret",
+      "label": "燈塔其實是封住迴響的封印網",
+      "visibility": "hidden",
+      "canonical": true
+     },
+     {
+      "id": "7d41a5ca-a455-485b-b201-60bd562b6f93",
+      "type": "crisis",
+      "label": "迴響遺跡的封印正在鬆動，哥布林被迴響驅趕到地表",
+      "visibility": "discoverable",
+      "canonical": true
+     },
+     {
+      "id": "29bf71bb-fbc2-45d6-a5d7-34335149271f",
+      "type": "rule",
+      "label": "施法會消耗體內魔力，強力法術需要魔晶粉或月光草等施法材料",
+      "visibility": "discoverable",
+      "canonical": true
+     }
+    ],
+    "edges": [
+     {
+      "from": "d69e6724-8812-48d8-9a77-88acef3d5b73",
+      "to": "7d41a5ca-a455-485b-b201-60bd562b6f93",
+      "type": "CAUSES"
+     },
+     {
+      "from": "66893847-c136-4ba2-b278-f3ec1378746c",
+      "to": "7d41a5ca-a455-485b-b201-60bd562b6f93",
+      "type": "PRESSURES"
+     },
+     {
+      "from": "29bf71bb-fbc2-45d6-a5d7-34335149271f",
+      "to": "66893847-c136-4ba2-b278-f3ec1378746c",
+      "type": "CONSTRAINS"
+     }
+    ],
+    "expansions": []
+   },
+   "travel": {
+    "version": 1,
+    "routes": [
+     {
+      "id": "RTE-46369b11-1419-4ca3-809a-372be076dc9f",
+      "fromId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+      "toId": "LOC-db3c1a69-e308-4361-a882-62fdd15fb7d2",
+      "distanceKm": 3,
+      "terrain": "WATER",
+      "hazard": 3,
+      "baseMinutes": 36,
+      "open": true,
+      "canonical": true,
+      "generatedBy": "ENGINE_GEOGRAPHY",
+      "createdDay": 1,
+      "lastUsedMinute": null
+     },
+     {
+      "id": "RTE-ceb74b58-127c-47cb-b2a9-db6185471715",
+      "fromId": "LOC-1076592f-232a-468a-9005-a511ed59ba08",
+      "toId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+      "distanceKm": 3,
+      "terrain": "WATER",
+      "hazard": 3,
+      "baseMinutes": 36,
+      "open": true,
+      "canonical": true,
+      "generatedBy": "ENGINE_GEOGRAPHY",
+      "createdDay": 1,
+      "lastUsedMinute": null
+     },
+     {
+      "id": "RTE-56bce9a8-56a5-4718-9b2e-8a7757cfae2c",
+      "fromId": "LOC-db3c1a69-e308-4361-a882-62fdd15fb7d2",
+      "toId": "LOC-faf145af-bff1-4a9e-ad22-abda568e2405",
+      "distanceKm": 2,
+      "terrain": "WATER",
+      "hazard": 3,
+      "baseMinutes": 24,
+      "open": true,
+      "canonical": true,
+      "generatedBy": "ENGINE_GEOGRAPHY",
+      "createdDay": 1,
+      "lastUsedMinute": null
+     }
+    ]
+   },
+   "magic": {
+    "version": 2,
+    "laws": [
+     "施法會消耗體內魔力，強力法術需要魔晶粉或月光草等施法材料"
+    ],
+    "schools": [],
+    "anomalies": [],
+    "lawContracts": [
+     {
+      "id": "MAGIC-LAW-NARRATIVE",
+      "text": "施法會消耗體內魔力，強力法術需要魔晶粉或月光草等施法材料",
+      "status": "NARRATIVE_ONLY",
+      "trigger": null,
+      "effect": null,
+      "reason": "UNSUPPORTED_TRIGGER"
+     }
+    ],
+    "prevalence": 4
+   },
+   "dungeons": {
+    "version": 1,
+    "sites": [
+     {
+      "id": "SITE-1234179356",
+      "locationId": "LOC-db3c1a69-e308-4361-a882-62fdd15fb7d2",
+      "name": "迴響遺跡探索區",
+      "status": "ACTIVE",
+      "currentRoomId": "ROOM-635391312",
+      "rooms": [
+       {
+        "id": "ROOM-635391312",
+        "name": "迴響遺跡 · 外圍入口",
+        "depth": 0,
+        "hazard": 4,
+        "visited": false,
+        "cleared": false,
+        "lootTaken": false,
+        "historyId": null,
+        "artifactLabel": "與「鹽路復通」相關的殘留證據",
+        "connections": [
+         "ROOM-635391313"
+        ]
+       },
+       {
+        "id": "ROOM-635391313",
+        "name": "迴響遺跡 · 殘存通道",
+        "depth": 1,
+        "hazard": 5,
+        "visited": false,
+        "cleared": false,
+        "lootTaken": false,
+        "historyId": null,
+        "artifactLabel": "與「鹽路復通」相關的殘留證據",
+        "connections": [
+         "ROOM-635391312",
+         "ROOM-635391314"
+        ]
+       },
+       {
+        "id": "ROOM-635391314",
+        "name": "迴響遺跡 · 封閉內層",
+        "depth": 2,
+        "hazard": 1,
+        "visited": false,
+        "cleared": false,
+        "lootTaken": false,
+        "historyId": "HIST-5",
+        "artifactLabel": "與「鹽路復通」相關的殘留證據",
+        "connections": [
+         "ROOM-635391313",
+         "ROOM-635391315"
+        ]
+       },
+       {
+        "id": "ROOM-635391315",
+        "name": "迴響遺跡 · 核心遺構",
+        "depth": 3,
+        "hazard": 2,
+        "visited": false,
+        "cleared": false,
+        "lootTaken": false,
+        "historyId": "HIST-5",
+        "artifactLabel": "與「鹽路復通」相關的殘留證據",
+        "connections": [
+         "ROOM-635391314"
+        ]
+       }
+      ],
+      "createdDay": 1,
+      "completedDay": null
+     }
+    ]
+   },
+   "impact": {
+    "version": 2,
+    "influence": {
+     "personal": 0,
+     "local": 0,
+     "regional": 0,
+     "faction": 0,
+     "world": 0
+    },
+    "records": [],
+    "queue": []
+   },
+   "recognition": {
+    "version": 1,
+    "renown": 0,
+    "notoriety": 0,
+    "tier": "UNKNOWN",
+    "deeds": [],
+    "rumors": [],
+    "titles": [],
+    "marks": [],
+    "reactions": [],
+    "factionAttention": {},
+    "processedImpactIds": []
+   },
+   "enrichment": {
+    "version": 1,
+    "count": 0,
+    "lastCompletedTurn": 0,
+    "lastScheduledTurn": 0,
+    "lastDomain": "",
+    "lastReason": "",
+    "providerBackoffUntil": 0,
+    "lastPressure": 0
+   },
+   "deferredTurns": []
+  },
+  "integrity": {
+   "valid": true,
+   "errors": [],
+   "checkedAt": 1795025502006,
+   "score": 100
+  },
+  "player": {
+   "name": "測試者",
+   "nameSource": "USER",
+   "worldNameKnown": false,
+   "calendarKnown": false,
+   "hp": 100,
+   "maxHp": 100,
+   "gold": 0,
+   "wallet": {
+    "CUR-TIDE-SILVER": 150,
+    "CUR-SALT-SCRIP": 5
+   },
+   "knowledgeScore": 8,
+   "location": "試煉鎮廣場",
+   "origin": {
+    "id": "WC2_CROSSING",
+    "label": "穿越",
+    "era": "contemporary",
+    "originWorld": "Earth",
+    "background": "穿越起源；具體身份、開局位置與因果由 World Compiler 依 World Constitution 建立。",
+    "commonKnowledge": [
+     "保留現代地球的一般生活、衛生與基礎科學常識。",
+     "現代常識不等於異世界 Canon。"
+    ],
+    "defaultValues": [],
+    "initialAssumptions": [
+     "合法身份：NONE",
+     "語言起點：UNKNOWN",
+     "知識邊界：EARTH_ONLY"
+    ],
+    "worldKnowledgeBoundary": "World Creation 2.0 origin policy=EARTH_ONLY; 不得把 hidden/director truth 當成玩家已知資訊。",
+    "legalStatus": "NONE",
+    "languagePolicy": "UNKNOWN",
+    "knowledgePolicy": "EARTH_ONLY",
+    "openingBias": "ARRIVAL_ANOMALY",
+    "narrativeIdentity": {
+     "coreTension": "DISPLACEMENT",
+     "requiredSignals": [
+      "OUTSIDER_COGNITIVE_DISCONTINUITY"
+     ],
+     "forbiddenSignals": [
+      "UNEARNED_LOCAL_KNOWLEDGE",
+      "INSTANT_BELONGING"
+     ],
+     "proseContract": {
+      "mustShow": "從已知環境斷裂到陌生環境；第一幕用感官、限制或實際摩擦呈現玩家仍以外來者認知世界",
+      "mustAvoid": "直接解說世界真相、讓玩家立即熟悉地方文化或無代價融入當地"
+     }
+    }
+   },
+   "stats": {
+    "strength": 2,
+    "agility": 2,
+    "mind": 2,
+    "presence": 2,
+    "instinct": 2
+   },
+   "skills": {
+    "OBSERVE": 1,
+    "SOCIAL": 1,
+    "TRAVEL": 0,
+    "RISKY": 0,
+    "GENERAL": 1
+   },
+   "skillProgress": {
+    "OBSERVE": 0,
+    "SOCIAL": 0,
+    "TRAVEL": 0,
+    "RISKY": 0,
+    "GENERAL": 0
+   },
+   "role": {
+    "id": "ordinary",
+    "label": "普通人",
+    "custom": "",
+    "bias": {
+     "heroicOpportunity": 1,
+     "factionAttention": 1,
+     "highRiskExposure": 1
+    }
+   },
+   "difficulty": "normal",
+   "originRuntime": {
+    "version": 1,
+    "originId": "WC2_CROSSING",
+    "label": "穿越",
+    "knowledgePolicy": "EARTH_ONLY",
+    "languagePolicy": "UNKNOWN",
+    "languageBarrier": "STANDARD",
+    "legalStatus": "NONE",
+    "openingBias": "ARRIVAL_ANOMALY",
+    "identitySignal": "OUTSIDER",
+    "equipmentPolicy": "NONE",
+    "spawnPolicy": "UNREGISTERED_ARRIVAL",
+    "openingMode": "ZERO_LOCAL_KNOWLEDGE",
+    "spokenLanguages": [],
+    "readLanguages": [],
+    "grantedFactIds": [],
+    "phase": "POST_CANON",
+    "appliedRevision": 3
+   },
+   "spokenLanguages": [],
+   "languages": [],
+   "identity": {
+    "legalStatus": "NONE",
+    "signal": "OUTSIDER",
+    "recognizedLocally": false,
+    "sponsorRef": null
+   },
+   "startingEquipmentPolicy": "NONE",
+   "locationId": "LOC-852e4bcc-55c1-43d5-acc0-f0a9795d1cce",
+   "level": 2,
+   "xp": 40,
+   "magic": {
+    "capacity": 100,
+    "strain": 0,
+    "knownSpells": [
+     {
+      "id": "SPL-SPARK",
+      "name": "火花術",
+      "school": "燈塔術",
+      "cost": 8,
+      "effect": "在指尖點燃火花，可以點火或驚嚇敵人。",
+      "sourceFactId": "F-TEST-SPELLBOOK"
+     },
+     {
+      "id": "SPL-MEND",
+      "name": "治癒微光",
+      "school": "燈塔術",
+      "cost": 12,
+      "effect": "以微光止血並回復少量生命。",
+      "sourceFactId": "F-TEST-SPELLBOOK"
+     },
+     {
+      "id": "SPL-WARD",
+      "name": "燈塔結界",
+      "school": "燈塔術",
+      "cost": 25,
+      "effect": "消耗魔晶粉展開短暫的防護結界。",
+      "sourceFactId": "F-TEST-SPELLBOOK"
+     }
+    ],
+    "attunements": [],
+    "memoryBurden": 0,
+    "memoryEffects": [],
+    "corruption": 0
+   },
+   "survival": {
+    "satiety": 100,
+    "fatigue": 0,
+    "exposure": 0,
+    "injury": 0,
+    "conditions": [],
+    "lastMinute": 0
+   },
+   "defense": 10,
+   "status": "ALIVE",
+   "equipment": {
+    "weapon": null
+   },
+   "talents": [],
+   "talentPoints": 0,
+   "buildPath": null,
+   "combatStatuses": [],
+   "cultureStanding": {}
+  },
+  "inventory": [
+   {
+    "name": "治療藥水",
+    "category": "CONSUMABLE",
+    "quantity": 3,
+    "description": "紅色藥水，喝下可回復生命。",
+    "useEffects": [
+     {
+      "type": "RESTORE_HP",
+      "amount": 25
+     }
+    ],
+    "id": "ITEM-d8d4b2ec-4e53-407c-8311-ab181f9a500a",
+    "stackable": true,
+    "identified": true,
+    "equipped": false,
+    "consumable": true,
+    "checkBonuses": {},
+    "craftingTags": [],
+    "source": "TEST_FIXTURE",
+    "heritage": {
+     "seedId": null,
+     "provenance": {
+      "culture": "",
+      "era": "",
+      "craftTradition": "",
+      "originalOwnerId": null,
+      "originalFactionId": null,
+      "historyRefs": [],
+      "futureRefs": [],
+      "personalLinks": [],
+      "trueOrigin": "",
+      "fullSignificance": ""
+     },
+     "knowledgeStage": "UNKNOWN",
+     "evidenceRefs": [],
+     "observations": []
+    }
+   },
+   {
+    "name": "乾糧",
+    "category": "CONSUMABLE",
+    "quantity": 4,
+    "description": "硬麵包與魚乾。",
+    "useEffects": [
+     {
+      "type": "RESTORE_SATIETY",
+      "amount": 30
+     }
+    ],
+    "id": "ITEM-2171807b-7ded-45e6-99b8-120d5dece508",
+    "stackable": true,
+    "identified": true,
+    "equipped": false,
+    "consumable": true,
+    "checkBonuses": {},
+    "craftingTags": [],
+    "source": "TEST_FIXTURE",
+    "heritage": {
+     "seedId": null,
+     "provenance": {
+      "culture": "",
+      "era": "",
+      "craftTradition": "",
+      "originalOwnerId": null,
+      "originalFactionId": null,
+      "historyRefs": [],
+      "futureRefs": [],
+      "personalLinks": [],
+      "trueOrigin": "",
+      "fullSignificance": ""
+     },
+     "knowledgeStage": "UNKNOWN",
+     "evidenceRefs": [],
+     "observations": []
+    }
+   },
+   {
+    "name": "提神草茶",
+    "category": "CONSUMABLE",
+    "quantity": 2,
+    "description": "喝了能消除疲勞與魔力負擔。",
+    "useEffects": [
+     {
+      "type": "REDUCE_FATIGUE",
+      "amount": 20
+     },
+     {
+      "type": "REDUCE_MAGIC_STRAIN",
+      "amount": 15
+     }
+    ],
+    "id": "ITEM-08d0f205-3a4d-401e-bd50-a3c4cbf1822a",
+    "stackable": true,
+    "identified": true,
+    "equipped": false,
+    "consumable": true,
+    "checkBonuses": {},
+    "craftingTags": [],
+    "source": "TEST_FIXTURE",
+    "heritage": {
+     "seedId": null,
+     "provenance": {
+      "culture": "",
+      "era": "",
+      "craftTradition": "",
+      "originalOwnerId": null,
+      "originalFactionId": null,
+      "historyRefs": [],
+      "futureRefs": [],
+      "personalLinks": [],
+      "trueOrigin": "",
+      "fullSignificance": ""
+     },
+     "knowledgeStage": "UNKNOWN",
+     "evidenceRefs": [],
+     "observations": []
+    }
+   },
+   {
+    "name": "短劍",
+    "category": "EQUIPMENT",
+    "description": "守望配發的制式短劍。",
+    "checkBonuses": {
+     "RISKY": 1
+    },
+    "equipped": true,
+    "id": "ITEM-8d8982be-9d67-4397-a4a1-0e611a132b3b",
+    "quantity": 1,
+    "stackable": false,
+    "identified": true,
+    "consumable": false,
+    "useEffects": [],
+    "craftingTags": [],
+    "source": "TEST_FIXTURE",
+    "heritage": {
+     "seedId": null,
+     "provenance": {
+      "culture": "",
+      "era": "",
+      "craftTradition": "",
+      "originalOwnerId": null,
+      "originalFactionId": null,
+      "historyRefs": [],
+      "futureRefs": [],
+      "personalLinks": [],
+      "trueOrigin": "",
+      "fullSignificance": ""
+     },
+     "knowledgeStage": "UNKNOWN",
+     "evidenceRefs": [],
+     "observations": []
+    }
+   },
+   {
+    "name": "提燈",
+    "category": "TOOL",
+    "description": "在遺跡與濃霧中照明。",
+    "checkBonuses": {
+     "OBSERVE": 1
+    },
+    "id": "ITEM-ef01eaa6-ddd8-42ed-8f4c-f32ff2bccb12",
+    "quantity": 1,
+    "stackable": false,
+    "identified": true,
+    "equipped": false,
+    "consumable": false,
+    "useEffects": [],
+    "craftingTags": [],
+    "source": "TEST_FIXTURE",
+    "heritage": {
+     "seedId": null,
+     "provenance": {
+      "culture": "",
+      "era": "",
+      "craftTradition": "",
+      "originalOwnerId": null,
+      "originalFactionId": null,
+      "historyRefs": [],
+      "futureRefs": [],
+      "personalLinks": [],
+      "trueOrigin": "",
+      "fullSignificance": ""
+     },
+     "knowledgeStage": "UNKNOWN",
+     "evidenceRefs": [],
+     "observations": []
+    }
+   },
+   {
+    "name": "魔晶粉",
+    "category": "MATERIAL",
+    "quantity": 5,
+    "description": "施展強力法術的施法材料。",
+    "craftingTags": [
+     "魔晶",
+     "施法材料"
+    ],
+    "id": "ITEM-cde1c984-490a-45db-929d-57d36052e141",
+    "stackable": true,
+    "identified": true,
+    "equipped": false,
+    "consumable": false,
+    "useEffects": [],
+    "checkBonuses": {},
+    "source": "TEST_FIXTURE",
+    "heritage": {
+     "seedId": null,
+     "provenance": {
+      "culture": "",
+      "era": "",
+      "craftTradition": "",
+      "originalOwnerId": null,
+      "originalFactionId": null,
+      "historyRefs": [],
+      "futureRefs": [],
+      "personalLinks": [],
+      "trueOrigin": "",
+      "fullSignificance": ""
+     },
+     "knowledgeStage": "UNKNOWN",
+     "evidenceRefs": [],
+     "observations": []
+    }
+   },
+   {
+    "name": "月光草",
+    "category": "MATERIAL",
+    "quantity": 3,
+    "description": "夜裡會發光的藥草，可入藥也可施法。",
+    "craftingTags": [
+     "藥草",
+     "施法材料"
+    ],
+    "id": "ITEM-b97c6bcd-0886-4945-a0dc-f74e2829ece2",
+    "stackable": true,
+    "identified": true,
+    "equipped": false,
+    "consumable": false,
+    "useEffects": [],
+    "checkBonuses": {},
+    "source": "TEST_FIXTURE",
+    "heritage": {
+     "seedId": null,
+     "provenance": {
+      "culture": "",
+      "era": "",
+      "craftTradition": "",
+      "originalOwnerId": null,
+      "originalFactionId": null,
+      "historyRefs": [],
+      "futureRefs": [],
+      "personalLinks": [],
+      "trueOrigin": "",
+      "fullSignificance": ""
+     },
+     "knowledgeStage": "UNKNOWN",
+     "evidenceRefs": [],
+     "observations": []
+    }
+   },
+   {
+    "name": "燈塔符文拓片",
+    "category": "QUEST",
+    "description": "從遺跡入口拓下的符文，莉瑟會有興趣。",
+    "id": "ITEM-dc4e94ac-316c-44ce-89f9-f57a8c3a4bd7",
+    "quantity": 1,
+    "stackable": false,
+    "identified": true,
+    "equipped": false,
+    "consumable": false,
+    "useEffects": [],
+    "checkBonuses": {},
+    "craftingTags": [],
+    "source": "TEST_FIXTURE",
+    "heritage": {
+     "seedId": null,
+     "provenance": {
+      "culture": "",
+      "era": "",
+      "craftTradition": "",
+      "originalOwnerId": null,
+      "originalFactionId": null,
+      "historyRefs": [],
+      "futureRefs": [],
+      "personalLinks": [],
+      "trueOrigin": "",
+      "fullSignificance": ""
+     },
+     "knowledgeStage": "UNKNOWN",
+     "evidenceRefs": [],
+     "observations": []
+    }
+   }
+  ],
+  "knowledge": [
+   {
+    "id": "K-TEST-SPELLBOOK",
+    "title": "入門法術書",
+    "text": "莉瑟教你的三種入門法術。",
+    "status": "VERIFIED",
+    "factId": "F-TEST-SPELLBOOK",
+    "score": 3,
+    "evidenceType": "OBSERVATION",
+    "beliefState": "VERIFIED",
+    "claimKey": "f-test-spellbook",
+    "sourceIndependence": 0.5
+   }
+  ],
+  "npcs": {},
+  "quests": {
+   "main": {
+    "id": "Q-main",
+    "title": "在「試煉鎮廣場」站穩腳步",
+    "stage": 0,
+    "status": "ACTIVE",
+    "objectives": [
+     "先確認自身狀態、眼前危險與可立即利用的安全條件。"
+    ],
+    "stageKey": "SURVIVE",
+    "role": "WORLD_CAMPAIGN_SCAFFOLD",
+    "playerMainQuest": false
+   }
+  },
+  "discoveries": 0,
+  "suggestions": [
+   "和瑪爾塔交易",
+   "向莉瑟請教法術",
+   "前往迴響遺跡",
+   "前往霧林道"
+  ],
+  "events": [
+   {
+    "id": "e1f9827f-a67f-407c-8054-385251243130",
+    "type": "WORLD_CREATED",
+    "visibility": "PLAYER_KNOWN",
+    "day": 1,
+    "at": 1795025501997
+   },
+   {
+    "id": "EV-85c8bf60-2133-444d-bb39-a74a29b00212",
+    "type": "OPENING_HOOK_PRESENTED",
+    "visibility": "INTERNAL",
+    "hookId": "HOOK-f9e4ce20-9d5e-42d0-b3b3-ef835f98e676",
+    "summary": "開局事件已進入玩家可直接感知的場景。",
+    "day": 1,
+    "at": 1795025502006
+   },
+   {
+    "id": "WTH-EV-1-0",
+    "type": "WEATHER_CHANGED",
+    "visibility": "OBSERVABLE",
+    "weatherId": "WTH-FOG",
+    "summary": "十步外的樹影已經看不清。",
+    "day": 1,
+    "time": "08:00",
+    "at": 1795025502013
+   },
+   {
+    "id": "EV-eb53e0b7-8105-4dd5-b7c0-18369b202e45",
+    "type": "WORLD_CANON_EXPANDED",
+    "visibility": "INTERNAL",
+    "day": 1,
+    "summary": "locations +2 · npcs +2 · factions +1 · sideQuests +1",
+    "at": 1795025502013
+   },
+   {
+    "id": "EV-ORIGIN-1709c359-5232-45c1-8654-326302f7f69b",
+    "type": "ORIGIN_RUNTIME_APPLIED",
+    "visibility": "INTERNAL",
+    "originId": "WC2_CROSSING",
+    "knowledgePolicy": "EARTH_ONLY",
+    "day": 1,
+    "at": 1795025502020
+   },
+   {
+    "id": "EV-4558bb7b-6d0c-41bf-96d6-a6a1fd22d059",
+    "type": "WORLD_CANON_EXPANDED",
+    "visibility": "INTERNAL",
+    "day": 1,
+    "summary": "locations +2 · npcs +2 · factions +1 · sideQuests +1",
+    "at": 1795025502021
+   },
+   {
+    "id": "0273249c-3008-4ccb-80f1-db1d0ae78fcc",
+    "type": "QUEST_COMPLETED",
+    "visibility": "PLAYER_KNOWN",
+    "questId": "SQ-9aa4bc5c-4273-4cd8-a2df-ac8a723a03f7",
+    "summary": "完成支線任務：初次跑腿，獲得 8 潮銀",
+    "day": 1,
+    "at": 1795025502021
+   },
+   {
+    "id": "EV-efa8d3f8-d088-43e0-a9db-9d8d5e9a4f3c",
+    "type": "WORLD_CANON_EXPANDED",
+    "visibility": "INTERNAL",
+    "day": 1,
+    "summary": "sideQuests +1",
+    "at": 1795025502022
+   },
+   {
+    "id": "EV-27a7e18c-d728-49a6-b705-25bca9316dea",
+    "type": "SIDE_QUEST_OFFERED",
+    "visibility": "PLAYER_KNOWN",
+    "questId": "SQ-1da0541c-8987-4337-bd3e-ad5c4be22edb",
+    "npcId": "NPC-cf6a4d0d-1cb7-4438-9fee-d9689a1d9f64",
+    "summary": "瑪爾塔 向你提出支線：「鹽路護衛」——護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
+    "day": 1,
+    "at": 1795025502026,
+    "trigger": "TEST_FIXTURE"
+   }
+  ],
+  "narrative": "上一秒你還在熟悉的城市街頭，下一秒腳下卻是潮濕的石板。鹹腥海風灌進鼻腔，耳邊是聽不懂的叫賣聲；你本能地摸向口袋裡的手機，卻只摸到陌生的粗布。四周的人用打量外地人的眼光看著你。",
+  "localization": {
+   "sourceLocale": "zh-Hant",
+   "displayLocale": "zh-Hant",
+   "translations": {
+    "zh-Hant": {},
+    "zh-Hans": {
+     "18xw6rq": "试炼之境",
+     "hi42f1": "试炼镇广场",
+     "yc7gdn": "上一秒你还在熟悉的城市街头，下一秒脚下却是潮湿的石板。咸腥海风灌进鼻腔，耳边是听不懂的叫卖声；你本能地摸向口袋里的手机，却只摸到陌生的粗布。四周的人用打量外地人的眼光看着你。",
+     "1c4guy8": "在陌生世界活下来",
+     "1wjygra": "理解自己身处何地",
+     "1oh4usq": "寻找安全的落脚处",
+     "jpuckl": "找到第一个可以交流的人",
+     "1wzkpuk": "和玛尔塔交易",
+     "udr4m4": "向莉瑟请教法术",
+     "en55o0": "前往回响遗迹",
+     "14rcyev": "前往雾林道",
+     "179ftak": "穿越",
+     "1q18kbc": "穿越起源；具体身份、开局位置与因果由 World Compiler 依 World Constitution 建立。",
+     "vhl4ju": "World Creation 2.0 origin policy=EARTH_ONLY; 不得把 hidden/director truth 当成玩家已知信息。",
+     "vycduj": "无",
+     "tbzvyx": "未知",
+     "s3bhm2": "仅限地球常识",
+     "1g3bebk": "异常抵达",
+     "1xxsst3": "玛尔塔",
+     "1g7qlgl": "杂货商人",
+     "zg1btx": "精明的杂货店老板，什么都卖，也什么都想买。",
+     "1qzwze4": "欧伦",
+     "1ijzf9v": "灰烬守望队长",
+     "l36fnc": "脸上有烧伤疤痕的队长，正为遗迹的异状烦恼。",
+     "f6a881": "莉瑟",
+     "1hpgbw1": "魔法学者",
+     "19z4hx2": "研究灯塔符文的年轻学者，愿意教外地人基础法术。",
+     "1vec64x": "拉斯",
+     "1ysj8rq": "商会掮客",
+     "1le9xk4": "潮银商会的掮客，笑容可掬但从不吃亏。",
+     "1vq1u77": "石板广场四周有商店、酒馆与灰烬守望的哨站，是测试交易、交涉与任务的起点。",
+     "1sykma9": "回响遗迹",
+     "mjdm8c": "崩塌的地下神殿，墙上刻着灯塔符文，深处传出奇异回音。用来测试地城探索。",
+     "g8tf8w": "雾林道",
+     "1x908jw": "连接试炼镇与港口的林间小路，常有哥布林出没。用来测试旅行、天气与遭遇战。",
+     "1k8x278": "潮银港",
+     "ahfyv3": "潮银商会控制的港口，只收盐券，也能用潮银兑换。用来测试换汇与第二个市场。",
+     "1pjn3vd": "治疗药水",
+     "w9a1pn": "红色药水，喝下可回复生命。",
+     "hrfsaa": "干粮",
+     "m9d7r0": "硬面包与鱼干。",
+     "1d7lj2w": "提神草茶",
+     "1ycktt7": "喝了能消除疲劳与魔力负担。",
+     "1yhsran": "短剑",
+     "10gxhac": "守望配发的制式短剑。",
+     "160svnp": "提灯",
+     "1qs8gv1": "在遗迹与浓雾中照明。",
+     "wa8bo2": "魔晶粉",
+     "1wbsle8": "施展强力法术的施法材料。",
+     "13zw3u1": "月光草",
+     "1t4pp6d": "夜里会发光的药草，可入药也可施法。",
+     "12cmmog": "灯塔符文拓片",
+     "ed4e28": "从遗迹入口拓下的符文，莉瑟会有兴趣。",
+     "bdq0ls": "雾中传来尖笑声，四只哥布林从树后窜出，把翻倒的货车团团围住。",
+     "1fn8797": "你推开遗迹入口的石门，冷风夹着回音扑面而来。提灯的光只照得到前方几步。",
+     "1s7r3rs": "往遗迹深处探索",
+     "1bz1mz7": "检查墙上的符文",
+     "pwjft9": "点亮提灯",
+     "hurxza": "灯塔魔法",
+     "1809vc2": "在「试炼镇广场」站稳脚步",
+     "6w63d9": "在「雾林道」站稳脚步",
+     "1dirdu6": "在「回响遗迹」站稳脚步",
+     "10qe1qa": "先确认自身状态、眼前危险与可立即利用的安全条件。",
+     "1xjjcok": "先确认自身状态、眼前危险与可立即利用的安全条件",
+     "1pfllck": "应对哥布林",
+     "2h07t3": "应对眼前敌人",
+     "1bvzowa": "哥布林",
+     "11fhhaq": "哥布林萨满",
+     "1q3lr0g": "倒下的树干",
+     "ks2px0": "商队的油桶",
+     "6pmdb0": "松动的落石",
+     "1tmeo0q": "翻倒的货车",
+     "ps9n5j": "击退哥布林或带着货物脱离",
+     "tq9j2n": "保护商队的货车不被抢走",
+     "1cu6nt9": "回响遗迹 · 外围入口",
+     "g5hqez": "回响遗迹 · 残存通道",
+     "w53ng1": "回响遗迹 · 封闭内层",
+     "wokd76": "回响遗迹 · 核心遗构",
+     "b8cdy8": "回响遗迹 · 深层断面",
+     "32aeqg": "外围入口",
+     "1cu7cmq": "残存通道",
+     "1pfbq5g": "封闭内层",
+     "1wofu97": "核心遗构",
+     "1vyw2nx": "深层断面"
+    },
+    "en": {
+     "18xw6rq": "Realm of Trials",
+     "hi42f1": "Trial Town Square",
+     "yc7gdn": "One moment you were on a familiar city street; the next, damp flagstones are under your feet. Salty sea wind fills your nose and the hawkers' cries are in a language you cannot understand. You reach for the phone in your pocket and find only rough, unfamiliar cloth. The people around you size you up like a stranger.",
+     "1c4guy8": "Survive in an unfamiliar world",
+     "1wjygra": "Figure out where you are",
+     "1oh4usq": "Find a safe place to stay",
+     "jpuckl": "Find the first person you can talk to",
+     "1wzkpuk": "Trade with Martha",
+     "udr4m4": "Ask Lise about magic",
+     "en55o0": "Go to the Echo Ruins",
+     "14rcyev": "Go to the Misty Woodland Path",
+     "179ftak": "Transported",
+     "1q18kbc": "Transported origin; your exact identity, starting place and causes are set by the World Compiler under the World Constitution.",
+     "vhl4ju": "World Creation 2.0 origin policy=EARTH_ONLY; hidden or director truth must never be treated as something the player knows.",
+     "vycduj": "None",
+     "tbzvyx": "Unknown",
+     "s3bhm2": "Earth knowledge only",
+     "1g3bebk": "Anomalous arrival",
+     "1xxsst3": "Martha",
+     "1g7qlgl": "General goods merchant",
+     "zg1btx": "A shrewd shopkeeper who sells anything and wants to buy everything.",
+     "1qzwze4": "Oren",
+     "1ijzf9v": "Captain of the Ash Watch",
+     "l36fnc": "A captain with a burn scar on his face, troubled by the strange signs at the ruins.",
+     "f6a881": "Lise",
+     "1hpgbw1": "Magic scholar",
+     "19z4hx2": "A young scholar of lighthouse runes who is willing to teach outsiders basic spells.",
+     "1vec64x": "Lars",
+     "1ysj8rq": "Guild broker",
+     "1le9xk4": "A broker for the Tidesilver Guild, all smiles but never on the losing end of a deal.",
+     "1vq1u77": "A flagstone square ringed by shops, a tavern and an Ash Watch post; the starting point for testing trade, negotiation and quests.",
+     "1sykma9": "Echo Ruins",
+     "mjdm8c": "A collapsed underground temple carved with lighthouse runes, with strange echoes from deep inside. Used to test dungeon exploration.",
+     "g8tf8w": "Misty Woodland Path",
+     "1x908jw": "A forest trail between Trial Town and the harbor where goblins often lurk. Used to test travel, weather and encounters.",
+     "1k8x278": "Tidesilver Harbor",
+     "ahfyv3": "A harbor run by the Tidesilver Guild that only takes salt scrip, which you can buy with tidesilver. Used to test currency exchange and a second market.",
+     "1pjn3vd": "Healing potion",
+     "w9a1pn": "A red potion that restores health when you drink it.",
+     "hrfsaa": "Travel rations",
+     "m9d7r0": "Hard bread and dried fish.",
+     "1d7lj2w": "Reviving herb tea",
+     "1ycktt7": "Eases fatigue and magical strain.",
+     "1yhsran": "Shortsword",
+     "10gxhac": "A standard-issue shortsword from the Watch.",
+     "160svnp": "Lantern",
+     "1qs8gv1": "Lights your way in ruins and thick fog.",
+     "wa8bo2": "Mana crystal dust",
+     "1wbsle8": "A casting material for powerful spells.",
+     "13zw3u1": "Moonlight herb",
+     "1t4pp6d": "An herb that glows at night, used in medicine and spellcasting.",
+     "12cmmog": "Lighthouse rune rubbing",
+     "ed4e28": "Runes rubbed from the ruins' entrance. Lise will be interested.",
+     "bdq0ls": "Shrill laughter rings through the fog as four goblins burst from the trees and surround the overturned cart.",
+     "1fn8797": "You push open the stone door of the ruins and cold, echoing air rushes out. Your lantern lights only a few steps ahead.",
+     "1s7r3rs": "Explore deeper into the ruins",
+     "1bz1mz7": "Examine the runes on the wall",
+     "pwjft9": "Light the lantern",
+     "hurxza": "Lighthouse magic",
+     "1809vc2": "Get your footing in Trial Town Square",
+     "6w63d9": "Get your footing on the Misty Woodland Path",
+     "1dirdu6": "Get your footing in the Echo Ruins",
+     "10qe1qa": "First check your own condition, the dangers in front of you and any safety you can use right away.",
+     "1xjjcok": "Check your condition, nearby dangers and what keeps you safe",
+     "1pfllck": "Deal with the goblins",
+     "2h07t3": "Deal with the enemies in front of you",
+     "1bvzowa": "Goblin",
+     "11fhhaq": "Goblin Shaman",
+     "1q3lr0g": "Fallen log",
+     "ks2px0": "Caravan oil barrel",
+     "6pmdb0": "Loose rocks",
+     "1tmeo0q": "Overturned cart",
+     "ps9n5j": "Drive off the goblins or escape with the cargo",
+     "tq9j2n": "Keep the caravan's cart from being stolen",
+     "1cu6nt9": "Echo Ruins · Outer Entrance",
+     "g5hqez": "Echo Ruins · Remnant Passage",
+     "w53ng1": "Echo Ruins · Sealed Inner Layer",
+     "wokd76": "Echo Ruins · Core Remains",
+     "b8cdy8": "Echo Ruins · Deep Fault",
+     "32aeqg": "Outer Entrance",
+     "1cu7cmq": "Remnant Passage",
+     "1pfbq5g": "Sealed Inner Layer",
+     "1wofu97": "Core Remains",
+     "1vyw2nx": "Deep Fault"
+    },
+    "ja": {
+     "18xw6rq": "試練の境",
+     "hi42f1": "試練町の広場",
+     "yc7gdn": "さっきまで見慣れた街角にいたはずが、次の瞬間には湿った石畳の上に立っていた。潮の匂いの風が鼻を突き、耳に入る呼び声は一言も分からない。ポケットのスマホを探っても、触れるのは見知らぬ粗い布だけ。周りの人々はよそ者を見る目でこちらをうかがっている。",
+     "1c4guy8": "見知らぬ世界で生き延びる",
+     "1wjygra": "自分がどこにいるのかを理解する",
+     "1oh4usq": "安全な落ち着き先を探す",
+     "jpuckl": "最初に話が通じる相手を見つける",
+     "1wzkpuk": "マルタと取引する",
+     "udr4m4": "リーゼに魔法を教わる",
+     "en55o0": "残響の遺跡へ向かう",
+     "14rcyev": "霧の林道へ向かう",
+     "179ftak": "転移",
+     "1q18kbc": "転移の出自。具体的な身元・開始地点・因果は World Compiler が World Constitution に従って決める。",
+     "vhl4ju": "World Creation 2.0 origin policy=EARTH_ONLY; hidden/director の真実をプレイヤーの既知情報として扱ってはならない。",
+     "vycduj": "なし",
+     "tbzvyx": "不明",
+     "s3bhm2": "地球の常識のみ",
+     "1g3bebk": "異常な到着",
+     "1xxsst3": "マルタ",
+     "1g7qlgl": "雑貨商",
+     "zg1btx": "抜け目ない雑貨屋の店主。何でも売るし、何でも買いたがる。",
+     "1qzwze4": "オーレン",
+     "1ijzf9v": "灰燼の見張り隊長",
+     "l36fnc": "顔に火傷の痕がある隊長。遺跡の異変に頭を悩ませている。",
+     "f6a881": "リーゼ",
+     "1hpgbw1": "魔法学者",
+     "19z4hx2": "灯台のルーンを研究する若い学者。よそ者にも基礎の魔法を教えてくれる。",
+     "1vec64x": "ラース",
+     "1ysj8rq": "商会の仲介人",
+     "1le9xk4": "潮銀商会の仲介人。愛想はいいが、決して損はしない。",
+     "1vq1u77": "店や酒場、灰燼の見張りの詰所に囲まれた石畳の広場。取引・交渉・依頼を試す起点。",
+     "1sykma9": "残響の遺跡",
+     "mjdm8c": "崩れた地下神殿。壁には灯台のルーンが刻まれ、奥から奇妙な残響が聞こえる。ダンジョン探索の確認用。",
+     "g8tf8w": "霧の林道",
+     "1x908jw": "試練町と港を結ぶ林の小道。ゴブリンがよく出没する。移動・天気・遭遇戦の確認用。",
+     "1k8x278": "潮銀港",
+     "ahfyv3": "潮銀商会が仕切る港。塩券しか使えないが、潮銀と両替できる。両替と二つ目の市場の確認用。",
+     "1pjn3vd": "回復薬",
+     "w9a1pn": "飲むと体力が回復する赤い薬。",
+     "hrfsaa": "携帯食",
+     "m9d7r0": "固いパンと干し魚。",
+     "1d7lj2w": "目覚めの薬草茶",
+     "1ycktt7": "疲労と魔力の負担を和らげる。",
+     "1yhsran": "ショートソード",
+     "10gxhac": "見張りが支給する制式のショートソード。",
+     "160svnp": "ランタン",
+     "1qs8gv1": "遺跡や濃霧の中を照らす。",
+     "wa8bo2": "魔晶の粉",
+     "1wbsle8": "強力な魔法に使う触媒。",
+     "13zw3u1": "月光草",
+     "1t4pp6d": "夜に光る薬草。薬にも魔法の触媒にもなる。",
+     "12cmmog": "灯台ルーンの拓本",
+     "ed4e28": "遺跡の入口で写し取ったルーン。リーゼが興味を持ちそうだ。",
+     "bdq0ls": "霧の中から甲高い笑い声。四匹のゴブリンが木陰から飛び出し、横倒しの荷車を取り囲んだ。",
+     "1fn8797": "遺跡入口の石扉を押し開けると、残響を帯びた冷たい風が吹きつける。ランタンの光は数歩先までしか届かない。",
+     "1s7r3rs": "遺跡の奥へ進む",
+     "1bz1mz7": "壁のルーンを調べる",
+     "pwjft9": "ランタンを灯す",
+     "hurxza": "灯台魔法",
+     "1809vc2": "「試練町の広場」で足場を固める",
+     "6w63d9": "「霧の林道」で足場を固める",
+     "1dirdu6": "「残響の遺跡」で足場を固める",
+     "10qe1qa": "まず自分の状態、目の前の危険、すぐ使える安全な条件を確かめる。",
+     "1xjjcok": "自分の状態と目の前の危険、使える安全条件を確かめる",
+     "1pfllck": "ゴブリンに対処する",
+     "2h07t3": "目の前の敵に対処する",
+     "1bvzowa": "ゴブリン",
+     "11fhhaq": "ゴブリンシャーマン",
+     "1q3lr0g": "倒れた丸太",
+     "ks2px0": "隊商の油樽",
+     "6pmdb0": "緩んだ落石",
+     "1tmeo0q": "横転した荷車",
+     "ps9n5j": "ゴブリンを撃退するか、積み荷を持って離脱する",
+     "tq9j2n": "隊商の荷車を奪われないよう守る",
+     "1cu6nt9": "残響の遺跡 · 外周の入口",
+     "g5hqez": "残響の遺跡 · 残された通路",
+     "w53ng1": "残響の遺跡 · 封じられた内層",
+     "wokd76": "残響の遺跡 · 中枢遺構",
+     "b8cdy8": "残響の遺跡 · 深層の断面",
+     "32aeqg": "外周の入口",
+     "1cu7cmq": "残された通路",
+     "1pfbq5g": "封じられた内層",
+     "1wofu97": "中枢遺構",
+     "1vyw2nx": "深層の断面"
+    }
+   },
+   "translationSources": {
+    "zh-Hans": {
+     "18xw6rq": "試煉之境",
+     "hi42f1": "試煉鎮廣場",
+     "yc7gdn": "上一秒你還在熟悉的城市街頭，下一秒腳下卻是潮濕的石板。鹹腥海風灌進鼻腔，耳邊是聽不懂的叫賣聲；你本能地摸向口袋裡的手機，卻只摸到陌生的粗布。四周的人用打量外地人的眼光看著你。",
+     "1c4guy8": "在陌生世界活下來",
+     "1wjygra": "理解自己身處何地",
+     "1oh4usq": "尋找安全的落腳處",
+     "jpuckl": "找到第一個可以交流的人",
+     "1wzkpuk": "和瑪爾塔交易",
+     "udr4m4": "向莉瑟請教法術",
+     "en55o0": "前往迴響遺跡",
+     "14rcyev": "前往霧林道",
+     "179ftak": "穿越",
+     "1q18kbc": "穿越起源；具體身份、開局位置與因果由 World Compiler 依 World Constitution 建立。",
+     "vhl4ju": "World Creation 2.0 origin policy=EARTH_ONLY; 不得把 hidden/director truth 當成玩家已知資訊。",
+     "vycduj": "NONE",
+     "tbzvyx": "UNKNOWN",
+     "s3bhm2": "EARTH_ONLY",
+     "1g3bebk": "ARRIVAL_ANOMALY",
+     "1xxsst3": "瑪爾塔",
+     "1g7qlgl": "雜貨商人",
+     "zg1btx": "精明的雜貨店老闆，什麼都賣，也什麼都想買。",
+     "1qzwze4": "歐倫",
+     "1ijzf9v": "灰燼守望隊長",
+     "l36fnc": "臉上有燒傷疤痕的隊長，正為遺跡的異狀煩惱。",
+     "f6a881": "莉瑟",
+     "1hpgbw1": "魔法學者",
+     "19z4hx2": "研究燈塔符文的年輕學者，願意教外地人基礎法術。",
+     "1vec64x": "拉斯",
+     "1ysj8rq": "商會掮客",
+     "1le9xk4": "潮銀商會的掮客，笑容可掬但從不吃虧。",
+     "1vq1u77": "石板廣場四周有商店、酒館與灰燼守望的哨站，是測試交易、交涉與任務的起點。",
+     "1sykma9": "迴響遺跡",
+     "mjdm8c": "崩塌的地下神殿，牆上刻著燈塔符文，深處傳出奇異回音。用來測試地城探索。",
+     "g8tf8w": "霧林道",
+     "1x908jw": "連接試煉鎮與港口的林間小路，常有哥布林出沒。用來測試旅行、天氣與遭遇戰。",
+     "1k8x278": "潮銀港",
+     "ahfyv3": "潮銀商會控制的港口，只收鹽券，也能用潮銀兌換。用來測試換匯與第二個市場。",
+     "1pjn3vd": "治療藥水",
+     "w9a1pn": "紅色藥水，喝下可回復生命。",
+     "hrfsaa": "乾糧",
+     "m9d7r0": "硬麵包與魚乾。",
+     "1d7lj2w": "提神草茶",
+     "1ycktt7": "喝了能消除疲勞與魔力負擔。",
+     "1yhsran": "短劍",
+     "10gxhac": "守望配發的制式短劍。",
+     "160svnp": "提燈",
+     "1qs8gv1": "在遺跡與濃霧中照明。",
+     "wa8bo2": "魔晶粉",
+     "1wbsle8": "施展強力法術的施法材料。",
+     "13zw3u1": "月光草",
+     "1t4pp6d": "夜裡會發光的藥草，可入藥也可施法。",
+     "12cmmog": "燈塔符文拓片",
+     "ed4e28": "從遺跡入口拓下的符文，莉瑟會有興趣。",
+     "bdq0ls": "霧中傳來尖笑聲，四隻哥布林從樹後竄出，把翻倒的貨車團團圍住。",
+     "1fn8797": "你推開遺跡入口的石門，冷風夾著回音撲面而來。提燈的光只照得到前方幾步。",
+     "1s7r3rs": "往遺跡深處探索",
+     "1bz1mz7": "檢查牆上的符文",
+     "pwjft9": "點亮提燈",
+     "hurxza": "燈塔魔法",
+     "1809vc2": "在「試煉鎮廣場」站穩腳步",
+     "6w63d9": "在「霧林道」站穩腳步",
+     "1dirdu6": "在「迴響遺跡」站穩腳步",
+     "10qe1qa": "先確認自身狀態、眼前危險與可立即利用的安全條件。",
+     "1xjjcok": "先確認自身狀態、眼前危險與可立即利用的安全條件",
+     "1pfllck": "應對哥布林",
+     "2h07t3": "應對眼前敵人",
+     "1bvzowa": "哥布林",
+     "11fhhaq": "哥布林薩滿",
+     "1q3lr0g": "倒下的樹幹",
+     "ks2px0": "商隊的油桶",
+     "6pmdb0": "鬆動的落石",
+     "1tmeo0q": "翻倒的貨車",
+     "ps9n5j": "擊退哥布林或帶著貨物脫離",
+     "tq9j2n": "保護商隊的貨車不被搶走",
+     "1cu6nt9": "迴響遺跡 · 外圍入口",
+     "g5hqez": "迴響遺跡 · 殘存通道",
+     "w53ng1": "迴響遺跡 · 封閉內層",
+     "wokd76": "迴響遺跡 · 核心遺構",
+     "b8cdy8": "迴響遺跡 · 深層斷面",
+     "32aeqg": "外圍入口",
+     "1cu7cmq": "殘存通道",
+     "1pfbq5g": "封閉內層",
+     "1wofu97": "核心遺構",
+     "1vyw2nx": "深層斷面"
+    },
+    "en": {
+     "18xw6rq": "試煉之境",
+     "hi42f1": "試煉鎮廣場",
+     "yc7gdn": "上一秒你還在熟悉的城市街頭，下一秒腳下卻是潮濕的石板。鹹腥海風灌進鼻腔，耳邊是聽不懂的叫賣聲；你本能地摸向口袋裡的手機，卻只摸到陌生的粗布。四周的人用打量外地人的眼光看著你。",
+     "1c4guy8": "在陌生世界活下來",
+     "1wjygra": "理解自己身處何地",
+     "1oh4usq": "尋找安全的落腳處",
+     "jpuckl": "找到第一個可以交流的人",
+     "1wzkpuk": "和瑪爾塔交易",
+     "udr4m4": "向莉瑟請教法術",
+     "en55o0": "前往迴響遺跡",
+     "14rcyev": "前往霧林道",
+     "179ftak": "穿越",
+     "1q18kbc": "穿越起源；具體身份、開局位置與因果由 World Compiler 依 World Constitution 建立。",
+     "vhl4ju": "World Creation 2.0 origin policy=EARTH_ONLY; 不得把 hidden/director truth 當成玩家已知資訊。",
+     "vycduj": "NONE",
+     "tbzvyx": "UNKNOWN",
+     "s3bhm2": "EARTH_ONLY",
+     "1g3bebk": "ARRIVAL_ANOMALY",
+     "1xxsst3": "瑪爾塔",
+     "1g7qlgl": "雜貨商人",
+     "zg1btx": "精明的雜貨店老闆，什麼都賣，也什麼都想買。",
+     "1qzwze4": "歐倫",
+     "1ijzf9v": "灰燼守望隊長",
+     "l36fnc": "臉上有燒傷疤痕的隊長，正為遺跡的異狀煩惱。",
+     "f6a881": "莉瑟",
+     "1hpgbw1": "魔法學者",
+     "19z4hx2": "研究燈塔符文的年輕學者，願意教外地人基礎法術。",
+     "1vec64x": "拉斯",
+     "1ysj8rq": "商會掮客",
+     "1le9xk4": "潮銀商會的掮客，笑容可掬但從不吃虧。",
+     "1vq1u77": "石板廣場四周有商店、酒館與灰燼守望的哨站，是測試交易、交涉與任務的起點。",
+     "1sykma9": "迴響遺跡",
+     "mjdm8c": "崩塌的地下神殿，牆上刻著燈塔符文，深處傳出奇異回音。用來測試地城探索。",
+     "g8tf8w": "霧林道",
+     "1x908jw": "連接試煉鎮與港口的林間小路，常有哥布林出沒。用來測試旅行、天氣與遭遇戰。",
+     "1k8x278": "潮銀港",
+     "ahfyv3": "潮銀商會控制的港口，只收鹽券，也能用潮銀兌換。用來測試換匯與第二個市場。",
+     "1pjn3vd": "治療藥水",
+     "w9a1pn": "紅色藥水，喝下可回復生命。",
+     "hrfsaa": "乾糧",
+     "m9d7r0": "硬麵包與魚乾。",
+     "1d7lj2w": "提神草茶",
+     "1ycktt7": "喝了能消除疲勞與魔力負擔。",
+     "1yhsran": "短劍",
+     "10gxhac": "守望配發的制式短劍。",
+     "160svnp": "提燈",
+     "1qs8gv1": "在遺跡與濃霧中照明。",
+     "wa8bo2": "魔晶粉",
+     "1wbsle8": "施展強力法術的施法材料。",
+     "13zw3u1": "月光草",
+     "1t4pp6d": "夜裡會發光的藥草，可入藥也可施法。",
+     "12cmmog": "燈塔符文拓片",
+     "ed4e28": "從遺跡入口拓下的符文，莉瑟會有興趣。",
+     "bdq0ls": "霧中傳來尖笑聲，四隻哥布林從樹後竄出，把翻倒的貨車團團圍住。",
+     "1fn8797": "你推開遺跡入口的石門，冷風夾著回音撲面而來。提燈的光只照得到前方幾步。",
+     "1s7r3rs": "往遺跡深處探索",
+     "1bz1mz7": "檢查牆上的符文",
+     "pwjft9": "點亮提燈",
+     "hurxza": "燈塔魔法",
+     "1809vc2": "在「試煉鎮廣場」站穩腳步",
+     "6w63d9": "在「霧林道」站穩腳步",
+     "1dirdu6": "在「迴響遺跡」站穩腳步",
+     "10qe1qa": "先確認自身狀態、眼前危險與可立即利用的安全條件。",
+     "1xjjcok": "先確認自身狀態、眼前危險與可立即利用的安全條件",
+     "1pfllck": "應對哥布林",
+     "2h07t3": "應對眼前敵人",
+     "1bvzowa": "哥布林",
+     "11fhhaq": "哥布林薩滿",
+     "1q3lr0g": "倒下的樹幹",
+     "ks2px0": "商隊的油桶",
+     "6pmdb0": "鬆動的落石",
+     "1tmeo0q": "翻倒的貨車",
+     "ps9n5j": "擊退哥布林或帶著貨物脫離",
+     "tq9j2n": "保護商隊的貨車不被搶走",
+     "1cu6nt9": "迴響遺跡 · 外圍入口",
+     "g5hqez": "迴響遺跡 · 殘存通道",
+     "w53ng1": "迴響遺跡 · 封閉內層",
+     "wokd76": "迴響遺跡 · 核心遺構",
+     "b8cdy8": "迴響遺跡 · 深層斷面",
+     "32aeqg": "外圍入口",
+     "1cu7cmq": "殘存通道",
+     "1pfbq5g": "封閉內層",
+     "1wofu97": "核心遺構",
+     "1vyw2nx": "深層斷面"
+    },
+    "ja": {
+     "18xw6rq": "試煉之境",
+     "hi42f1": "試煉鎮廣場",
+     "yc7gdn": "上一秒你還在熟悉的城市街頭，下一秒腳下卻是潮濕的石板。鹹腥海風灌進鼻腔，耳邊是聽不懂的叫賣聲；你本能地摸向口袋裡的手機，卻只摸到陌生的粗布。四周的人用打量外地人的眼光看著你。",
+     "1c4guy8": "在陌生世界活下來",
+     "1wjygra": "理解自己身處何地",
+     "1oh4usq": "尋找安全的落腳處",
+     "jpuckl": "找到第一個可以交流的人",
+     "1wzkpuk": "和瑪爾塔交易",
+     "udr4m4": "向莉瑟請教法術",
+     "en55o0": "前往迴響遺跡",
+     "14rcyev": "前往霧林道",
+     "179ftak": "穿越",
+     "1q18kbc": "穿越起源；具體身份、開局位置與因果由 World Compiler 依 World Constitution 建立。",
+     "vhl4ju": "World Creation 2.0 origin policy=EARTH_ONLY; 不得把 hidden/director truth 當成玩家已知資訊。",
+     "vycduj": "NONE",
+     "tbzvyx": "UNKNOWN",
+     "s3bhm2": "EARTH_ONLY",
+     "1g3bebk": "ARRIVAL_ANOMALY",
+     "1xxsst3": "瑪爾塔",
+     "1g7qlgl": "雜貨商人",
+     "zg1btx": "精明的雜貨店老闆，什麼都賣，也什麼都想買。",
+     "1qzwze4": "歐倫",
+     "1ijzf9v": "灰燼守望隊長",
+     "l36fnc": "臉上有燒傷疤痕的隊長，正為遺跡的異狀煩惱。",
+     "f6a881": "莉瑟",
+     "1hpgbw1": "魔法學者",
+     "19z4hx2": "研究燈塔符文的年輕學者，願意教外地人基礎法術。",
+     "1vec64x": "拉斯",
+     "1ysj8rq": "商會掮客",
+     "1le9xk4": "潮銀商會的掮客，笑容可掬但從不吃虧。",
+     "1vq1u77": "石板廣場四周有商店、酒館與灰燼守望的哨站，是測試交易、交涉與任務的起點。",
+     "1sykma9": "迴響遺跡",
+     "mjdm8c": "崩塌的地下神殿，牆上刻著燈塔符文，深處傳出奇異回音。用來測試地城探索。",
+     "g8tf8w": "霧林道",
+     "1x908jw": "連接試煉鎮與港口的林間小路，常有哥布林出沒。用來測試旅行、天氣與遭遇戰。",
+     "1k8x278": "潮銀港",
+     "ahfyv3": "潮銀商會控制的港口，只收鹽券，也能用潮銀兌換。用來測試換匯與第二個市場。",
+     "1pjn3vd": "治療藥水",
+     "w9a1pn": "紅色藥水，喝下可回復生命。",
+     "hrfsaa": "乾糧",
+     "m9d7r0": "硬麵包與魚乾。",
+     "1d7lj2w": "提神草茶",
+     "1ycktt7": "喝了能消除疲勞與魔力負擔。",
+     "1yhsran": "短劍",
+     "10gxhac": "守望配發的制式短劍。",
+     "160svnp": "提燈",
+     "1qs8gv1": "在遺跡與濃霧中照明。",
+     "wa8bo2": "魔晶粉",
+     "1wbsle8": "施展強力法術的施法材料。",
+     "13zw3u1": "月光草",
+     "1t4pp6d": "夜裡會發光的藥草，可入藥也可施法。",
+     "12cmmog": "燈塔符文拓片",
+     "ed4e28": "從遺跡入口拓下的符文，莉瑟會有興趣。",
+     "bdq0ls": "霧中傳來尖笑聲，四隻哥布林從樹後竄出，把翻倒的貨車團團圍住。",
+     "1fn8797": "你推開遺跡入口的石門，冷風夾著回音撲面而來。提燈的光只照得到前方幾步。",
+     "1s7r3rs": "往遺跡深處探索",
+     "1bz1mz7": "檢查牆上的符文",
+     "pwjft9": "點亮提燈",
+     "hurxza": "燈塔魔法",
+     "1809vc2": "在「試煉鎮廣場」站穩腳步",
+     "6w63d9": "在「霧林道」站穩腳步",
+     "1dirdu6": "在「迴響遺跡」站穩腳步",
+     "10qe1qa": "先確認自身狀態、眼前危險與可立即利用的安全條件。",
+     "1xjjcok": "先確認自身狀態、眼前危險與可立即利用的安全條件",
+     "1pfllck": "應對哥布林",
+     "2h07t3": "應對眼前敵人",
+     "1bvzowa": "哥布林",
+     "11fhhaq": "哥布林薩滿",
+     "1q3lr0g": "倒下的樹幹",
+     "ks2px0": "商隊的油桶",
+     "6pmdb0": "鬆動的落石",
+     "1tmeo0q": "翻倒的貨車",
+     "ps9n5j": "擊退哥布林或帶著貨物脫離",
+     "tq9j2n": "保護商隊的貨車不被搶走",
+     "1cu6nt9": "迴響遺跡 · 外圍入口",
+     "g5hqez": "迴響遺跡 · 殘存通道",
+     "w53ng1": "迴響遺跡 · 封閉內層",
+     "wokd76": "迴響遺跡 · 核心遺構",
+     "b8cdy8": "迴響遺跡 · 深層斷面",
+     "32aeqg": "外圍入口",
+     "1cu7cmq": "殘存通道",
+     "1pfbq5g": "封閉內層",
+     "1wofu97": "核心遺構",
+     "1vyw2nx": "深層斷面"
+    }
+   },
+   "translatedAt": 1795025502034
+  },
+  "drives": {
+   "version": 1,
+   "focusId": null,
+   "entries": [],
+   "cursor": 9
+  },
+  "crafting": {
+   "version": 1,
+   "recipes": []
+  },
+  "effects": {
+   "version": 1,
+   "sequence": 0,
+   "active": [],
+   "history": [],
+   "stats": {
+    "created": 0,
+    "recovered": 0,
+    "expired": 0,
+    "escalated": 0,
+    "transformed": 0,
+    "invalidRejected": 0
+   }
+  },
+  "stateSync": {
+   "revision": 0,
+   "lastCommitAt": 0,
+   "lastReason": "",
+   "history": []
+  },
+  "notes": [],
+  "runtimeRecovery": {
+   "version": 1,
+   "attempts": 1,
+   "repairs": 1,
+   "rollbacks": 0,
+   "lastAt": 1795025502030,
+   "lastPhase": "MIGRATE",
+   "lastIssues": [],
+   "history": [
+    {
+     "at": 1795025502030,
+     "phase": "MIGRATE",
+     "changed": true,
+     "rolledBack": false,
+     "repaired": [
+      "SUGGESTION_INTENTS_INVALID"
+     ],
+     "remaining": []
+    }
+   ],
+   "openingBoundaryChecked": true
+  },
+  "suggestionIntents": [],
+  "sceneTitle": "先確認自身狀態、眼前危險與可立即利用的安全條件"
+ }
+}

@@ -25,15 +25,17 @@ export function buildTurnOutcomeKernel({action="",intent=null,roll={},snapshot={
   ...(snapshot?.registry?.npcs||[]).filter(x=>x?.present===true).map(x=>x.name),
   ...(snapshot?.companions||[]).map(x=>x.name)
  ],allowedVisibleFacts=uniq(visible,24),dirtyFlags=deriveDirtyFlags({action,intent:normalized,roll,snapshot});
+ const currentAction=[...(snapshot?.recentEvents||[])].reverse().find(e=>e?.type==="PLAYER_ACTION"),consequenceText=String(currentAction?.consequenceSummary||currentAction?.summary||""),committedConsequences=currentAction&&/^本回合已確實成立的後果/.test(consequenceText)?clean(consequenceText,220):"";
  const result={success:roll?.success===true,grade:clean(roll?.grade,40),natural:Number(roll?.natural)||0,total:Number(roll?.total)||0,dc:Number(roll?.dc)||0,kind:normalized.kind};
  return {
   version:2,
   actionIntent:normalized,
   result,
   resolution,
-  fiction:{outcomeTier:resolution.tier,goalAchieved:resolution.goalAchieved,costTypes:resolution.costs.map(x=>x.type),complicationTypes:resolution.complications.map(x=>x.type),opportunityTypes:resolution.opportunities.map(x=>x.type),allowedVisibleFacts},
+  fiction:{outcomeTier:resolution.tier,goalAchieved:resolution.goalAchieved,costTypes:resolution.costs.map(x=>x.type),complicationTypes:resolution.complications.map(x=>x.type),opportunityTypes:resolution.opportunities.map(x=>x.type),committedConsequences,allowedVisibleFacts},
   mechanics:{action:{intent:normalized.intent,kind:normalized.kind,approach:normalized.approach,goal:normalized.goal,risk:normalized.risk,targetIds:[...(normalized.targetIds||[])],toolIds:[...(normalized.toolIds||[])]},roll:{...result,margin:resolution.margin},outcome:{tier:resolution.tier,goalAchieved:resolution.goalAchieved,costs:resolution.costs,complications:resolution.complications,opportunities:resolution.opportunities}},
-  confirmedOutcome:confirmedOutcome(normalized,resolution),
+  confirmedOutcome:confirmedOutcome(normalized,resolution)+(committedConsequences?`${committedConsequences}；必須讓玩家在場景中感受到這些後果。`:""),
+  committedConsequences,
   allowedVisibleFacts,
   dirtyFlags,
   forbiddenClaims:[

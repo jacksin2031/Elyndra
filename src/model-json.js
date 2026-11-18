@@ -6,7 +6,10 @@ function normalizeModelHant(value){
  if(value&&typeof value==="object"){for(const key of Object.keys(value))value[key]=normalizeModelHant(value[key]);return value}
  return value
 }
-function parsedModelJSON(value){return normalizeModelHant(JSON.parse(value))}
+// Only Traditional Chinese output gets simplified→traditional repair; zh-Hans and Japanese (which shares 体/点/当/区…) must keep their own characters.
+function activeModelLocale(){try{return globalThis.localStorage?.getItem("elyndra.locale.v1")||globalThis.ELYNDRA_LOCALE||"zh-Hant"}catch{return globalThis.ELYNDRA_LOCALE||"zh-Hant"}}
+let parseLocale="zh-Hant";
+function parsedModelJSON(value){const parsed=JSON.parse(value);return parseLocale==="zh-Hant"&&!/[぀-ヿ]/.test(value)?normalizeModelHant(parsed):parsed}
 function stripTrailingModelCommas(value){
  let out="",inString=false,escaped=false;
  for(let i=0;i<value.length;i++){
@@ -99,7 +102,8 @@ function balancedModelJSONCandidates(value){
  return out
 }
 
-export function parseModelJSON(raw){
+export function parseModelJSON(raw,options={}){
+ parseLocale=String(options?.locale||activeModelLocale());
  const source=String(raw??"").trim().replace(/^```(?:json)?\s*/i,"").replace(/```$/,"").trim();
  if(!source)throw new Error("INVALID_MODEL_JSON: empty response");
  const structuredStart=source[0]==="{"||source[0]==="[",balanced=structuredStart?leadingBalancedModelJSON(source):firstBalancedModelJSON(source),candidates=[source];if(balanced&&balanced!==source)candidates.push(balanced);

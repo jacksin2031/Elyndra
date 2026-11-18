@@ -21,9 +21,19 @@ export function ensureDungeonSites(state){
 }
 export function currentDungeon(state){const loc=currentLocation(state);if(!loc)return null;return ensureDungeonSites(state).sites.find(s=>s.locationId===loc.id&&s.status!=="SEALED")||null}
 function room(site){return site.rooms.find(r=>r.id===site.currentRoomId)||site.rooms[0]}
-function moveRequested(site,label){const q=String(label||"");return site.rooms.find(r=>r.connections.includes(site.currentRoomId)&&q.includes(r.name))||null}
+const DEEPER_RE=/深入|深處|深处|往深|更深|往裡|往里|前進|前进|deeper|further in|go deep|奥へ|深部/i,BACK_RE=/往回走|退回|返回入口|回到入口|撤回|折返|go back|head back|retreat|back to the entrance|引き返|戻る/i;
+function shortName(name){return String(name||"").split(" · ").pop()}
+function moveRequested(site,label){
+ const q=String(label||""),cur=site.rooms.find(r=>r.id===site.currentRoomId)||site.rooms[0],links=site.rooms.filter(r=>r.connections.includes(site.currentRoomId));
+ const named=links.find(r=>q.includes(r.name))||links.find(r=>{const s=shortName(r.name);return s.length>=2&&q.includes(s)});if(named)return named;
+ if(site.rooms.some(r=>r!==cur&&(q.includes(r.name)||(shortName(r.name).length>=2&&q.includes(shortName(r.name))))))return null;
+ const d=Number(cur?.depth)||0;
+ if(BACK_RE.test(q))return links.filter(r=>(Number(r.depth)||0)<d).sort((a,b)=>b.depth-a.depth)[0]||null;
+ if(DEEPER_RE.test(q))return links.filter(r=>(Number(r.depth)||0)>d).sort((a,b)=>Number(a.visited)-Number(b.visited)||a.depth-b.depth)[0]||null;
+ return null
+}
 export function exploreDungeon(state,label,roll){
- const site=currentDungeon(state);if(!site||!/探索|深入|進入|搜尋|調查|打開|前進|explore|enter|search|investigate|open|advance/i.test(String(label||"")))return null;
+ const site=currentDungeon(state);if(!site||!/探索|深入|深處|深处|進入|进入|搜尋|搜索|搜查|翻找|調查|调查|打開|前進|前进|往回走|退回|返回入口|折返|explore|enter|search|investigate|open|advance|deeper|go back|retreat|調べ|奥へ|引き返|戻る/i.test(String(label||"")))return null;
  const current=room(site),requested=moveRequested(site,label);if(requested&&roll?.success!==false)site.currentRoomId=requested.id;
  const target=room(site),beforeVisited=target.visited;target.visited=true;let history=null,loot=null,hazardDamage=0;
  if(roll?.success!==false){target.cleared=true;if(target.historyId&&!target.evidenceRecovered){history=discoverHistoryEvidence(state,target.historyId,{type:"ARCHAEOLOGY",siteId:site.id,roomId:target.id,label:target.artifactLabel});target.evidenceRecovered=Boolean(history)}

@@ -33,7 +33,7 @@ function actionAttribute(kind,label){
  if(kind==="RISKY")return /偷|潛|躲|閃|撬|pick|steal|sneak|dodge|lock/i.test(label)?"agility":"strength";
  return "instinct"
 }
-function statBonus(value){return clamp(Math.round(Number(value)||2)-2,-3,5)}
+function statBonus(value){const n=Number(value);return clamp(Math.round(Number.isFinite(n)?n:2)-2,-3,5)}
 function equippedItems(state){const slots=Object.values(state.player?.equipment||{}).filter(Boolean);return (state.inventory||[]).filter(x=>x?.equipped===true||slots.includes(x.id)||slots.includes(x.name)).slice(0,4)}
 function equipmentBonus(state,kind){let n=0;for(const item of equippedItems(state)){const b=item?.checkBonuses||{};n+=Number(b[kind]??b.ALL??0)||0}return clamp(Math.round(n),-3,3)}
 function companionBonus(state,kind){

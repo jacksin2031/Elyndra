@@ -4,12 +4,13 @@ import {advanceTime,ensureClock} from "./world-clock.js?v=57025";
 import {tickWorld} from "./world-simulation.js?v=57028";
 import {ensureSurvival,tickSurvival,survivalActionGate} from "./survival-engine.js?v=57025";
 import {applyCultureAction} from "./culture-engine.js?v=57025";
-import {resolveEconomyAction} from "./economy-engine.js?v=57025";
+import {resolveEconomyAction,economyReasonText} from "./economy-engine.js?v=57025";
 import {resolveMagicAction,recoverMagic} from "./magic-engine.js?v=57025";
 import {tickMainQuest,evaluateQuestState} from "./quest-engine.js?v=60005";
 import {exploreDungeon} from "./dungeon-engine.js?v=57025";
 import {resolveTalentAction} from "./talent-engine.js?v=60004";
 import {buildResolutionOutcome} from "./resolution-engine.js?v=60000";
+import {commitResolutionConsequences,primeStallBreaker,noteTurnQuietness} from "./consequence-engine.js?v=61009";
 import {mitigateTravelFailureWithTalent,useImprovisedToolTalent} from "./talent-rules.js?v=60004";
 import {resolveItemAction,ensureItemRuntime} from "./item-engine.js?v=60005";
 import {findTravelPlan,locationAccessStatus,travelTo} from "./travel-engine.js?v=57025";
@@ -148,7 +149,7 @@ export function performAction(state,action="free",customText="",assessment=null)
  }
  const directEconomy=mutationFastPath?resolveEconomyAction(state,label,{success:true}):null;if(directEconomy?.handled){
   const lodging=/住宿|旅店|投宿|lodging|inn|stay overnight/i.test(label),minutes=lodging&&directEconomy.ok?240:20;advanceTime(state,minutes);const survival=tickSurvival(state,minutes,{kind:"GENERAL",rest:lodging&&directEconomy.ok===true});if(lodging&&directEconomy.ok)recoverMagic(state,Math.max(8,Math.round(minutes/20)));const worldEvent=tickWorld(state);tickMainQuest(state);
-  const text=directEconomy.ok?(lodging?"你完成住宿付款並休息。":"交易完成。"):"交易無法完成："+String(directEconomy.reason||"條件不足");state.narrative=text;state.events.push({id:id(),type:"PLAYER_ECONOMY_ACTION",visibility:"PLAYER_KNOWN",customText:label,ok:directEconomy.ok===true,reason:directEconomy.reason||"",day:state.world.state.day,minutes,at:Date.now()});
+  const text=directEconomy.ok?(lodging?"你完成住宿付款並休息。":"交易完成。"):"交易無法完成："+economyReasonText(directEconomy.reason)+"。";state.narrative=text;state.events.push({id:id(),type:"PLAYER_ECONOMY_ACTION",visibility:"PLAYER_KNOWN",customText:label,ok:directEconomy.ok===true,reason:directEconomy.reason||"",day:state.world.state.day,minutes,at:Date.now()});
   return {deterministic:true,roll:null,text,minutes,worldEvent,actionKind:"GENERAL",check:null,training:null,ruleEffects:{economy:directEconomy,npcInteraction,survival,engineFeasibility}}
  }
  const directRest=deterministicRestAction(state,label);if(directRest){state.narrative=directRest.text;state.events.push({id:id(),type:"PLAYER_REST",visibility:"PLAYER_KNOWN",customText:label,minutes:directRest.minutes,day:state.world.state.day,at:Date.now()});return {deterministic:true,roll:null,text:directRest.text,minutes:directRest.minutes,worldEvent:directRest.worldEvent,actionKind:"GENERAL",check:null,training:null,ruleEffects:{survival:directRest.survival,npcInteraction,engineFeasibility}}}
@@ -164,10 +165,13 @@ export function performAction(state,action="free",customText="",assessment=null)
  advanceTime(state,effectiveMinutes);
  const economy=resolveEconomyAction(state,label,roll),paidLodging=/住宿|旅店|投宿|lodging|inn|stay overnight/i.test(label),restGranted=profile.rest===true&&roll.success&&(!paidLodging||economy?.ok===true);
  const survival=tickSurvival(state,effectiveMinutes,{kind:profile.kind,rest:restGranted});if(restGranted)recoverMagic(state,Math.max(8,Math.round(effectiveMinutes/20)));
+ const consequence=commitResolutionConsequences(state,resolution,{kind:profile.kind});
  const culture=applyCultureAction(state,label,roll),magic=resolveMagicAction(state,label,roll),talent=resolveTalentAction(state,label),dungeon=exploreDungeon(state,label,roll);
  const baseText=localNarrative(state,label,roll,profile,{npcRelationship}),text=[baseText,improvised.applied?improvised.summary:"",travelMitigation.applied?travelMitigation.summary:""].filter(Boolean).join("\n");
  state.narrative=text;
- state.events.push({id:id(),type:"PLAYER_ACTION",visibility:"PLAYER_KNOWN",action:"free",customText:label,originalAction:originalLabel,actionAssessment:assessment?{verdict:assessment.verdict,kind:assessment.kind,reason:assessment.reason,confidence:assessment.confidence}:null,actionKind:profile.kind,roll,resolutionTier:resolution.tier,day:state.world.state.day,time:`${String(state.world.state.clock.hour).padStart(2,"0")}:${String(state.world.state.clock.minute).padStart(2,"0")}`,minutes:effectiveMinutes,at:Date.now()});
+ state.events.push({id:id(),type:"PLAYER_ACTION",visibility:"PLAYER_KNOWN",action:"free",customText:label,originalAction:originalLabel,actionAssessment:assessment?{verdict:assessment.verdict,kind:assessment.kind,reason:assessment.reason,confidence:assessment.confidence}:null,actionKind:profile.kind,roll,resolutionTier:resolution.tier,...(consequence.summary?{summary:consequence.summary,consequenceSummary:consequence.promptSummary,consequences:consequence.changes}:{}),day:state.world.state.day,time:`${String(state.world.state.clock.hour).padStart(2,"0")}:${String(state.world.state.clock.minute).padStart(2,"0")}`,minutes:effectiveMinutes,at:Date.now()});
+ primeStallBreaker(state);
  const worldEvent=tickWorld(state);const questProgress=evaluateQuestState(state);tickMainQuest(state);
- return {roll,resolution,text,minutes:effectiveMinutes,worldEvent,actionKind:profile.kind,check,training,ruleEffects:{survival,culture,economy,magic,talent,talentRule:{improvised,travelMitigation},dungeon,questProgress,npcInteraction,npcRelationship,engineFeasibility}}
+ noteTurnQuietness(state,{changed:Boolean(consequence.changes.length||worldEvent)});
+ return {roll,resolution,text,minutes:effectiveMinutes,worldEvent,actionKind:profile.kind,check,training,ruleEffects:{consequence,survival,culture,economy,magic,talent,talentRule:{improvised,travelMitigation},dungeon,questProgress,npcInteraction,npcRelationship,engineFeasibility}}
 }

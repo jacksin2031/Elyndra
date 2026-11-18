@@ -1,0 +1,67 @@
+/* Combat HUD (src/combat-hud.js): three-zone board, player/enemy cards, environment buttons. Motion lives in ui-motion.css. */
+.combat-hud{--chud-gold:#e9c783;--chud-line:rgba(255,255,255,.08);--chud-panel:rgba(12,17,28,.86);--chud-ok:#80d7a6;--chud-warn:#e8c06a;--chud-bad:#e0726b;--chud-morale:#8f7cff;grid-column:1/-1;display:grid;gap:10px;padding:10px;border:1px solid rgba(233,199,131,.18);border-radius:14px;background:linear-gradient(160deg,rgba(40,18,24,.42),rgba(9,13,22,.88));color:var(--text,#e8ecf5);font-size:12px;line-height:1.35;min-width:0}
+.chud-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.chud-round{color:#ffab80;font-size:12px;letter-spacing:.04em}
+.chud-order{display:flex;flex-wrap:wrap;gap:4px;min-width:0}
+.chud-init{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border:1px solid var(--chud-line);border-radius:999px;background:rgba(255,255,255,.035);color:var(--muted,#9aa4b8);font-size:11px;white-space:nowrap}
+.chud-init em{font-style:normal;opacity:.6}
+.chud-init.is-player{border-color:rgba(233,199,131,.55);color:var(--chud-gold)}
+.chud-last{margin-left:auto;color:var(--muted,#9aa4b8);font-size:11px}
+.chud-last[data-tier$="FAILURE"],.chud-last[data-tier="FAILURE_WITH_OPPORTUNITY"]{color:#f0a49b}
+.chud-last[data-tier="CRITICAL_SUCCESS"]{color:var(--chud-gold)}
+.chud-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.chud-lane{display:grid;align-content:start;gap:5px;min-height:56px;padding:6px 7px;border:1px dashed rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.015);min-width:0}
+.chud-lane.has-player{border-style:solid;border-color:rgba(233,199,131,.5);background:rgba(233,199,131,.05)}
+.chud-lane[data-zone="ENGAGED"]{background-color:rgba(255,110,80,.05)}
+.chud-lane-label{font-size:10px;color:var(--muted,#9aa4b8);letter-spacing:.06em}
+.chud-tokens{display:flex;flex-wrap:wrap;gap:5px}
+.chud-token{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 5px;border-radius:999px;font-size:12px;font-weight:800;line-height:1;white-space:nowrap}
+.chud-token-player{background:linear-gradient(145deg,#f3d699,#c99b4f);color:#2a1d08}
+.chud-token-enemy{background:#4a1b22;border:1px solid rgba(255,140,122,.45);color:#ffd9d2}
+.chud-token-enemy.is-target{box-shadow:0 0 0 2px #ffab80}
+.chud-token-enemy[data-wound="critical"]{background:#6d1d1d}
+.chud-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:7px}
+.chud-player,.chud-enemy{display:grid;align-content:start;gap:5px;padding:9px 10px;border:1px solid var(--chud-line);border-radius:11px;background:var(--chud-panel);min-width:0}
+.chud-player{border-color:rgba(233,199,131,.45)}
+.chud-card-head{display:flex;align-items:center;gap:6px;min-width:0}
+.chud-card-head strong{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chud-tag{flex:none;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted,#9aa4b8);font-size:10px;font-weight:600}
+.chud-tag.is-target{background:rgba(255,171,128,.18);color:#ffbd99}
+.chud-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;min-width:0}
+.chud-row small{font-size:10px;color:var(--muted,#9aa4b8);white-space:nowrap}
+.chud-row b{font-size:11px;font-variant-numeric:tabular-nums;text-align:right;min-width:34px}
+.chud-bar{position:relative;display:block;height:6px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.chud-bar>span{display:block;height:100%;border-radius:inherit;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.chud-bar-hp>span{background:var(--chud-ok)}
+.chud-bar-hp[data-wound="wounded"]>span{background:var(--chud-warn)}
+.chud-bar-hp[data-wound="critical"]>span{background:var(--chud-bad)}
+.chud-bar-hp[data-wound="down"]>span{background:#555b66}
+.chud-bar-morale>span{background:var(--chud-morale)}
+.chud-meta{font-size:11px;color:var(--muted,#9aa4b8)}
+.chud-statuses{display:flex;flex-wrap:wrap;gap:4px}
+.chud-status{padding:1px 6px;border-radius:5px;background:rgba(143,124,255,.18);color:#cfc6ff;font-size:10px;font-style:normal}
+.chud-status[data-status="BLEEDING"],.chud-status[data-status="BURNING"],.chud-status[data-status="POISONED"]{background:rgba(224,114,107,.2);color:#ffc3bc}
+.chud-section{font-size:10px;color:var(--muted,#9aa4b8);letter-spacing:.06em}
+.chud-env{display:grid;gap:5px}
+.chud-env-list{display:flex;flex-wrap:wrap;gap:6px}
+.chud-objectives{margin:0;padding-left:18px;color:var(--muted,#9aa4b8);font-size:11px}
+.chud-objectives li[data-status="COMPLETED"]{text-decoration:line-through;opacity:.6}
+.chud-objectives li[data-status="FAILED"]{color:#f0a49b}
+/* Buttons inside #choices inherit big suggestion-card rules; reset them for the HUD. */
+#choices .combat-hud button,#game #choices .combat-hud button{min-height:0!important;font-size:inherit!important;line-height:1.35!important;text-align:left!important;color:inherit;cursor:pointer;animation:none!important}
+#choices .combat-hud .chud-enemy,#game #choices .combat-hud .chud-enemy{padding:9px 10px!important;border-radius:11px!important;background:var(--chud-panel)!important;border:1px solid var(--chud-line)!important;font:inherit}
+#choices .combat-hud .chud-enemy:not(:disabled):hover{border-color:rgba(255,171,128,.5)!important}
+#choices .combat-hud .chud-enemy.is-target,#game #choices .combat-hud .chud-enemy.is-target{border-color:rgba(255,171,128,.85)!important;box-shadow:0 0 0 1px rgba(255,171,128,.25),0 0 16px rgba(255,140,100,.12)}
+#choices .combat-hud .chud-enemy.is-down,#game #choices .combat-hud .chud-enemy.is-down{opacity:.42;filter:grayscale(.85);cursor:default}
+#choices .combat-hud .chud-env-btn,#game #choices .combat-hud .chud-env-btn{display:inline-flex!important;align-items:baseline;gap:6px;padding:6px 11px!important;border-radius:999px!important;border:1px solid rgba(111,185,255,.35)!important;background:rgba(111,185,255,.08)!important;font-size:12px!important}
+.chud-env-btn small{font-size:10px;color:var(--muted,#9aa4b8)}
+#choices .combat-hud .chud-env-btn.is-used,#game #choices .combat-hud .chud-env-btn.is-used{opacity:.5;border-style:dashed!important;background:transparent!important;cursor:default}
+.chud-env-btn.is-used s{text-decoration-thickness:1.5px}
+.combat-hud button:focus-visible{outline:2px solid var(--chud-gold);outline-offset:2px}
+@media (max-width:640px){
+ .chud-last{margin-left:0;flex-basis:100%}
+ .chud-cards{grid-template-columns:1fr}
+ .chud-board{gap:4px}
+ .chud-lane{padding:5px}
+}
+@media (prefers-reduced-motion:reduce){.chud-bar>span{transition:none}}

@@ -29,7 +29,8 @@ export function tickWorld(state){
  if(steps>0){sim.tension=Math.min(100,sim.tension+steps*Math.max(1,danger-2));sim.lastTickMinute+=steps*30}
  const scheduled=triggerDueTimelineEvents(state);if(scheduled){sim.lastEventMinute=clock.totalMinutes;sim.tension=Math.max(5,sim.tension-5);const record={id:id(),type:"WORLD_EVENT",visibility:"OBSERVABLE",subtype:"TIMELINE_EVENT",timelineId:scheduled.id,summary:scheduled.observableEffect,day:clock.day,at:Date.now()};state.events.push(record);const crisis=state.world.graph?.nodes?.find(n=>n.type==="crisis");recordCausalEvent(state,record,{causeIds:crisis?[crisis.id]:[]});const timelinePressure=pacedTimelinePressure(state,effectiveTimelinePressure(scheduled));if(timelinePressure)addCrisisPressure(state,timelinePressure,scheduled.observableEffect);advanceFutureSimulation(state);state.world.state.lastWorldEvent=record;return record}
  const elapsed=clock.totalMinutes-sim.lastEventMinute;if(elapsed<180)return recognitionEvents[0]||weatherEvent||null;
- const roll=Math.random();let event=null;
+ const forced=sim.flags?.forceEvent===true;if(forced)sim.flags.forceEvent=false;
+ const roll=forced?(dangerProfile.maxDanger>=2?.5:.1):Math.random();let event=null;
  if(sim.tension>=18&&roll<.35)event={kind:"RUMOR",summary:"從可觀察的痕跡與零碎動靜中，你察覺周遭的風險正在上升。",pressure:1};
  else if(dangerProfile.maxDanger>=2&&sim.tension>=30&&roll<.55)event={kind:"ACTIVITY_SHIFT",summary:"附近出現更多來源不明的活動痕跡，但你仍無法確認背後是誰。",pressure:5};
  else if(dangerProfile.maxDanger>=3&&sim.tension>=45&&roll<.7)event={kind:"WORLD_PRESSURE",summary:"周遭環境出現一種不尋常的變化，像是某個正在累積的危機開始影響到你能感知的範圍。",pressure:12};

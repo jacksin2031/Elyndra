@@ -1,6 +1,7 @@
 import {endgameWindowOpen} from "./world-pacing.js?v=57025";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const STAGES=["DORMANT","RUMORS","ESCALATING","CRISIS","ENDGAME"];
+const CRISIS_STAGE_SUMMARY={RUMORS:"不安的傳聞開始在各地流傳，危機正在醞釀。",ESCALATING:"局勢明顯升級，危機的影響已擴散到日常生活。",CRISIS:"危機全面爆發，各方勢力都被迫做出反應。",ENDGAME:"危機走到終局，世界的命運將由接下來的選擇決定。"};
 export function ensureCrisis(state){state.world.state.crisis??={stage:"DORMANT",pressure:0,lastStageDay:state.world.state.day,history:[]};return state.world.state.crisis}
 export function endgameReadiness(state){
  const knowledge=Array.isArray(state.knowledge)?state.knowledge:[],canonIds=new Set((state.world?.canon?.facts||[]).map(f=>f.id)),historyIds=new Set((state.world?.history||[]).map(h=>h.id));
@@ -13,7 +14,7 @@ export function addCrisisPressure(state,amount,reason){
  const readiness=endgameReadiness(state),next=c.pressure>=85?(readiness.ready?"ENDGAME":"CRISIS"):c.pressure>=65?"CRISIS":c.pressure>=40?"ESCALATING":c.pressure>=18?"RUMORS":"DORMANT";
  if(STAGES.indexOf(next)>STAGES.indexOf(c.stage)){
   c.stage=next;c.lastStageDay=state.world.state.day;
-  const ev={id:id(),type:"CRISIS_STAGE_CHANGED",visibility:"PLAYER_KNOWN",stage:next,summary:"世界危機進入 "+next+" 階段。",day:state.world.state.day,at:Date.now()};
+  const ev={id:id(),type:"CRISIS_STAGE_CHANGED",visibility:"PLAYER_KNOWN",stage:next,summary:CRISIS_STAGE_SUMMARY[next]||"世界的危機出現了新的變化。",day:state.world.state.day,at:Date.now()};
   c.history.push({stage:next,pressure:c.pressure,reason:String(reason||"world").slice(0,180),day:state.world.state.day});c.history=c.history.slice(-12);state.events.push(ev);
   if(next==="ENDGAME"&&state.quests?.main){state.quests.main.status="CLIMAX";state.quests.main.title="世界的真相與最後選擇";state.quests.main.objectives=["追查危機核心","理解世界真相","決定你要守護或改變甚麼"]}
  }

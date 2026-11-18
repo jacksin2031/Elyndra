@@ -178,7 +178,7 @@ const ACTION_BUTTONS="#choices button,.suggestion,#freeActionForm button";
 const NOT_ACTIONS=".combat-hud,.dungeon-map,.settings-actions,#refreshSuggestionsBtn";
 function visibleChoiceButtons(){return [...document.querySelectorAll("#choices button")].filter(b=>!b.closest(NOT_ACTIONS)&&b.getClientRects().length>0)}
 function markChosen(button){
- const choices=$("#choices");if(!choices||!button)return;
+ const choices=$("#choices");if(!choices||!button||button.closest(".combat-hud,.dungeon-map"))return;
  for(const b of choices.querySelectorAll("button.is-chosen"))b.classList.remove("is-chosen");
  if(choices.contains(button)){button.classList.add("is-chosen");choices.classList.add("has-choice")}
 }

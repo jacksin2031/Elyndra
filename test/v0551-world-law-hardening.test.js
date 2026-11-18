@@ -48,7 +48,7 @@ test("v0.55.1 unsupported magic law is never falsely claimed as executed",()=>{
 
 test("v0.55.1 executable item magic law checks inventory before mutating cast state",()=>{
  let s=magicState("每次成功施法消耗1個魔晶"),r=resolveMagicAction(s,"施法 火花術",{success:true});assert.equal(r.success,false);assert.equal(r.reason,"MAGIC_LAW_ITEM_MISSING");assert.equal(s.player.magic.strain,0);
- s=magicState("每次成功施法消耗1個魔晶",[{id:"I1",name:"魔晶",quantity:1}]);r=resolveMagicAction(s,"施法 火花術",{success:true});assert.equal(r.success,true);assert.equal(s.inventory[0].quantity,0);assert.equal(r.lawExecution.effects[0].type,"ITEM")
+ s=magicState("每次成功施法消耗1個魔晶",[{id:"I1",name:"魔晶",quantity:1}]);r=resolveMagicAction(s,"施法 火花術",{success:true});assert.equal(r.success,true);assert.equal(s.inventory.some(x=>x.name==="魔晶"),false);assert.equal(r.lawExecution.effects[0].type,"ITEM")
 });
 
 test("v0.55.1 chronology requires character-specific canonical mechanism, not unrelated world longevity text",()=>{

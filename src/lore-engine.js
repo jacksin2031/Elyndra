@@ -43,7 +43,7 @@ export function revealStoredLore(state){
 export function visibleLore(entity){const lore=normalizeLore(entity?.lore);return lore?.known?lore.story:""}
 export function resolveLocalLoreAction(state,action){
  const q=clean(action,220).toLowerCase();if(!q)return null;
- const inspection=/查看|檢查|閱讀|資訊|資料|故事|來歷|背景|背包|inventory|inspect|lore|history/i.test(q);
+ const inspection=/查看|檢查|閱讀|資訊|資料|故事|來歷|背景|背包|\b(?:inventory|inspect|lore|history)\b/i.test(q);
  if(!inspection)return null;
  for(const {kind,entity} of entries(state)){
   const name=clean(entity?.name,100);if(!name||!q.includes(name.toLowerCase()))continue;

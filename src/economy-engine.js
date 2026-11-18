@@ -9,7 +9,10 @@ function goodsFor(location){
 export function ensureLocalMarket(state){
  const l=loc(state);if(!l)return null;l.market??={version:1,goods:goodsFor(l),lastMinute:Number(state.world?.state?.clock?.totalMinutes)||0};if(!Array.isArray(l.market.goods))l.market.goods=goodsFor(l);return l.market
 }
-function priceMultiplier(state){const l=loc(state),ws=l?.worldState||{},pros=Number(ws.prosperity)||50,supply=Number(ws.supply)||50;return clamp(1+(50-supply)/100+(pros-50)/200,.5,1.8)}
+const ECONOMY_REASON_TEXT={NO_MARKET:"這裡沒有可以交易的市場",NO_LOCAL_MARKET:"這裡沒有可以交易的市場",NO_EXCHANGE_MARKET:"這裡沒有可以兌換貨幣的地方",OUT_OF_STOCK:"這項貨物已經賣完了",BARTER_ITEM_REQUIRED:"你沒有當地人願意接受的以物易物物品",BARTER_ONLY:"這裡只接受以物易物，不收購物品換錢",NO_LOCAL_CURRENCY:"這裡沒有通行的貨幣",INSUFFICIENT_FUNDS:"你身上的錢不夠",ITEM_NOT_OWNED:"你身上沒有這件物品",ITEM_EQUIPPED:"這件物品正在裝備中，請先卸下",CURRENCY_NOT_ACCEPTED:"這裡不接受這種貨幣"};
+export function economyReasonText(reason){return ECONOMY_REASON_TEXT[String(reason||"")]||"條件不足"}
+const finiteOr=(v,d)=>{const n=Number(v);return v!==null&&v!==""&&Number.isFinite(n)?n:d};
+function priceMultiplier(state){const l=loc(state),ws=l?.worldState||{},pros=finiteOr(ws.prosperity,50),supply=finiteOr(ws.supply,50);return clamp(1+(50-supply)/100+(pros-50)/200,.5,1.8)}
 export function marketSnapshot(state){
  const l=loc(state),m=ensureLocalMarket(state);if(!l||!m)return null;
  const currency=l.trade?.currencies?.[0]||null;
@@ -24,6 +27,7 @@ export function buyGood(state,goodId){
 }
 export function sellItem(state,itemId){
  const snap=marketSnapshot(state);if(!snap)return {ok:false,reason:"NO_MARKET"};const idx=(state.inventory||[]).findIndex(x=>x.id===itemId||x.name===itemId);if(idx<0)return {ok:false,reason:"ITEM_NOT_OWNED"};const item=state.inventory[idx];
+ const slots=Object.values(state.player?.equipment||{}).filter(Boolean);if(item.equipped===true||slots.includes(item.id)||slots.includes(item.name))return {ok:false,reason:"ITEM_EQUIPPED"};
  if(snap.mode==="barter")return {ok:false,reason:"BARTER_ONLY"};
  const cur=snap.currency;if(!cur)return {ok:false,reason:"NO_LOCAL_CURRENCY"};const value=Math.max(1,Math.round((2+(hash(item.name+"|sell")%12))*priceMultiplier(state)*.55));state.inventory.splice(idx,1);state.player.wallet??={};state.player.wallet[cur.id]=(Number(state.player.wallet[cur.id])||0)+value;return {ok:true,item,value,currency:cur}
 }
@@ -43,6 +47,6 @@ export function resolveEconomyAction(state,label,roll){
  if(/住宿|旅店|投宿|lodging|inn|stay overnight/i.test(q))return {handled:true,...payForLodging(state)};
  if(/兌換|換錢|exchange/i.test(q)){const wallet=state.player.wallet||{},from=Object.keys(wallet).find(id=>id!==snap.currency?.id&&Number(wallet[id])>0&&q.includes(id));if(from)return {handled:true,...exchangeCurrency(state,from,Math.min(Number(wallet[from])||0,10))}}
  if(/購買|買下|buy/i.test(q)){const g=snap.goods.find(x=>q.includes(x.name));if(g)return {handled:true,...buyGood(state,g.id)}}
- if(/出售|賣掉|賣出|sell/i.test(q)){const item=(state.inventory||[]).find(x=>q.includes(x.name));if(item)return {handled:true,...sellItem(state,item.id)}}
+ if(/出售|賣掉|賣出|sell/i.test(q)){const item=(state.inventory||[]).find(x=>x?.name&&q.includes(x.name));if(item)return {handled:true,...sellItem(state,item.id)}}
  return null
 }

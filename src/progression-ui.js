@@ -79,7 +79,7 @@ export function openInventoryUI(state,openModal,persist,runAction,{category="ALL
    if(present.length){
     actions+='<details><summary>向附近 NPC 展示／交付</summary><div class="settings-actions">'+present.map(n=>'<button class="ghost" data-item-show="'+esc(x.id)+'" data-npc-id="'+esc(n.id)+'">向 '+esc(n.name)+' 展示</button><button class="ghost" data-item-give="'+esc(x.id)+'" data-npc-id="'+esc(n.id)+'">交給 '+esc(n.name)+'</button>').join("")+'</div></details>';
    }
-   return '<div class="lore-item"><small>'+esc(itemCategoryLabel(x.category))+(x.quantity>1?' · ×'+x.quantity:"")+(x.equipped?" · EQUIPPED":"")+'</small><h3>'+esc(x.name)+'</h3><p>'+esc(x.description||"暫時沒有更多描述。")+'</p>'+(effect?'<small>'+esc(effect)+'</small>':"")+(bonus?'<small>'+esc(bonus)+'</small>':"")+actions+'</div>';
+   return '<div class="lore-item"><small>'+esc(itemCategoryLabel(x.category))+(x.quantity>1?' · ×'+x.quantity:"")+(x.equipped?' · <span class="item-equipped">已裝備</span>':"")+'</small><h3>'+esc(x.name)+'</h3><p>'+esc(x.description||"暫時沒有更多描述。")+'</p>'+(effect?'<small>'+esc(effect)+'</small>':"")+(bonus?'<small>'+esc(bonus)+'</small>':"")+actions+'</div>';
   }).join("");
   body=filters+'<div class="lore-list">'+(cards||'<div class="lore-item"><p>這個分類目前沒有物品。</p></div>')+'</div>';
  }else{

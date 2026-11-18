@@ -348,6 +348,7 @@ export const EXTRA_UI=Object.freeze({
  "合成":r("合成","合成","Crafting","製作"),
  "使用":r("使用","使用","Use","使用"),
  "卸下":r("卸下","卸下","Unequip","装備解除"),
+ "已裝備":r("已裝備","已装备","Equipped","装備中"),
  "向附近 NPC 展示／交付":r("向附近 NPC 展示／交付","向附近 NPC 展示／交付","Show / Give to Nearby NPC","近くのNPCへ見せる／渡す"),
  "展示":r("展示","展示","Show","見せる"),
  "交給":r("交給","交给","Give","渡す"),

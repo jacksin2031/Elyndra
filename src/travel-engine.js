@@ -39,7 +39,7 @@ function neighbours(state,id){
 }
 function accessRequirementMet(state,c){
  const type=String(c?.type||"").toUpperCase(),id=String(c?.id||"");
- if(type==="ITEM_OWNED")return (state.inventory||[]).some(x=>(x.id===id||x.name===id)&&(Number(x.quantity)||1)>0);
+ if(type==="ITEM_OWNED")return (state.inventory||[]).some(x=>(x.id===id||x.name===id)&&(x.quantity==null?1:Number(x.quantity)||0)>0);
  if(["ITEM_USED","ITEM_SHOWN","ITEM_GIVEN"].includes(type)){const eventType={ITEM_USED:"ITEM_USED",ITEM_SHOWN:"ITEM_SHOWN",ITEM_GIVEN:"ITEM_GIVEN"}[type];return (state.events||[]).some(e=>e.type===eventType&&(e.itemId===id||e.itemName===id))}
  if(type==="FACT_KNOWN")return (state.knowledge||[]).some(k=>k.status==="VERIFIED"&&k.factId===id);
  if(type==="EVENT_OCCURRED")return (state.events||[]).some(e=>e.id===id||e.type===id);
