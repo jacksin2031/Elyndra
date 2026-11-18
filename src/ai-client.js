@@ -30,6 +30,7 @@ import {repairAiOutput,isLocationTypeInstruction} from "./ai-output-repair.js?v=
 import {recordDebug} from "./debug-telemetry.js?v=59012";
 import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61009";
 import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61009";
+import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand} from "./action-phrases.js?v=61009";
 import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61009";
 const API_BASE=(globalThis.ELYNDRA_API_BASE||"").replace(/\/$/,"");
 const apiPath=path=>API_BASE?API_BASE+path:path;
@@ -493,7 +494,7 @@ function actionFeasibilitySnapshot(state){
  return {player:{...h.player,origin:state.player?.origin?{label:state.player.origin.label,background:state.player.origin.background,worldKnowledgeBoundary:state.player.origin.worldKnowledgeBoundary}:null,stats:state.player?.stats||{},skills:state.player?.skills||{}},world:h.world,objective:h.objective,knowledge:{knownLocations:h.knowledge?.knownLocations||[],nearbyNpcs:h.knowledge?.nearbyNpcs||[],facts:(h.knowledge?.facts||[]).slice(-12),recentEvents:(h.knowledge?.recentEvents||[]).slice(-6)},inventory,crafting:{recipes},combat:h.combat}
 }
 function localActionKind(label){
- const q=String(label||"");if(/觀察|查看|檢查|搜尋|調查|observe|inspect|search/i.test(q))return "OBSERVE";if(/說|問|交談|展示|交給|贈送|talk|ask|show|give/i.test(q))return "SOCIAL";if(/前往|走到|離開|移動|旅行|travel|go to|walk/i.test(q))return "TRAVEL";if(/攀|跳|破壞|偷|闖|攻擊|爬|risk|climb|break|steal/i.test(q))return "RISKY";return "GENERAL"
+ const q=String(label||"");if(/觀察|查看|檢查|搜尋|搜索|搜查|翻找|調查|observe|inspect|search/i.test(q))return "OBSERVE";if(/說|問|交談|展示|交給|贈送|talk|ask|show|give/i.test(q))return "SOCIAL";if(/前往|走到|離開|移動|旅行|travel|go to|walk/i.test(q))return "TRAVEL";if(/攀|跳|破壞|偷|闖|攻擊|爬|risk|climb|break|steal/i.test(q))return "RISKY";return "GENERAL"
 }
 export function fastLocalActionAssessment(state,label){
  const q=String(label||"").trim(),kind=localActionKind(q);if(!q||state?.combat?.active||state?.player?.status==="DOWNED")return null;
@@ -502,16 +503,17 @@ export function fastLocalActionAssessment(state,label){
  const simpleSocial=kind==="SOCIAL"&&!consequential.test(q)&&/問|詢問|打招呼|說|交談|聊|talk|ask|greet|say/i.test(q);
  const inventoryOnly=/^(?:查看|打開|檢查)?(?:我的)?(?:背包|物品|inventory)$/i.test(q);
  const utilityOnly=/^(?:查看|打開|檢查)?(?:我的|目前|世界)?(?:角色狀態|狀態|能力狀態|任務|任務列表|地圖|已知地點|character status|status|quest|quests|map)$/i.test(q);
- const rest=/休息|睡眠|睡覺|紮營|露營|rest|sleep|camp/i.test(q);
+ const rest=/休息|睡眠|睡覺|紮營|露營|rest|sleep|camp/i.test(q)||isRestCommand(q)||(/住宿|投宿|旅店|旅館|lodging|\binn\b/i.test(q)&&!/偷|闖|潛入|steal|sneak/i.test(q)),passTime=isWaitCommand(q)||isTimeQuestion(q)||isNoteCommand(q);
  const eat=/食用|進食|吃|喝|飲用|eat|drink/i.test(q)&&(state.inventory||[]).some(x=>x?.name&&q.includes(x.name));
  const equipment=/裝備|穿上|卸下|脫下|equip|unequip|put on|take off/i.test(q)&&(state.inventory||[]).some(x=>x?.name&&q.includes(x.name));
+ const presentItem=/交給|交出|贈送|送給|送|展示|出示|拿.*給.*看|give|show|hand over/i.test(q)&&!/偷|騙|威脅|steal|threat/i.test(q)&&(state.inventory||[]).some(x=>x?.name&&q.includes(x.name))&&(state.world?.registry?.npcs||[]).some(n=>n?.name&&n.known===true&&q.includes(n.name));
  const knownLocation=(state.world?.registry?.locations||[]).find(x=>x?.known===true&&x?.name&&q.includes(x.name));
  const simpleTravel=kind==="TRAVEL"&&Boolean(knownLocation)&&!/闖|突破|潛入|偷渡|break in|sneak/i.test(q);
- const currentLoc=(state.world?.registry?.locations||[]).find(x=>x.name===state.player?.location),knownTrade=/購買|買下|出售|賣掉|賣出|兌換|換錢|buy|sell|exchange/i.test(q)&&Boolean((currentLoc?.market?.goods||[]).some(x=>x?.name&&q.includes(x.name))||(state.inventory||[]).some(x=>x?.name&&q.includes(x.name)));
+ const currentLoc=(state.world?.registry?.locations||[]).find(x=>x.name===state.player?.location),knownTrade=/購買|購入|買|买|出售|賣|卖|兌換|兑换|換錢|buy|purchase|sell|exchange/i.test(q)&&Boolean((currentLoc?.market?.goods||[]).some(x=>x?.name&&q.includes(x.name))||(state.inventory||[]).some(x=>x?.name&&q.includes(x.name))||(/兌換|兑换|換|exchange/i.test(q)&&(state.world?.economy?.currencies||[]).some(c=>c?.name&&q.includes(c.name))));
  // Dungeon map moves (src/dungeon-map.js) name a room of the dungeon at the player's location; the dungeon engine resolves them.
  const hereId=(state.world?.registry?.locations||[]).find(x=>x?.name===state.player?.location)?.id,dungeonMove=Boolean(hereId)&&/探索|搜索|explore|search/i.test(q)&&(state.world?.dungeons?.sites||[]).some(s=>s?.locationId===hereId&&s.status!=="SEALED"&&(s.rooms||[]).some(r=>{const full=String(r?.name||""),short=full.split(" · ").pop();return Boolean(full)&&(q.includes(full)||(short.length>=2&&q.includes(short)))}));
- if(!simpleObserve&&!simpleSocial&&!inventoryOnly&&!utilityOnly&&!rest&&!eat&&!equipment&&!simpleTravel&&!knownTrade&&!dungeonMove)return null;
- const resolvedKind=dungeonMove?"RISKY":inventoryOnly||utilityOnly||rest||eat||equipment||knownTrade?"GENERAL":kind,snapshot=actionFeasibilitySnapshot(state);
+ if(!simpleObserve&&!simpleSocial&&!inventoryOnly&&!utilityOnly&&!rest&&!passTime&&!presentItem&&!eat&&!equipment&&!simpleTravel&&!knownTrade&&!dungeonMove)return null;
+ const resolvedKind=dungeonMove?"RISKY":presentItem?"SOCIAL":inventoryOnly||utilityOnly||rest||passTime||eat||equipment||knownTrade?"GENERAL":kind,snapshot=actionFeasibilitySnapshot(state);
  return {verdict:"ALLOW",kind:resolvedKind,normalizedAction:q,reason:"這是 Engine 可以直接確認前提的基本行動，由 Fast Path 放行；若屬 deterministic utility，整個回合不會喚醒 AI。",requirements:[],confidence:99,source:"ENGINE_FASTPATH",actionIntent:normalizeActionIntent({},q,resolvedKind,snapshot)}
 }
 function degradedActionAssessment(state,label,error){

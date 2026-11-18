@@ -35,7 +35,7 @@ function normalizeCommitment(state,input={}){
  const kind=COMMITMENT_KINDS.has(String(input.kind||"").toUpperCase())?String(input.kind).toUpperCase():"PROMISE";
  const status=COMMITMENT_STATES.has(String(input.status||"").toUpperCase())?String(input.status).toUpperCase():"OPEN";
  const text=clean(input.text||input.summary||input.promise,320);if(!text)return null;
- return {id:clean(input.id,140)||uid("COM"),kind,status,actor:String(input.actor||"NPC").toUpperCase()==="PLAYER"?"PLAYER":"NPC",text,subject:clean(input.subject,160),targetId:clean(input.targetId,140),questId:clean(input.questId,140),createdDay:Number.isFinite(Number(input.createdDay))?Number(input.createdDay):day(state),dueDay:Number.isFinite(Number(input.dueDay))?Number(input.dueDay):null,resolvedDay:Number.isFinite(Number(input.resolvedDay))?Number(input.resolvedDay):null}
+ return {id:clean(input.id,140)||uid("COM"),kind,status,actor:String(input.actor||"NPC").toUpperCase()==="PLAYER"?"PLAYER":"NPC",text,subject:clean(input.subject,160),targetId:clean(input.targetId,140),questId:clean(input.questId,140),createdDay:Number.isFinite(Number(input.createdDay))?Number(input.createdDay):day(state),dueDay:input.dueDay!=null&&input.dueDay!==""&&Number.isFinite(Number(input.dueDay))?Number(input.dueDay):null,resolvedDay:Number.isFinite(Number(input.resolvedDay))?Number(input.resolvedDay):null}
 }
 function syncBehaviorCommitments(npc,c){
  npc.behaviorProfile??={};

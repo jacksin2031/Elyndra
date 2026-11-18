@@ -23,7 +23,7 @@ export function createWorldSeedContract(seed={}){
 }
 function chosenValue(c,key,expected){
  const v=rowValue(c,key);
- if(key==="danger"||key==="magic"||key==="politics")return Number.isFinite(Number(v))?level(v):null;
+ if(key==="danger"||key==="magic"||key==="politics")return v!=null&&v!==""&&Number.isFinite(Number(v))?level(v):null;
  return text(v,key==="theme"?160:80)
 }
 export function validateSeedCompliance(seed,candidate){

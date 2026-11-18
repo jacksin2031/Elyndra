@@ -21,7 +21,7 @@ test("player survival uses satiety where 100 is full and time lowers it",()=>{
  const s=state(),surv=ensureSurvival(s);
  assert.equal(surv.satiety,100);
  tickSurvival(s,360,{kind:"GENERAL"});
- assert.equal(Math.round(survivalSnapshot(s).satiety),99);
+ assert.equal(Math.round(survivalSnapshot(s).satiety),85);
  s.player.survival.satiety=5;
  const gate=survivalActionGate(s,"TRAVEL");
  assert.equal(gate.ok,false);

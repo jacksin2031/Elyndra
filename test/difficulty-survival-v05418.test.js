@@ -43,7 +43,8 @@ test("normal difficulty keeps hunger and fatigue simulation enabled",()=>{
  const s=state({hunger:true,fatigue:true,statusEffects:true,environment:"STANDARD"});
  tickSurvival(s,360,{kind:"GENERAL"});
  const snapshot=survivalSnapshot(s);
- assert.equal(snapshot.satiety,99);
+ // v0.61 rebuild R31: awake hunger is 1 satiety per 24 minutes ("two or three meals a day").
+ assert.equal(snapshot.satiety,85);
  assert.ok(snapshot.fatigue>0);
  s.player.survival.satiety=5;
  assert.equal(survivalActionGate(s,"TRAVEL").reason,"TOO_HUNGRY");

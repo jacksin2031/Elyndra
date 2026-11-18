@@ -19,11 +19,12 @@ import {markEntityObserved} from "./visibility-lock.js?v=57025";
 import {playerVisibleLocationName} from "./player-location-visibility.js?v=57025";
 import {playerVisibleNpcName} from "./player-entity-visibility.js?v=57029";
 import {resolveSocialAction} from "./social-conflict-engine.js?v=60002";
+import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand} from "./action-phrases.js?v=61009";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const clean=(v,max=180)=>typeof v==="string"?v.trim().slice(0,max):"";
 const AMBIGUOUS_MUTATION=/(?:不想|不要|不打算|不會|別|並非要|不是要|沒有要|無意|如果|假如|若果|若|除非|是否|能否|可否|要不要|[?？]|[「」『』])/i;
 function explicitMutationCommand(value){const q=clean(value,180);return Boolean(q)&&!AMBIGUOUS_MUTATION.test(q)}
-function explicitRestCommand(value){const q=clean(value,180);return explicitMutationCommand(q)&&/^(?:請)?(?:休息|睡眠|睡覺|紮營|露營|rest|sleep|camp)(?:一下|一會兒|一陣|吧)?[。.!！]?$/i.test(q)}
+function explicitRestCommand(value){const q=clean(value,180);return explicitMutationCommand(q)&&isRestCommand(q)}
 function explicitTravelCommand(value,name){const q=clean(value,180),target=clean(name,120);if(!target||!explicitMutationCommand(q))return false;const normalized=q.replace(/[「」『』"']/g,"").replace(/[。.!！]+$/g,"").trim(),lower=normalized.toLowerCase(),t=target.toLowerCase();return normalized===`前往${target}`||normalized===`移動到${target}`||normalized===`走到${target}`||normalized===`去${target}`||normalized===`請前往${target}`||lower===`travel to ${t}`||lower===`go to ${t}`||lower===`walk to ${t}`}
 const PROFILES={
  OBSERVE:{dc:10,minutes:15},
@@ -37,7 +38,7 @@ export function actionProfile(input=""){
  if(explicitRestCommand(q)||(/住宿|旅店|投宿|lodging|inn/.test(q)&&explicitMutationCommand(q)))return {kind:"GENERAL",dc:7,minutes:240,rest:true};
  if(/施法|魔法|術式|咒|spell|cast|magic/.test(q))return {kind:"RISKY",dc:13,minutes:20,magic:true};
  if(/購買|買下|出售|賣掉|賣出|buy|sell/.test(q))return {kind:"SOCIAL",dc:9,minutes:20,economy:true};
- if(/觀察|查看|檢查|搜尋|調查|聆聽|閱讀|inspect|search|observe|listen/.test(q))return {kind:"OBSERVE",...PROFILES.OBSERVE};
+ if(/觀察|查看|檢查|搜尋|搜索|搜查|翻找|調查|聆聽|閱讀|inspect|search|observe|listen/.test(q))return {kind:"OBSERVE",...PROFILES.OBSERVE};
  if(/交談|詢問|說服|談判|打招呼|對話|talk|ask|persuade|negotiate/.test(q))return {kind:"SOCIAL",...PROFILES.SOCIAL};
  if(/前往|移動|探索|穿越|攀爬|跟隨|travel|move|explore|climb|follow/.test(q))return {kind:"TRAVEL",...PROFILES.TRAVEL};
  if(/攻擊|破壞|闖入|偷|強行|冒險|attack|break|steal|force/.test(q))return {kind:"RISKY",...PROFILES.RISKY};
@@ -109,6 +110,7 @@ function deterministicInfoAction(state,label){
  if(/^(?:查看|檢查)?(?:目前)?(?:任務|任務列表|quest|quests)$/i.test(q)){
   const main=state.quests?.main,side=(state.world?.registry?.sideQuests||[]).filter(x=>x.known===true&&x.status!=="COMPLETED");const parts=[];if(main)parts.push("主線："+(main.objectives?.[0]||main.title||"目前沒有明確目標"));if(side.length)parts.push("支線："+side.slice(0,6).map(x=>x.title).join("、"));return {handled:true,text:parts.join("\n")||"目前沒有已知任務。",kind:"QUEST"}
  }
+ if(isTimeQuestion(q)){const c=state.world?.state?.clock||{};return {handled:true,text:`現在是第 ${Number(state.world?.state?.day)||1} 天 ${String(Number(c.hour)||0).padStart(2,"0")}:${String(Number(c.minute)||0).padStart(2,"0")}。`,kind:"TIME"}}
  if(/^(?:查看|打開|檢查)?(?:世界)?(?:地圖|已知地點|map)$/i.test(q)){
   const names=(state.world?.registry?.locations||[]).filter(x=>x.known===true).map(x=>x.name).filter(Boolean).slice(0,20);return {handled:true,text:names.length?"已知地點："+names.join("、"):"目前沒有已知地點。",kind:"MAP"}
  }
@@ -116,8 +118,25 @@ function deterministicInfoAction(state,label){
 }
 function deterministicRestAction(state,label){
  const q=clean(label,180);if(!explicitRestCommand(q))return null;
- const minutes=/睡眠|睡覺|sleep/i.test(q)?480:/紮營|露營|camp/i.test(q)?60:120;advanceTime(state,minutes);const survival=tickSurvival(state,minutes,{kind:"GENERAL",rest:true});recoverMagic(state,Math.max(8,Math.round(minutes/20)));const worldEvent=tickWorld(state);tickMainQuest(state);
- return {handled:true,minutes,survival,worldEvent,text:`你休息了 ${minutes} 分鐘。身體狀態按時間與環境條件恢復。`}
+ const minutes=restMinutes(q,state.world?.state?.clock),hpBefore=Number(state.player?.hp)||0;advanceTime(state,minutes);const survival=tickSurvival(state,minutes,{kind:"GENERAL",rest:true});recoverMagic(state,Math.max(8,Math.round(minutes/20)));const worldEvent=tickWorld(state);tickMainQuest(state);
+ const healed=Math.max(0,(Number(state.player?.hp)||0)-hpBefore);
+ return {handled:true,minutes,survival,worldEvent,healed,text:`你休息了 ${minutes} 分鐘。`+(healed?`生命恢復了 ${healed} 點（HP ${Number(state.player.hp)||0}/${Number(state.player.maxHp)||0}）。`:"身體狀態按時間與環境條件恢復。")}
+}
+// "等一個小時" waits exactly that long; "寫筆記" is bookkeeping. Neither is a check.
+function deterministicPassTimeAction(state,label){
+ const q=clean(label,180);if(!explicitMutationCommand(q))return null;
+ if(isWaitCommand(q)){const minutes=Math.max(1,Math.min(720,parseDurationMinutes(q)??30));advanceTime(state,minutes);const survival=tickSurvival(state,minutes,{kind:"GENERAL"});const worldEvent=tickWorld(state);tickMainQuest(state);return {handled:true,kind:"WAIT",minutes,survival,worldEvent,text:`你在原地等待了 ${minutes} 分鐘。`}}
+ if(isNoteCommand(q)){const minutes=Math.max(1,Math.min(120,parseDurationMinutes(q)??10)),note=clean(q.replace(/^[^：:]*[：:]/,"")===q?"":q.replace(/^[^：:]*[：:]/,""),300);advanceTime(state,minutes);const survival=tickSurvival(state,minutes,{kind:"GENERAL"});state.player.notes=Array.isArray(state.player.notes)?state.player.notes:[];if(note)state.player.notes=[...state.player.notes,{text:note,day:state.world.state.day,minute:Number(state.world.state.clock?.totalMinutes)||0}].slice(-50);return {handled:true,kind:"NOTE",minutes,survival,worldEvent:null,text:note?`你把「${note}」寫進了筆記。`:`你花了 ${minutes} 分鐘，把目前知道的事整理進筆記。`}}
+ return null
+}
+function lodgingText(r,minutes){if(r?.mode==="currency"&&r.cost)return `你付了 ${r.cost} ${r.currency?.name||""}住宿，休息了 ${minutes} 分鐘。`.replace(" 住宿","住宿");if(r?.mode==="barter"&&r.item)return `你用「${r.item}」換得住宿，休息了 ${minutes} 分鐘。`;return "你完成住宿付款並休息。"}
+// Trade results say what changed hands, never just "交易完成".
+function economyResultText(r){
+ const cur=r?.currency?.name||"";
+ if(r?.action==="BUY"){const n=Number(r.quantity)||1;return r.cost!=null&&cur?`你花了 ${r.cost} ${cur}，買下「${r.good?.name||r.itemName}」×${n}。`:`你以物易物換得「${r.good?.name||r.itemName}」×${n}。`}
+ if(r?.action==="SELL"){const n=Number(r.quantity)||1;return `你賣掉「${r.item?.name||r.itemName}」×${n}，得到 ${r.value} ${cur}。`}
+ if(r?.action==="EXCHANGE")return `你用 ${r.spent} ${r.fromName||r.fromId} 換到 ${r.received} ${r.toName||r.toId}。`;
+ return "交易完成。"
 }
 function deterministicKnownTravel(state,label){
  const q=clean(label,180),target=(state.world?.registry?.locations||[]).find(x=>x.known===true&&x.name&&q.includes(x.name));if(!target||!explicitTravelCommand(q,target.name))return null;
@@ -140,19 +159,20 @@ export function performAction(state,action="free",customText="",assessment=null)
  const label=assessment?.verdict==="ADJUST"&&proposedLabel?proposedLabel:originalLabel,npcInteraction=markLocalNpcInteraction(state,label,assessment);
  const info=deterministicInfoAction(state,label);if(info){state.narrative=info.text;state.events.push({id:id(),type:"PLAYER_UTILITY_ACTION",visibility:"PLAYER_KNOWN",utilityKind:info.kind,customText:label,day:state.world.state.day,at:Date.now()});return {deterministic:true,roll:null,text:info.text,minutes:0,actionKind:"GENERAL",check:null,training:null,ruleEffects:{utility:info,npcInteraction,engineFeasibility}}}
  const baseProfile=actionProfile(label),assessedKind=["OBSERVE","SOCIAL","TRAVEL","RISKY","GENERAL"].includes(String(assessment?.kind||"").toUpperCase())?String(assessment.kind).toUpperCase():baseProfile.kind;
- const profile={...baseProfile,kind:baseProfile.kind==="RISKY"?"RISKY":assessedKind},mutationFastPath=explicitMutationCommand(label),directItem=mutationFastPath?resolveItemAction(state,label,{success:true}):null;
+ const namedMinutes=baseProfile.rest?null:parseDurationMinutes(label),profile={...baseProfile,kind:baseProfile.kind==="RISKY"?"RISKY":assessedKind,...(namedMinutes?{minutes:Math.max(1,Math.min(720,namedMinutes))}:{})},mutationFastPath=explicitMutationCommand(label),directItem=mutationFastPath?resolveItemAction(state,label,{success:true}):null;
  if(directItem?.handled){
   const minutes=Math.max(1,Math.round(Number(directItem.minutes)||2));advanceTime(state,minutes);const survival=tickSurvival(state,minutes,{kind:"GENERAL"}),questProgress=evaluateQuestState(state);
-  const text=directItem.ok?(directItem.summary||directItem.output?`${directItem.summary||`你完成了「${directItem.recipe?.name||label}」，取得「${directItem.output?.name||""}」。`}`:directItem.effects?`你使用了「${directItem.itemName}」。`:`你完成了「${label}」。`):directItem.reason==="MATERIALS_MISSING"?"材料不足，無法完成這項合成。":directItem.reason==="ITEM_NOT_USABLE"?"這件物品目前沒有可以直接使用的效果。":directItem.reason==="ITEM_NOT_OWNED"?"你目前沒有指定的物品。":directItem.reason==="NPC_NOT_PRESENT"?"對方目前不在你身邊，無法展示或交付物品。":directItem.reason==="ITEM_EQUIPPED"?"這件物品目前正在裝備，先卸下才可以交出去。":"目前無法完成這個物品操作。";
+  const text=directItem.ok?(directItem.summary||directItem.output?`${directItem.summary||`你完成了「${directItem.recipe?.name||label}」，取得「${directItem.output?.name||""}」。`}`:directItem.effects?`你使用了「${directItem.itemName}」。`:`你完成了「${label}」。`):directItem.reason==="MATERIALS_MISSING"?"材料不足，無法完成這項合成。"+((directItem.missing||[]).length?"缺少："+directItem.missing.map(x=>`${x.name} ×${Math.max(1,(Number(x.need)||1)-(Number(x.have)||0))}`).join("、")+"。":""):directItem.reason==="EQUIP_LIMIT"?`最多同時裝備 2 件；你已裝備「${(directItem.equippedNames||[]).join("」「")}」，請先卸下一件。`:directItem.reason==="ITEM_NOT_USABLE"?"這件物品目前沒有可以直接使用的效果。":directItem.reason==="ITEM_NOT_OWNED"?"你目前沒有指定的物品。":directItem.reason==="NPC_NOT_PRESENT"?"對方目前不在你身邊，無法展示或交付物品。":directItem.reason==="ITEM_EQUIPPED"?"這件物品目前正在裝備，先卸下才可以交出去。":"目前無法完成這個物品操作。";
   state.narrative=text;state.events.push({id:id(),type:"PLAYER_ITEM_ACTION",visibility:"PLAYER_KNOWN",action:"item",customText:label,reason:directItem.reason||"",day:state.world.state.day,minutes,at:Date.now()});
   const worldEvent=tickWorld(state);tickMainQuest(state);return {deterministic:true,roll:null,text,minutes,worldEvent,actionKind:"GENERAL",check:null,training:null,ruleEffects:{item:directItem,npcInteraction,survival,questProgress,engineFeasibility}}
  }
  const directEconomy=mutationFastPath?resolveEconomyAction(state,label,{success:true}):null;if(directEconomy?.handled){
-  const lodging=/住宿|旅店|投宿|lodging|inn|stay overnight/i.test(label),minutes=lodging&&directEconomy.ok?240:20;advanceTime(state,minutes);const survival=tickSurvival(state,minutes,{kind:"GENERAL",rest:lodging&&directEconomy.ok===true});if(lodging&&directEconomy.ok)recoverMagic(state,Math.max(8,Math.round(minutes/20)));const worldEvent=tickWorld(state);tickMainQuest(state);
-  const text=directEconomy.ok?(lodging?"你完成住宿付款並休息。":"交易完成。"):"交易無法完成："+economyReasonText(directEconomy.reason)+"。";state.narrative=text;state.events.push({id:id(),type:"PLAYER_ECONOMY_ACTION",visibility:"PLAYER_KNOWN",customText:label,ok:directEconomy.ok===true,reason:directEconomy.reason||"",day:state.world.state.day,minutes,at:Date.now()});
+  const lodging=/住宿|旅店|投宿|lodging|inn|stay overnight/i.test(label),minutes=lodging&&directEconomy.ok?(/過夜|过夜|一晚|一夜|overnight|the night/i.test(label)?480:240):20;advanceTime(state,minutes);const survival=tickSurvival(state,minutes,{kind:"GENERAL",rest:lodging&&directEconomy.ok===true});if(lodging&&directEconomy.ok)recoverMagic(state,Math.max(8,Math.round(minutes/20)));const worldEvent=tickWorld(state);tickMainQuest(state);
+  const text=directEconomy.ok?(lodging?lodgingText(directEconomy,minutes):economyResultText(directEconomy)):"交易無法完成："+economyReasonText(directEconomy.reason)+"。";state.narrative=text;state.events.push({id:id(),type:"PLAYER_ECONOMY_ACTION",visibility:"PLAYER_KNOWN",customText:label,ok:directEconomy.ok===true,reason:directEconomy.reason||"",day:state.world.state.day,minutes,at:Date.now()});
   return {deterministic:true,roll:null,text,minutes,worldEvent,actionKind:"GENERAL",check:null,training:null,ruleEffects:{economy:directEconomy,npcInteraction,survival,engineFeasibility}}
  }
  const directRest=deterministicRestAction(state,label);if(directRest){state.narrative=directRest.text;state.events.push({id:id(),type:"PLAYER_REST",visibility:"PLAYER_KNOWN",customText:label,minutes:directRest.minutes,day:state.world.state.day,at:Date.now()});return {deterministic:true,roll:null,text:directRest.text,minutes:directRest.minutes,worldEvent:directRest.worldEvent,actionKind:"GENERAL",check:null,training:null,ruleEffects:{survival:directRest.survival,npcInteraction,engineFeasibility}}}
+ const passTime=deterministicPassTimeAction(state,label);if(passTime){state.narrative=passTime.text;state.events.push({id:id(),type:passTime.kind==="WAIT"?"PLAYER_WAIT":"PLAYER_NOTE",visibility:"PLAYER_KNOWN",customText:label,minutes:passTime.minutes,day:state.world.state.day,at:Date.now()});return {deterministic:true,roll:null,text:passTime.text,minutes:passTime.minutes,worldEvent:passTime.worldEvent,actionKind:"GENERAL",check:null,training:null,ruleEffects:{survival:passTime.survival,npcInteraction,engineFeasibility}}}
  const directTravel=deterministicKnownTravel(state,label);if(directTravel?.handled){state.narrative=directTravel.text;return {deterministic:!directTravel.blocked,blocked:Boolean(directTravel.blocked),roll:null,text:directTravel.text,minutes:directTravel.minutes||0,worldEvent:directTravel.worldEvent||null,actionKind:"TRAVEL",check:null,training:null,ruleEffects:{travel:directTravel.travel||null,questProgress:directTravel.questProgress||null,npcInteraction,engineFeasibility}}}
  const gate=survivalActionGate(state,profile.kind);
  if(!gate.ok){state.narrative=gate.message;state.events.push({id:id(),type:"PLAYER_ACTION_BLOCKED",visibility:"PLAYER_KNOWN",action:"free",customText:label,actionKind:profile.kind,reason:gate.reason,day:state.world.state.day,at:Date.now()});return {blocked:true,roll:null,text:gate.message,minutes:0,actionKind:profile.kind,check:null,training:null,ruleEffects:{gate,npcInteraction}}}
