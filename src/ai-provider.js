@@ -1,11 +1,11 @@
 export class AIProvider{
  constructor(config={}){this.config=config}
  get enabled(){return Boolean(this.config.endpoint&&this.config.model)}
- async generate(){throw new Error("AI Provider 尚未設定")}
+ async generate(){throw new Error("尚未設定 AI 服務")}
 }
 export class OpenAICompatibleProvider extends AIProvider{
  async generate({system,messages,responseSchema}){
-  if(!this.enabled)throw new Error("AI Provider 尚未設定");
+  if(!this.enabled)throw new Error("尚未設定 AI 服務");
   const headers={"Content-Type":"application/json",...(this.config.apiKey?{"Authorization":`Bearer ${this.config.apiKey}`}:{})};
   const body={model:this.config.model,messages:[{role:"system",content:system},...messages],temperature:.8};
   if(responseSchema)body.response_format={type:"json_schema",json_schema:responseSchema};

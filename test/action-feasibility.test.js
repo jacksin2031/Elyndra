@@ -10,7 +10,7 @@ test("Engine fast path runs before AI requirement and before action execution",a
  const assess=run.indexOf("await assessPlayerAction",fast);
  const perform=run.search(/performAction\((?:gameState|actionState),/);
  assert.ok(fast>=0);assert.ok(provider>fast);assert.ok(assess>provider);assert.ok(perform>assess);
- assert.match(run,/這個行動需要語義判斷/);
+ assert.match(run,/這個行動需要 AI 理解/);
  assert.match(run,/ACTION_ASSESSMENT_FAILED/)
 });
 

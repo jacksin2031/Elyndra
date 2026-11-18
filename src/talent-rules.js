@@ -74,7 +74,7 @@ export function planNpcInsightTalent(state,{npcId="",message="",agency={}}={}){
  return {talentId:"TAL-INTEL-2",pendingUse:true,scope:"NPC_SCENE",targetId:String(npcId||"npc"),clue:insightClue(agency),evidencePolicy:"AGENCY_ONLY_NO_HIDDEN_CANON"}
 }
 export function commitNpcInsightTalent(state,plan){
- if(!plan?.pendingUse||plan.talentId!=="TAL-INTEL-2")return {applied:false,reason:"NO_PENDING_INSIGHT"};return consumeTalentUse(state,"TAL-INTEL-2",{scope:"NPC_SCENE",targetId:plan.targetId,reason:"使用已由 Engine 限界的弦外之音觀察"})
+ if(!plan?.pendingUse||plan.talentId!=="TAL-INTEL-2")return {applied:false,reason:"NO_PENDING_INSIGHT"};return consumeTalentUse(state,"TAL-INTEL-2",{scope:"NPC_SCENE",targetId:plan.targetId,reason:"使用有明確限制的弦外之音觀察"})
 }
 
 export function talentRulesSnapshot(state){

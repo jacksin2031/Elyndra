@@ -5,6 +5,8 @@ import {localizeV06015JapaneseVisibleText} from "./v06015-ja-visible-text.js?v=6
 export * from "./game-engine.js?v=60006&base=1";
 
 const locale=()=>String(globalThis.ELYNDRA_LOCALE||"zh-Hant");
+// English and Japanese get local engine narration so a turn never waits for AI translation.
+const translatedLocale=()=>locale()==="ja"||locale()==="en";
 const visible=v=>typeof v==="string"?safePlayerVisibleText(v,locale()):v;
 const clean=(v,max=220)=>typeof v==="string"?v.trim().slice(0,max):"";
 function projectionVisible(value){
@@ -14,7 +16,7 @@ function projectionVisible(value){
 }
 function localizeArray(rows=[]){return Array.isArray(rows)?rows.map(visible):rows}
 function localizeResult(result){
- if(!result||locale()!=="ja")return result;
+ if(!result||!translatedLocale())return result;
  if(typeof result.text==="string")result.text=projectionVisible(result.text);
  const fx=result.ruleEffects||{};
  if(fx.engineFeasibility){fx.engineFeasibility.reason=projectionVisible(fx.engineFeasibility.reason);fx.engineFeasibility.requirements=Array.isArray(fx.engineFeasibility.requirements)?fx.engineFeasibility.requirements.map(projectionVisible):fx.engineFeasibility.requirements}
@@ -25,7 +27,7 @@ function localizeResult(result){
  return result
 }
 function localizePlayerEvents(state){
- if(locale()!=="ja"||!Array.isArray(state?.events))return;
+ if(!translatedLocale()||!Array.isArray(state?.events))return;
  for(const event of state.events.slice(-12)){
   if(event?.visibility==="INTERNAL")continue;
   for(const key of ["summary","text","playerSummary","visibleSummary","reason"])if(typeof event?.[key]==="string")event[key]=projectionVisible(event[key])
@@ -52,6 +54,6 @@ export function coherentActionAssessment(assessment,customText=""){
 export function performAction(state,action="free",customText="",assessment=null){
  const coherentAssessment=coherentActionAssessment(assessment,customText),label=clean(coherentAssessment?.normalizedAction||customText||action,220)||"free",result=localizeResult(base.performAction(state,action,customText,coherentAssessment));
  if(result&&!result.blocked){projectSuccessfulTravel(state,label,result,coherentAssessment||{},projectionVisible);projectPermissionGrant(state,label,result,coherentAssessment||{},projectionVisible)}
- if(locale()==="ja"&&state){if(typeof state.narrative==="string")state.narrative=projectionVisible(state.narrative);localizePlayerEvents(state)}
+ if(translatedLocale()&&state){if(typeof state.narrative==="string")state.narrative=projectionVisible(state.narrative);localizePlayerEvents(state)}
  return result
 }

@@ -81,10 +81,10 @@ export function resolveEngineFeasibility(state,label,assessment=null){
  const q=clean(label,180),intent=String(assessment?.actionIntent?.intent||assessment?.intent||"").toUpperCase(),targetId=String(assessment?.actionIntent?.targetId||assessment?.targetId||"");
  if(state.player?.status==="DOWNED")return {verdict:"BLOCK",reason:"你目前失去行動能力。",requirements:["先恢復可行動狀態"],source:"ENGINE_AUTHORITY"};
  const inventory=Array.isArray(state.inventory)?state.inventory:[],itemVerb=/使用|食用|進食|吃|喝|飲用|服用|展示|出示|交給|交出|贈送|裝備|穿上|卸下|脫下|use|eat|drink|show|give|equip|unequip/i;
- if(itemVerb.test(q)&&!inventory.some(x=>x?.name&&q.includes(x.name)))return {verdict:"BLOCK",reason:"Engine 無法在背包中確認你指定的物品。",requirements:["需要先擁有並明確指定該物品"],source:"ENGINE_AUTHORITY"};
+ if(itemVerb.test(q)&&!inventory.some(x=>x?.name&&q.includes(x.name)))return {verdict:"BLOCK",reason:"背包中找不到你指定的物品。",requirements:["需要先擁有並明確指定該物品"],source:"ENGINE_AUTHORITY"};
  if(/飛上天空|直接飛行|瞬間移動|傳送到|teleport|fly into the sky/i.test(q)){
   const spells=state.player?.magic?.knownSpells||[],supported=spells.some(s=>/飛|傳送|移動|teleport|flight/i.test(String(s?.name||"")+" "+String(s?.effect||"")));
-  if(!supported)return {verdict:"BLOCK",reason:"Engine 找不到能支援這種超常移動的已學能力。",requirements:["需要相應能力、魔法或工具"],source:"ENGINE_AUTHORITY"}
+  if(!supported)return {verdict:"BLOCK",reason:"你還沒有學會能支援這種超常移動的能力。",requirements:["需要相應能力、魔法或工具"],source:"ENGINE_AUTHORITY"}
  }
  const registry=state.world?.registry||{};
  if(targetId){
@@ -94,10 +94,10 @@ export function resolveEngineFeasibility(state,label,assessment=null){
   if(loc&&intent==="TRAVEL"){
    if(loc.known!==true)return {verdict:"BLOCK",reason:"這個地點目前尚未成為玩家可直接前往的已知目的地。",requirements:["先發現或取得可到達資訊"],source:"ENGINE_AUTHORITY"};
    const access=locationAccessStatus(state,loc);if(!access.allowed)return {verdict:"BLOCK",reason:"前往條件尚未滿足。",requirements:access.missing.map(x=>x.hint||x.id||x.type).filter(Boolean).slice(0,4),source:"ENGINE_AUTHORITY"};
-   if(!findTravelPlan(state,loc.id))return {verdict:"BLOCK",reason:"目前沒有可用的 Canon 路線連接到該地點。",requirements:["需要先建立可通行路線"],source:"ENGINE_AUTHORITY"}
+   if(!findTravelPlan(state,loc.id))return {verdict:"BLOCK",reason:"目前沒有已知路線可以通往該地點。",requirements:["需要先建立可通行路線"],source:"ENGINE_AUTHORITY"}
   }
  }
- return {verdict:"ALLOW",reason:"Engine 沒有發現硬性阻擋條件；AI 只提供語義理解，最終可嘗試性由 Engine 決定。",requirements:[],source:"ENGINE_AUTHORITY",aiProposal:String(assessment?.verdict||"NONE")}
+ return {verdict:"ALLOW",reason:"沒有發現硬性阻擋條件；這個行動可以嘗試，成敗由擲骰與規則決定。",requirements:[],source:"ENGINE_AUTHORITY",aiProposal:String(assessment?.verdict||"NONE")}
 }
 function deterministicInfoAction(state,label){
  const q=clean(label,180),survival=ensureSurvival(state);
@@ -122,7 +122,7 @@ function deterministicKnownTravel(state,label){
  const q=clean(label,180),target=(state.world?.registry?.locations||[]).find(x=>x.known===true&&x.name&&q.includes(x.name));if(!target||!explicitTravelCommand(q,target.name))return null;
  const gate=survivalActionGate(state,"TRAVEL");if(!gate.ok)return {handled:true,blocked:true,text:gate.message,reason:gate.reason};
  const access=locationAccessStatus(state,target);if(!access.allowed)return {handled:true,blocked:true,text:access.missing.map(x=>x.hint||"尚未滿足進入條件").join(" · "),reason:"ACCESS_REQUIREMENT_MISSING"};
- const plan=findTravelPlan(state,target.id);if(!plan)return {handled:true,blocked:true,text:"目前沒有可用的 Canon 路線前往 "+target.name+"。",reason:"NO_CANON_ROUTE"};
+ const plan=findTravelPlan(state,target.id);if(!plan)return {handled:true,blocked:true,text:"目前沒有已知路線前往 "+target.name+"。",reason:"NO_CANON_ROUTE"};
  if(plan.routes.some(r=>r.open===false||Number(r.hazard||0)>2))return null;
  const moved=travelTo(state,target,{roll:{success:true,profile:{kind:"TRAVEL"}},actionKind:"TRAVEL",baseMinutes:0});if(!moved.ok)return {handled:true,blocked:true,text:"目前無法前往 "+target.name+"。",reason:moved.reason};
  const worldEvent=tickWorld(state);const questProgress=evaluateQuestState(state);tickMainQuest(state);return {handled:true,minutes:plan.minutes,worldEvent,questProgress,text:"你沿著已知且可安全通行的路線抵達 "+target.name+"。",travel:moved}

@@ -9,7 +9,7 @@ import {validateLazyGenerationCandidate,LAZY_PROMPT_VERSION,LAZY_VALIDATION_VERS
 const withJa=fn=>{const prev=globalThis.ELYNDRA_LOCALE;globalThis.ELYNDRA_LOCALE="ja";try{return fn()}finally{globalThis.ELYNDRA_LOCALE=prev}};
 
 test("v0.60.13 Japanese visible text localizes known templates and preserves unknown leaks for field-aware fallback",()=>withJa(()=>{
- const recovery=uiText("AI 場景敘述未完成；已保留 Engine 的可見結果並重建安全行動。","ja");
+ const recovery=uiText("AI 場景敘述未完成；已保留已確定的結果並重建安全的行動建議。","ja");
  assert.match(recovery,/AIの場面描写/);assert.equal(hasLocaleLeak(recovery,"ja"),false);
  const success=safePlayerVisibleText("你在サルナ湾桟橋完成了「橋を渡る」。","ja");
  assert.equal(success,"サルナ湾桟橋で「橋を渡る」を達成しました。");assert.equal(hasLocaleLeak(success,"ja"),false);

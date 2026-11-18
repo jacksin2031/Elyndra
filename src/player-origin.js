@@ -27,7 +27,7 @@ export function modernEarthOriginProfile(){
    "會嘗試用地球常識解釋現象；只有證據不足時才保留多種可能。",
    "知道自己原本來自現代地球，但不知道為甚麼來到這個世界。"
   ],
-  worldKnowledgeBoundary:"對 Elyndra 異世界 Canon 的初始知識為零；現代地球常識不等於異世界事實。"
+  worldKnowledgeBoundary:"對這個異世界的初始知識為零；現代地球常識不等於異世界事實。"
  }
 }
 export function ensurePlayerOrigin(player){

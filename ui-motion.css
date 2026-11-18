@@ -1,0 +1,258 @@
+/* v0.62 UI motion layer (pairs with src/ui-motion.js) */
+@property --ui-sweep{syntax:"<percentage>";inherits:false;initial-value:0%}
+
+/* 1. World generation stages */
+.wg-steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:5px;font-size:12px;line-height:1.45}
+.wg-steps:empty{display:none}
+.wg-step{position:relative;padding-left:20px;color:rgba(216,221,230,.62)}
+.wg-step.entering{animation:uiStepIn .28s ease-out both}
+.wg-step::before{content:"";position:absolute;left:4px;top:.45em;width:8px;height:8px;border-radius:50%;border:1px solid rgba(215,179,106,.6)}
+.wg-step.done{color:rgba(216,221,230,.66)}
+.wg-step.done::before{content:"✓";border:0;top:0;left:2px;width:auto;height:auto;color:#80d7a6;font-size:12px}
+.wg-step.active{color:#f3d699}
+.wg-step.active::before{background:#e9c783;box-shadow:0 0 0 0 rgba(233,199,131,.6);animation:uiBeacon 1.4s ease-out infinite}
+.wg-step.failed{color:#e59a9a}
+.wg-step.failed::before{content:"✕";border:0;top:0;left:2px;width:auto;height:auto;color:#e59a9a}
+.world-gen-progress[data-loading="true"] .world-gen-bar{position:relative;overflow:hidden}
+.world-gen-progress[data-loading="true"] .world-gen-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-100%);animation:uiBarSheen 1.8s ease-in-out infinite}
+.world-gen-bar{transition:width .3s linear}
+
+/* 2. AI waiting card */
+body[data-ui-motion] #narrative[data-thinking]:after,body[data-ui-motion] #narrative[data-syncing]:after{display:none!important}
+.ai-thinking-card{margin-top:8px;padding:10px 14px 12px;border:1px solid rgba(215,179,106,.22);border-radius:10px;background:rgba(5,8,13,.86);animation:uiStepIn .25s ease-out both}
+.ai-thinking-card[hidden]{display:none}
+.ai-thinking-head{display:flex;align-items:center;gap:8px;color:#f3d699;font-size:13px}
+.ai-quill{display:inline-block;transform-origin:20% 90%;animation:uiQuill 1.6s ease-in-out infinite}
+.ai-dots{display:inline-flex;gap:4px;margin-left:2px}
+.ai-dots i{width:5px;height:5px;border-radius:50%;background:#e9c783;opacity:.3;animation:uiDot 1.2s ease-in-out infinite}
+.ai-dots i:nth-child(2){animation-delay:.18s}.ai-dots i:nth-child(3){animation-delay:.36s}
+.ai-thinking-detail{display:block;margin-top:4px;color:rgba(216,221,230,.55);font-size:11.5px;letter-spacing:.02em}
+.ai-skeleton{display:grid;gap:7px;margin-top:10px}
+.ai-skeleton span{height:9px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.04) 0%,rgba(233,199,131,.16) var(--ui-sweep),rgba(255,255,255,.04) calc(var(--ui-sweep) + 22%));animation:uiSweep 1.6s linear infinite}
+.ai-skeleton span:nth-child(1){width:92%}.ai-skeleton span:nth-child(2){width:78%;animation-delay:.15s}.ai-skeleton span:nth-child(3){width:54%;animation-delay:.3s}
+
+/* 3. Narrative reveal */
+#narrative.revealing{cursor:pointer}
+#narrative .reveal-chunk{opacity:0;animation:uiInk .55s ease-out forwards}
+#narrative.reveal-done .reveal-chunk{animation:none;opacity:1;filter:none}
+.reveal-toggle{position:absolute;top:-11px;right:12px;z-index:4;padding:2px 9px;min-height:0;border:1px solid rgba(215,179,106,.3);border-radius:999px;background:#0b1421;color:rgba(243,214,153,.82);font-size:11px;line-height:1.5;cursor:pointer;opacity:.7;transition:opacity .2s,border-color .2s}
+.reveal-toggle:hover,.reveal-toggle:focus-visible{opacity:1;border-color:rgba(215,179,106,.7)}
+
+/* 4. Action feedback */
+#choices button,.suggestion,#freeActionForm button{transition:transform .12s ease,box-shadow .2s ease,opacity .25s ease,border-color .2s ease}
+#choices button:not(:disabled):active,.suggestion:not(:disabled):active,#freeActionForm button:not(:disabled):active{transform:scale(.97)}
+#choices button.rippling:not(.progression-action),.suggestion.rippling,#freeActionForm button.rippling{position:relative;overflow:hidden}
+#choices button.rippling:not(.progression-action)::after,.suggestion.rippling::after,#freeActionForm button.rippling::after{content:"";position:absolute;left:var(--rx,50%);top:var(--ry,50%);width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(243,214,153,.45);pointer-events:none;animation:uiRipple .6s ease-out forwards}
+#choices.has-choice button:not(.is-chosen){opacity:.38}
+#choices button.is-chosen{border-color:rgba(243,214,153,.85)!important;box-shadow:0 0 0 1px rgba(243,214,153,.35),0 0 18px rgba(233,199,131,.28);animation:uiChosen 1.2s ease-in-out infinite}
+#choices .pending-action{position:relative;overflow:hidden;border-color:rgba(243,214,153,.55)!important}
+#choices .pending-action::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(243,214,153,.12),transparent 70%);transform:translateX(-100%);animation:uiBarSheen 2s ease-in-out infinite;pointer-events:none}
+#choices button.key-denied{animation:uiShake .3s ease}
+
+/* 5. Keyboard hints */
+#choices button[data-hotkey]::before{content:attr(data-hotkey);display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;margin-right:8px;border:1px solid rgba(215,179,106,.45);border-radius:5px;font-size:11px;line-height:1;color:var(--gold,#e9c783);vertical-align:1px}
+.key-hint{display:none;color:rgba(216,221,230,.42);font-size:11px}
+@media (hover:hover) and (pointer:fine){.key-hint{display:block}}
+@media (hover:none),(pointer:coarse){#choices button[data-hotkey]::before{content:"◇";display:inline;min-width:0;height:auto;padding:0;border:0;font-size:inherit;vertical-align:baseline}}
+
+/* 6. Stat change */
+.stat-motion-host{position:relative}
+.stat-up{animation:uiStatGood 1.2s ease-out}
+.stat-down{animation:uiStatBad 1.2s ease-out}
+.stat-delta{position:absolute;right:2px;top:-4px;font-size:12px;font-weight:700;pointer-events:none;animation:uiFloat 1.4s ease-out forwards}
+.stat-delta.good{color:#80d7a6}.stat-delta.bad{color:#e59a9a}
+
+/* 7. Notice card */
+.ui-notice{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(2,4,8,.6);backdrop-filter:blur(6px);animation:uiFade .2s ease-out}
+.ui-notice[hidden]{display:none}
+.ui-notice.closing{animation:uiFade .18s ease-in reverse forwards}
+.ui-notice-card{width:min(440px,100%);padding:22px 22px 18px;border:1px solid rgba(215,179,106,.34);border-radius:16px;background:linear-gradient(180deg,#101929,#0a0f18);box-shadow:0 24px 70px rgba(0,0,0,.5);color:#d8dde6;animation:uiPop .24s cubic-bezier(.2,.9,.3,1.2)}
+.ui-notice-sigil{display:grid;place-items:center;width:34px;height:34px;margin-bottom:10px;border:1px solid rgba(229,154,154,.5);border-radius:50%;color:#e59a9a;font-weight:700}
+.ui-notice-card strong{display:block;font:500 20px Georgia,serif;color:#f3d699}
+.ui-notice-card p{margin:8px 0 16px;max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:14px}
+.ui-notice-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ui-notice-actions button[hidden]{display:none}
+
+/* 8. Location transition */
+.scene-art.scene-arrive{animation:uiSceneArrive 1.1s ease-out}
+.location-banner{position:fixed;left:50%;top:18vh;z-index:60;display:grid;justify-items:center;gap:2px;padding:10px 26px;transform:translate(-50%,8px);opacity:0;pointer-events:none;color:#f3d699;text-shadow:0 2px 14px rgba(0,0,0,.85);transition:opacity .5s ease,transform .5s ease}
+.location-banner strong{font:500 clamp(20px,3.2vw,30px) Georgia,serif;letter-spacing:.08em;max-width:80vw;text-align:center}
+.location-banner small{font-size:11px;opacity:.7;letter-spacing:.4em}
+.location-banner::after{content:"";width:0;height:1px;margin-top:6px;background:linear-gradient(90deg,transparent,#e9c783,transparent);transition:width .8s ease .15s}
+.location-banner.show{opacity:1;transform:translate(-50%,0)}
+.location-banner.show::after{width:min(260px,60vw)}
+
+@keyframes uiStepIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes uiBeacon{0%{box-shadow:0 0 0 0 rgba(233,199,131,.55)}100%{box-shadow:0 0 0 7px rgba(233,199,131,0)}}
+@keyframes uiBarSheen{to{transform:translateX(100%)}}
+@keyframes uiQuill{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg) translateX(2px)}}
+@keyframes uiDot{0%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@keyframes uiSweep{from{--ui-sweep:-25%}to{--ui-sweep:110%}}
+@keyframes uiInk{0%{opacity:0;filter:blur(3px);text-shadow:0 0 14px rgba(243,214,153,.95)}60%{opacity:1;filter:blur(0);text-shadow:0 0 8px rgba(243,214,153,.5)}100%{opacity:1;filter:blur(0);text-shadow:0 0 0 rgba(243,214,153,0)}}
+@keyframes uiRipple{to{transform:scale(28);opacity:0}}
+@keyframes uiChosen{0%,100%{box-shadow:0 0 0 1px rgba(243,214,153,.3),0 0 12px rgba(233,199,131,.18)}50%{box-shadow:0 0 0 1px rgba(243,214,153,.55),0 0 22px rgba(233,199,131,.36)}}
+@keyframes uiShake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes uiStatGood{0%{color:#80d7a6;text-shadow:0 0 10px rgba(128,215,166,.7)}100%{text-shadow:none}}
+@keyframes uiStatBad{0%{color:#e59a9a;text-shadow:0 0 10px rgba(229,154,154,.7)}100%{text-shadow:none}}
+@keyframes uiFloat{0%{opacity:0;transform:translateY(4px)}20%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
+@keyframes uiFade{from{opacity:0}to{opacity:1}}
+@keyframes uiPop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes uiSceneArrive{0%{filter:brightness(.3) blur(5px);transform:scale(1.035)}60%{filter:brightness(.9) blur(0)}100%{filter:none;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+ .wg-step,.wg-step.active::before,.world-gen-bar::after,.ai-thinking-card,.ai-quill,.ai-dots i,.ai-skeleton span,#choices button.is-chosen,#choices .pending-action::after,#choices button.key-denied,.stat-up,.stat-down,.stat-delta,.ui-notice,.ui-notice-card,.scene-art.scene-arrive{animation:none!important}
+ .ai-dots i{opacity:.8}
+ #narrative .reveal-chunk{animation:none!important;opacity:1}
+ .location-banner,.location-banner::after{transition:none}
+}
+
+/* World generation loading screen */
+body.world-loading-open{overflow:hidden}
+.world-loading{position:fixed;inset:0;z-index:900;display:grid;place-items:center;overflow:hidden;color:#d8dde6;background:#05080d;animation:uiFade .45s ease-out}
+.world-loading[hidden]{display:none}
+.world-loading.leaving{animation:wlLeave .45s ease-in forwards}
+.wl-art{position:absolute;inset:-6%;background:url("./assets/ui/backgrounds/astral-gate-v1.webp") center/cover no-repeat;filter:saturate(.9) brightness(.55);animation:wlDrift 38s ease-in-out infinite alternate}
+.wl-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(5,8,13,.35),rgba(5,8,13,.88) 62%,#05080d 100%)}
+.wl-stars{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#f3d699,transparent),radial-gradient(1px 1px at 78% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 64% 72%,#f3d699,transparent),radial-gradient(1px 1px at 30% 80%,#fff,transparent),radial-gradient(1px 1px at 88% 58%,#f3d699,transparent),radial-gradient(1.5px 1.5px at 42% 38%,#fff,transparent);animation:wlTwinkle 4.5s ease-in-out infinite alternate}
+.wl-center{position:relative;z-index:1;display:grid;justify-items:center;gap:10px;width:min(560px,calc(100vw - 32px));text-align:center}
+.wl-sigil{position:relative;width:min(180px,40vw);aspect-ratio:1;display:grid;place-items:center;margin-bottom:6px}
+.wl-astrolabe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.85;filter:drop-shadow(0 0 14px rgba(243,214,153,.45));animation:loadingOrbit 26s linear infinite}
+.wl-ring{position:absolute;border-radius:50%;border:1px solid rgba(243,214,153,.35)}
+.wl-ring.r1{inset:14%;border-style:dashed;animation:loadingOrbit 14s linear infinite reverse}
+.wl-ring.r2{inset:-6%;border-color:rgba(243,214,153,.14);animation:wlPulse 3.2s ease-out infinite}
+.wl-core{width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff6dc,#e9c783 45%,rgba(233,199,131,0) 72%);box-shadow:0 0 30px 8px rgba(233,199,131,.35);animation:wlCore 2.4s ease-in-out infinite}
+.wl-eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:rgba(243,214,153,.75)}
+.wl-title{font:500 clamp(24px,4vw,34px)/1.25 Georgia,serif;color:#f3d699;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.wl-detail{min-height:2.9em;max-width:46ch;color:rgba(226,230,238,.8);text-shadow:0 1px 8px rgba(0,0,0,.9);font-size:13px;line-height:1.45}
+.wl-progress{display:flex;align-items:center;gap:12px;width:100%}
+.wl-track{flex:1;height:6px;overflow:hidden;border-radius:999px;background:rgba(8,12,20,.85);border:1px solid rgba(243,214,153,.2)}
+.wl-bar{position:relative;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#617e9b,#c5ab77,#f3d699);box-shadow:0 0 12px rgba(243,214,153,.45);transition:width .3s linear;overflow:hidden}
+.wl-bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:uiBarSheen 1.8s ease-in-out infinite}
+.wl-pct{min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums;color:#f3d699;font-size:14px}
+.wl-steps{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;justify-items:center;font-size:12.5px}
+.wl-step{color:rgba(216,221,230,.55)}
+.wl-step.entering{animation:uiStepIn .3s ease-out both}
+.wl-step.done::before{content:"✓ ";color:#80d7a6}
+.wl-step.active{color:#f3d699}
+.wl-step.active::before{content:"◆";margin-right:6px;animation:uiDot 1.2s ease-in-out infinite;display:inline-block}
+.wl-step.failed{color:#e59a9a}
+.wl-step.failed::before{content:"✕ "}
+.wl-tip{min-height:3em;max-width:44ch;margin:10px 0 0;color:rgba(216,221,230,.62);font-size:13px;line-height:1.5;font-style:italic;opacity:0}
+.wl-tip.show{animation:wlTip 7s ease-in-out both}
+.wl-elapsed{color:rgba(216,221,230,.4);font-size:11px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+@media (max-height:640px){.wl-sigil{width:110px}.wl-tip{display:none}}
+@keyframes wlLeave{to{opacity:0;transform:scale(1.02)}}
+@keyframes wlDrift{from{transform:scale(1) translate3d(-1%,0,0)}to{transform:scale(1.08) translate3d(1.5%,-1%,0)}}
+@keyframes wlTwinkle{from{opacity:.3}to{opacity:.7}}
+@keyframes wlPulse{0%{transform:scale(.92);opacity:.8}100%{transform:scale(1.18);opacity:0}}
+@keyframes wlCore{0%,100%{transform:scale(.9);opacity:.85}50%{transform:scale(1.1);opacity:1}}
+@keyframes wlTip{0%{opacity:0;transform:translateY(4px)}10%,88%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+ .world-loading,.world-loading.leaving,.wl-art,.wl-stars,.wl-astrolabe,.wl-ring,.wl-core,.wl-bar::after,.wl-step.active::before,.wl-step.entering{animation:none!important}
+ .wl-tip.show{animation:none;opacity:1}
+}
+
+/* 3D d20 */
+body[data-dice3d] #game .d20{color:transparent!important;text-shadow:none!important;background:none!important;filter:none!important;animation:none!important}
+.dice-stage .d20-3d{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);z-index:2;pointer-events:none}
+body[data-dice3d] .dice-stage::before{z-index:3}
+
+/* Otherworld ambience */
+.arcane-motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen}
+#landing>.arcane-motes{z-index:0;position:fixed}
+#landing>.hero,#landing>.feature-grid{position:relative;z-index:1}
+.world-loading>.arcane-motes{z-index:1}
+.world-loading .wl-center{z-index:2}
+#landing .hero h1{background:linear-gradient(100deg,#f3e6c8 0%,#f3e6c8 40%,#fff6dc 48%,#e9c783 52%,#f3e6c8 60%,#f3e6c8 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:owTitleShine 7s ease-in-out infinite}
+.dice-stage .dice-circle{position:absolute;inset:-12px;z-index:0;pointer-events:none;color:var(--dice-aura,#c5ab77);opacity:.22;transition:opacity .4s ease,transform .6s ease;animation:loadingOrbit 40s linear infinite}
+.dice-circle svg{width:100%;height:100%;overflow:visible}
+.dice-circle .mc-ring,.portal-ring .mc-ring{fill:none;stroke:currentColor;stroke-width:.8}
+.dice-circle .mc-ring.dashed,.portal-ring .mc-ring.dashed{stroke-dasharray:2 3;stroke-width:.6}
+.dice-circle .mc-star,.portal-ring .mc-star{fill:none;stroke:currentColor;stroke-width:.5;opacity:.75}
+.dice-circle .mc-runes,.portal-ring .mc-runes{fill:currentColor;font-size:7px;letter-spacing:.5px}
+#diceBox.rolling .dice-circle{opacity:.95;transform:scale(1.12);animation-duration:2.4s;filter:drop-shadow(0 0 6px currentColor)}
+#diceBox.settled .dice-circle{animation:loadingOrbit 40s linear infinite,owCircleFlare 1.4s ease-out}
+#diceBox.roll-success .dice-circle{color:#80d7a6}
+#diceBox.roll-fail .dice-circle{color:#d96b6b}
+#diceBox.roll-critical .dice-circle{color:#f3d699}
+.portal-flash{position:fixed;inset:0;z-index:950;pointer-events:none;display:grid;place-items:center;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(243,214,153,.28),rgba(5,8,13,0) 55%)}
+.portal-flash.show{animation:owPortalFade .9s ease-out forwards}
+.portal-ring{width:min(70vmin,560px);aspect-ratio:1;color:#f3d699;opacity:.9;filter:drop-shadow(0 0 10px rgba(243,214,153,.7))}
+.portal-flash.show .portal-ring{animation:owPortalRing .9s cubic-bezier(.2,.8,.2,1) forwards}
+.portal-ring svg{width:100%;height:100%}
+.modal-card{position:relative}
+.modal-card .arcane-edge{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;padding:1px;background:conic-gradient(from var(--ow-angle,0deg),transparent 0 70%,rgba(243,214,153,.95) 82%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.modal-card.arcane-open .arcane-edge{animation:owEdgeSweep 1.1s ease-out forwards}
+.modal-card.arcane-open #modalContent>*{animation:uiStepIn .4s ease-out both}
+.modal-card.arcane-open #modalContent>*:nth-child(2){animation-delay:.06s}.modal-card.arcane-open #modalContent>*:nth-child(3){animation-delay:.12s}.modal-card.arcane-open #modalContent>*:nth-child(4){animation-delay:.18s}.modal-card.arcane-open #modalContent>*:nth-child(n+5){animation-delay:.24s}
+.spark-layer{position:fixed;inset:0;z-index:1100;pointer-events:none}
+.spark-burst{position:absolute;width:0;height:0}
+.spark-burst i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#fff1c9;box-shadow:0 0 6px 2px rgba(243,214,153,.75);animation:owSpark .6s ease-out forwards}
+.spark-burst b{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(243,214,153,.8);animation:owSparkRing .5s ease-out forwards}
+.gain-toast-icon{position:relative}
+.gain-toast-icon::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px dashed rgba(243,214,153,.55);animation:loadingOrbit 6s linear infinite}
+@property --ow-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes owTitleShine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes owCircleFlare{0%{opacity:.95;filter:drop-shadow(0 0 10px currentColor);transform:scale(1.18)}100%{opacity:.22;filter:none;transform:scale(1)}}
+@keyframes owPortalFade{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@keyframes owPortalRing{0%{transform:scale(.35) rotate(-40deg);opacity:0}30%{opacity:1}100%{transform:scale(1.5) rotate(30deg);opacity:0}}
+@keyframes owEdgeSweep{0%{opacity:1;--ow-angle:0deg}80%{opacity:1}100%{opacity:0;--ow-angle:360deg}}
+@keyframes owSpark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@keyframes owSparkRing{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+ #landing .hero h1,.dice-stage .dice-circle,#diceBox.settled .dice-circle,.portal-flash.show,.portal-flash.show .portal-ring,.modal-card.arcane-open .arcane-edge,.modal-card.arcane-open #modalContent>*,.gain-toast-icon::after{animation:none!important}
+ .spark-layer,.portal-flash{display:none}
+}
+
+/* Combat HUD motion */
+#choices .combat-hud button::before{content:none!important;display:none!important}
+.combat-hud{position:relative}
+.combat-hud.chud-enter{animation:owHudEnter .6s ease-out}
+.combat-hud.chud-enter::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;background:conic-gradient(from var(--ow-angle,0deg),transparent 0 70%,rgba(255,171,128,.95) 82%,transparent 94%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:owEdgeSweep 1.2s ease-out forwards}
+.combat-hud.chud-enter .chud-lane,.combat-hud.chud-enter .chud-player,.combat-hud.chud-enter .chud-enemy{animation:uiStepIn .35s ease-out both}
+.combat-hud.chud-enter .chud-lane:nth-child(2),.combat-hud.chud-enter .chud-enemy:nth-child(2){animation-delay:.08s}
+.combat-hud.chud-enter .chud-lane:nth-child(3),.combat-hud.chud-enter .chud-enemy:nth-child(n+3){animation-delay:.16s}
+.chud-lane[data-zone="ENGAGED"]{background-image:radial-gradient(ellipse at 50% 120%,rgba(255,120,80,.16),transparent 70%);background-size:100% 200%;animation:owEmber 3.6s ease-in-out infinite alternate}
+.chud-token-enemy.is-target{animation:owTargetPulse 1.6s ease-out infinite}
+.chud-token-player{box-shadow:0 0 10px rgba(243,214,153,.45)}
+.chud-player,.chud-enemy{position:relative}
+.chud-hit{animation:owHit .45s ease}
+.chud-hit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle,rgba(255,90,90,.35),transparent 70%);animation:uiFade .45s ease-out reverse forwards}
+.chud-heal{box-shadow:0 0 14px rgba(128,215,166,.45)}
+.chud-fall{animation:owFall 1.1s ease-out}
+.chud-float{position:absolute;right:10px;top:6px;font-size:15px;font-weight:800;pointer-events:none;text-shadow:0 2px 6px #000;animation:owDmg 1.25s ease-out forwards}
+.chud-float.dmg{color:#ff8c7a}.chud-float.heal{color:#80d7a6}
+@keyframes owHudEnter{from{opacity:.4;transform:scale(.985)}to{opacity:1;transform:none}}
+@keyframes owEmber{from{background-position:0 0}to{background-position:0 100%}}
+@keyframes owTargetPulse{0%{box-shadow:0 0 0 2px #ffab80,0 0 0 2px rgba(255,171,128,.6)}100%{box-shadow:0 0 0 2px #ffab80,0 0 0 9px rgba(255,171,128,0)}}
+@keyframes owHit{0%,100%{transform:none}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+@keyframes owFall{0%{filter:brightness(2) saturate(0);opacity:1}100%{filter:grayscale(.7);opacity:.45}}
+@keyframes owDmg{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-22px) scale(1)}}
+@media (prefers-reduced-motion:reduce){
+ .combat-hud.chud-enter,.combat-hud.chud-enter::after,.combat-hud.chud-enter .chud-lane,.combat-hud.chud-enter .chud-player,.combat-hud.chud-enter .chud-enemy,.chud-lane[data-zone="ENGAGED"],.chud-token-enemy.is-target,.chud-hit,.chud-hit::after,.chud-fall,.chud-float{animation:none!important}
+}
+
+/* Layout fixes from UI testing (English desktop sidebar, quest card, mobile location, scene title). */
+#game .sidebar>*{flex-shrink:0}
+#game .quest-card>p{-webkit-line-clamp:6}
+#game .primary-nav .navbtn{min-width:0;gap:7px;padding-inline:8px}
+#game .primary-nav .navbtn:lang(en),#game .primary-nav .navbtn:lang(ja){font-size:13px;letter-spacing:0}
+#sceneTitle{max-width:100%;overflow-wrap:anywhere}
+@media (max-width:760px){
+ body[data-screen="game"] .topbar-context{max-width:34vw!important;min-width:0}
+ body[data-screen="game"] .topbar-context #topLocation{max-width:100%!important;white-space:normal!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.2;font-size:10px;letter-spacing:.02em;text-overflow:clip;overflow-wrap:anywhere}
+}
+/* Calm notices (e.g. a language the world lacks) are guidance, not errors. */
+.ui-notice-extra{display:contents}
+.ui-notice.calm .ui-notice-sigil{border-color:rgba(215,179,106,.55);color:#f3d699}
+
+/* Sidebar fits a 1440x900 desktop; fades at the bottom when it still has more to scroll. Mobile: version badge sits inside the scene art. */
+@media (min-width:901px){
+ #game .sidebar{gap:8px!important}
+ #game .primary-nav .navbtn{min-height:36px;padding-block:5px}
+ #game .primary-nav .navbtn.more-nav{grid-column:auto}
+ #game .quest-card>p{-webkit-line-clamp:4}
+ #game .sidebar{scrollbar-width:thin;scrollbar-color:rgba(215,179,106,.35) transparent}
+ #game .sidebar.ui-sidebar-more{-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
+}
+.scene-art>.version-badge{position:absolute;top:auto;bottom:10px;right:10px;left:auto;z-index:6;pointer-events:none}

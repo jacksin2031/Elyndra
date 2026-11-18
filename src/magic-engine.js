@@ -49,7 +49,7 @@ export function resolveMagicAction(state,label,roll){
  const preflight=preflightLawCosts(state,spell,roll);if(!preflight.ok)return {handled:true,success:false,reason:preflight.reason,lawContracts:preflight.laws};
  const p=state.player.magic,before=p.strain;p.strain=clamp(p.strain+spell.cost,0,p.capacity);let backlash=0;if(roll?.success===false){backlash=Math.max(1,Math.ceil(spell.cost/4));p.strain=clamp(p.strain+backlash,0,p.capacity);state.player.hp=Math.max(1,(Number(state.player.hp)||1)-Math.min(8,backlash))}
  const lawEffects=applyLawCosts(state,preflight.laws),unsupported=state.world.magic.lawContracts.filter(x=>x.status!=="EXECUTABLE").map(x=>x.text),lawStatus=lawEffects.length?"EXECUTED":unsupported.length?"NARRATIVE_ONLY":"NONE";
- const success=roll?.success!==false,summary=success?(lawEffects.length?spell.name+" 被成功施展；Engine 已套用可執行的世界規則代價。":unsupported.length?spell.name+" 被成功施展；世界另有敘事性代價，但 Engine 未宣稱已執行未支援規則。":spell.name+" 被成功施展。"):(spell.name+" 的施術沒有成功，既有施術負荷與反噬由 Engine 結算。");
+ const success=roll?.success!==false,summary=success?(lawEffects.length?spell.name+" 被成功施展，相應的代價已經生效。":unsupported.length?spell.name+" 被成功施展；這個世界另有代價，但尚未具體生效。":spell.name+" 被成功施展。"):(spell.name+" 的施術沒有成功，施術負荷與反噬已照規則結算。");
  const ev={id:uid("MAG"),type:"MAGIC_CAST",visibility:"PLAYER_KNOWN",spellId:spell.id,success,strainBefore:before,strainAfter:p.strain,lawExecution:{status:lawStatus,effects:lawEffects,unsupported},summary,day:state.world?.state?.day||1,at:Date.now()};state.events.push(ev);return {handled:true,success:eventSuccess(ev),event:ev,lawExecution:ev.lawExecution}
 }
 function eventSuccess(ev){return ev?.success===true}

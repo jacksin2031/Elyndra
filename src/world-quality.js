@@ -86,11 +86,11 @@ const FALLBACK_STAGE_FINDINGS={
  IDENTITY:{targetType:"WORLD_IDENTITY",problem:"世界身份階段使用 fallback，原創性與主題辨識度可能不足。",recommendation:"保留 Seed Contract，重新具體化世界名稱、主題與 premise。"},
  CORE_RULES:{targetType:"MAGIC_SYSTEM",problem:"核心規則階段使用 fallback，世界主題未必真正落入魔法、文明與危機規則。",recommendation:"令 worldTheme 直接驅動可執行魔法代價、文明制度、通訊限制與 currentCrisis。"},
  CORE_ANCHOR:{targetType:"WORLD_CORE",problem:"開局 Anchor 使用 fallback，地名、Weather Canon 或公開／秘密設定可能模板化。",recommendation:"在不改 Seed Contract 下重新具體化開局地理、天候與世界事實。"},
- HISTORY:{targetType:"HISTORY_INTEGRATION",problem:"歷史階段使用 fallback，過去事件可能只係模板因果。",recommendation:"保留 HIST id 與次序，重寫成直接解釋今日制度、危機與地方生活的具體歷史。"},
+ HISTORY:{targetType:"HISTORY_INTEGRATION",problem:"歷史階段使用 fallback，過去事件可能只是模板因果。",recommendation:"保留 HIST id 與次序，重寫成直接解釋今日制度、危機與地方生活的具體歷史。"},
  GEOGRAPHY:{targetType:"GEOGRAPHY",problem:"地理階段使用 fallback，開局地貌與環境敘述可能模板化。",recommendation:"保留 Anchor 地點關係，重寫具體地貌、環境痕跡與符合 Origin knowledge boundary 的 openingHook。"},
  FUTURE:{targetType:"FUTURE_EVENTS",problem:"未來 Timeline 使用 fallback，事件可能過於通用。",recommendation:"保留事件 id、日期窗口與 links，重寫成源自本世界歷史與危機的具體事件。"},
  SOCIETY:{targetType:"SOCIETY_CULTURE",problem:"地方社會階段使用 fallback，文化、交易與勢力可能模板化。",recommendation:"利用已鎖定歷史與環境重寫地方文化、經濟與勢力。"},
- CAST:{targetType:"CHARACTERS",problem:"開局人物階段使用 fallback，NPC 或支線可能係通用佔位內容。",recommendation:"保留世界關係與 historyRefs，重寫具體人物、動機與支線。"}
+ CAST:{targetType:"CHARACTERS",problem:"開局人物階段使用 fallback，NPC 或支線可能是通用佔位內容。",recommendation:"保留世界關係與 historyRefs，重寫具體人物、動機與支線。"}
 };
 function unresolvedFallbackStageFindings(d){
  const recovered=new Set(Array.isArray(d?.recovery?.recoveredStages)?d.recovery.recoveredStages:[]);

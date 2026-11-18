@@ -8,7 +8,7 @@ const PATHS=Object.freeze({
 });
 const OPTIONS=[
  {id:"TAL-SOCIAL",path:"INTEL",tier:1,name:"異文化交涉",kind:"SOCIAL",bonus:1,description:"從語氣、禮俗與利益差異中找到可以繼續談下去的位置。"},
- {id:"TAL-INTEL-2",path:"INTEL",tier:2,name:"讀懂弦外之音",kind:"SOCIAL",bonus:0,rule:{type:"INFORMATION",trigger:"NPC_INSIGHT",scope:"NPC_SCENE",effect:"EVIDENCE_BOUNDED_INTENT_CLUE"},description:"每個 NPC 場景一次，可主動讀取一條只基於 Engine 已知態度、承諾與行動傾向的弦外線索；不會揭露隱藏 Canon。"},
+ {id:"TAL-INTEL-2",path:"INTEL",tier:2,name:"讀懂弦外之音",kind:"SOCIAL",bonus:0,rule:{type:"INFORMATION",trigger:"NPC_INSIGHT",scope:"NPC_SCENE",effect:"EVIDENCE_BOUNDED_INTENT_CLUE"},description:"每個 NPC 場景一次，可主動讀取一條只基於已確認的態度、承諾與行動傾向的弦外線索；不會揭露隱藏的世界設定。"},
  {id:"TAL-INTEL-3",path:"INTEL",tier:3,name:"交叉求證",kind:"OBSERVE",bonus:1,description:"習慣把人物說法與現場證據互相比對，減少被單一消息帶偏。"},
  {id:"TAL-TRAVEL",path:"SURVIVAL",tier:1,name:"遠行適應",kind:"TRAVEL",bonus:1,description:"適應未知地形、道路與異常天候造成的旅行負擔。"},
  {id:"TAL-SURVIVAL-2",path:"SURVIVAL",tier:2,name:"荒野節奏",kind:"TRAVEL",bonus:1,description:"懂得在疲勞、補給與速度之間作取捨，長途移動更穩定。"},

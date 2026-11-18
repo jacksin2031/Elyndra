@@ -2,7 +2,9 @@
 
 **Elyndra** 是一款以瀏覽器運行的 **AI × TRPG × World Discovery** 異世界 RPG。
 
-目前版本：**v0.61.3**（復原整合版；完整歷史復原仍待核實）
+目前版本：**v0.61.9**（本機整合版；GitHub main／線上部署狀態另行核實）
+
+本機唯一開發入口：`F:\Elyndra`。啟動方式、存檔及歷史資料位置見 [本機使用與整合說明](docs/LOCAL_WORKSPACE.md)。
 
 > 每一個世界，都有自己的真相。
 >
@@ -79,13 +81,23 @@ Direct AI 模式下，各 Provider 的 API Key / Endpoint 分開保存；API Key
 
 Elyndra 使用原生 ES Modules，不需要前端 bundler。
 
-```bash
-git clone https://github.com/A24DC523/Elyndra.git
-cd Elyndra
-python -m http.server 8000
+使用已整合的本機副本：
+
+```powershell
+Set-Location F:\Elyndra
+python -m http.server 4173 --bind 127.0.0.1
 ```
 
-然後開啟：<http://localhost:8000>
+然後開啟：<http://127.0.0.1:4173/>。
+
+如要在其他位置重新取得本次 v0.61.9 程式基準，可 clone 既有功能分支；私人保存區不在 GitHub：
+
+```bash
+git clone --branch feature/webgpu-browser-decision-engine https://github.com/A24DC523/Elyndra.git
+git -C Elyndra switch --detach b0e747b9577ce0cd55a57862c10e4036fc4ab391
+```
+
+本次核對的分支 commit 是 `b0e747b9577ce0cd55a57862c10e4036fc4ab391`；GitHub 預設 `main` 仍是 v0.61.7。
 
 由於專案使用 ES Modules、Service Worker 與 IndexedDB，請不要直接用 `file://` 開啟 `index.html`。
 
