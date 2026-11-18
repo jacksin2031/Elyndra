@@ -33,13 +33,18 @@ export function recordKnowledgeEvidence(state,input={}){
   status:"UNCONFIRMED",beliefState:"UNCONFIRMED",score:0
  };
  if(!row.text)throw new Error("KNOWLEDGE_TEXT_REQUIRED");
+ // The same sentence for the same claim is one piece of evidence, however many times it is heard.
+ const same=state.knowledge.find(x=>x.claimKey===row.claimKey&&clean(x.text,500)===row.text);
+ if(same){if(input.verifiedByEngine===true&&canonicalRefExists(state,row)&&same.status!=="VERIFIED"){same.status="VERIFIED";same.beliefState="VERIFIED";same.score=Math.max(1,Number(input.score)||2)}return same}
  if(input.verifiedByEngine===true&&canonicalRefExists(state,row)){row.status="VERIFIED";row.beliefState="VERIFIED";row.score=Math.max(1,Number(input.score)||2)}
  state.knowledge.push(row);return row
 }
+// Corroboration needs two different sources: the same person or document counted twice is still one source.
+function evidenceSourceKey(row){const ref=row?.sourceRef;if(ref&&typeof ref==="object"){const key=ref.id||ref.npcId||ref.itemId||ref.documentId||ref.locationId||ref.eventId;if(key)return String(ref.kind||ref.type||"")+":"+String(key);return JSON.stringify(ref)}return "text:"+clean(row?.text,500)}
 export function recomputeCorroboration(state,claimKey){
- const rows=ensureKnowledgeMetadata(state).filter(x=>x.claimKey===claimKey),independent=rows.filter(x=>x.sourceIndependence>=0.5),types=new Set(independent.map(x=>x.evidenceType));
+ const rows=ensureKnowledgeMetadata(state).filter(x=>x.claimKey===claimKey),independent=rows.filter(x=>x.sourceIndependence>=0.5),types=new Set(independent.map(x=>x.evidenceType)),sources=new Set(independent.map(evidenceSourceKey));
  const disputed=rows.some(x=>x.disputes===true),verified=rows.some(x=>x.status==="VERIFIED"&&canonicalRefExists(state,x));
- const belief=verified?"VERIFIED":disputed?"DISPUTED":independent.length>=2&&types.size>=2?"CORROBORATED":independent.length>=1?"SUPPORTED":"UNCONFIRMED";
+ const belief=verified?"VERIFIED":disputed?"DISPUTED":independent.length>=2&&types.size>=2&&sources.size>=2?"CORROBORATED":independent.length>=1?"SUPPORTED":"UNCONFIRMED";
  for(const row of rows)if(row.status!=="VERIFIED")row.beliefState=belief;
  return {claimKey,beliefState:belief,independentSources:independent.length,evidenceTypes:[...types]}
 }

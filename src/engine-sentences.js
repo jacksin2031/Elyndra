@@ -52,8 +52,44 @@ RULES.push(
  X("遠處輪廓逐漸變得模糊。","Distant outlines slowly blur.","遠くの輪郭が徐々にぼやけていく。"),
  X("周圍沒有明顯的天候異常。","There is nothing unusual about the weather around you.","周囲に目立った天候異常はない。"),
  X("空氣與遠方景象變得不穩定。","The air and the distant view are growing unsteady.","空気と遠景が不安定に揺らいでいる。"),
- X("光線、聲音或空氣質感出現不尋常變化。","Light, sound or the feel of the air changes in an unusual way.","光や音、空気の質感に異常な変化が現れる。")
+ X("光線、聲音或空氣質感出現不尋常變化。","Light, sound or the feel of the air changes in an unusual way.","光や音、空気の質感に異常な変化が現れる。"),
+ X("不安的傳聞開始在各地流傳，危機正在醞釀。","Uneasy rumors are spreading everywhere; a crisis is brewing.","不穏な噂が各地に広まり、危機が近づいています。"),
+ X("局勢明顯升級，危機的影響已擴散到日常生活。","The situation has clearly escalated, and the crisis now reaches into daily life.","情勢ははっきりと悪化し、危機の影響が日々の暮らしにまで広がっています。"),
+ X("危機全面爆發，各方勢力都被迫做出反應。","The crisis has fully broken out, and every faction is forced to respond.","危機が全面的に勃発し、各勢力が対応を迫られています。"),
+ X("危機走到終局，世界的命運將由接下來的選擇決定。","The crisis has reached its endgame; the world's fate rests on the choices that follow.","危機は終局を迎え、世界の行く末はこれからの選択にかかっています。"),
+ X("世界的危機出現了新的變化。","The world's crisis has taken a new turn.","世界の危機に新たな変化が起きました。"),
+ X("這裡沒有可以交易的市場。","There is no market to trade at here.","ここには取引できる市場がありません。"),
+ X("這裡沒有可以兌換貨幣的地方。","There is nowhere to exchange currency here.","ここには通貨を両替できる場所がありません。"),
+ X("這項貨物已經賣完了。","That item is sold out.","その品物はもう売り切れです。"),
+ X("你沒有當地人願意接受的以物易物物品。","You have nothing the locals will accept in barter.","地元の人が物々交換に応じる品を持っていません。"),
+ X("這裡只接受以物易物，不收購物品換錢。","Only barter is accepted here; nobody buys goods for money.","ここでは物々交換しか受け付けておらず、品物をお金で買い取ってはもらえません。"),
+ X("這裡沒有通行的貨幣。","No currency is in use here.","ここでは通用する通貨がありません。"),
+ X("你身上的錢不夠。","You do not have enough money.","所持金が足りません。"),
+ X("你身上沒有這件物品。","You do not have that item.","その品物を持っていません。"),
+ X("這件物品正在裝備中，請先卸下。","That item is equipped; take it off first.","その品物は装備中です。先に外してください。"),
+ X("這裡不接受這種貨幣。","That currency is not accepted here.","ここではその通貨は使えません。"),
+ X("條件不足。","The conditions are not met.","条件が足りません。"),
+ X("你還沒有學會這個法術。","You have not learned that spell yet.","その魔法はまだ習得していません。"),
+ X("你的體力不足以承受這個法術的代價。","You are not healthy enough to bear this spell's cost.","この魔法の代償に耐えられるだけの体力がありません。"),
+ X("你缺少施展這個法術所需的材料。","You lack the materials this spell needs.","この魔法を使うのに必要な素材が足りません。"),
+ X("你的施術負荷已經太重，現在無法再施展這個法術。","Your casting strain is too heavy to cast this spell right now.","魔法の負荷が重すぎて、今はこの魔法を使えません。"),
+ X("這個法術現在無法施展。","You cannot cast that spell right now.","今はその魔法を使えません。"),
+ X("戰鬥結束。","The fight is over.","戦闘が終わりました。"),
+ R(/^(.+?) 被成功施展，相應的代價已經生效。$/u,"You cast $1 successfully, and its cost has taken effect.","$1の発動に成功し、それに伴う代償が生じました。"),
+ R(/^(.+?) 被成功施展；這個世界另有代價，但尚未具體生效。$/u,"You cast $1 successfully; this world has another cost, but it has not taken effect yet.","$1の発動に成功しました。この世界には別の代償もありますが、まだ具体的には生じていません。"),
+ R(/^(.+?) 被成功施展。$/u,"You cast $1 successfully.","$1の発動に成功しました。"),
+ R(/^(.+?) 的施術沒有成功，施術負荷與反噬已照規則結算。$/u,"Your casting of $1 failed; the strain and backlash have been applied.","$1の発動に失敗し、魔法の負荷と反動が適用されました。"),
+ R(/^((?:擊敗 [^；。]+|[^；。]+ 放棄戰鬥|[^；。]+ 撤離戰場)(?:；(?:擊敗 [^；。]+|[^；。]+ 放棄戰鬥|[^；。]+ 撤離戰場))*)。$/u,m=>combatEndText(m[1],"en"),m=>combatEndText(m[1],"ja"))
 );
+// "擊敗 A、B；C 放棄戰鬥；D 撤離戰場。" (the end-of-combat summary) is translated part by part.
+function combatEndText(body,key){
+ const parts=String(body).split("；").map(part=>{
+  let m=part.match(/^擊敗 (.+)$/u);if(m)return key==="en"?"Defeated "+m[1].split("、").join(", "):m[1]+"を倒した";
+  m=part.match(/^(.+) 放棄戰鬥$/u);if(m)return key==="en"?m[1].split("、").join(", ")+" gave up the fight":m[1]+"は戦いを放棄した";
+  m=part.match(/^(.+) 撤離戰場$/u);if(m)return key==="en"?m[1].split("、").join(", ")+" fled the battlefield":m[1]+"は戦場から撤退した";
+  return part});
+ return key==="en"?parts.join("; ")+".":parts.join("。")+"。"
+}
 const PREFIXES=[
  ["需要先滿足：","Requirement: ","先に満たす条件："], ["背包：","Inventory: ","持ち物："],["已知地點：","Known places: ","既知の場所："],["主線：","Main: ","メイン："],["支線：","Side: ","サブ："],
  ["交易無法完成：","Trade could not be completed: ","取引を完了できません："],
@@ -66,7 +102,7 @@ const PLACEHOLDER_NAMES={"未知地點":{en:"an unknown place",ja:"不明な場�
 function fill(template,m,key){return template.replace(/\$(\d)/g,(_,i)=>{const v=m[Number(i)]??"";return PLACEHOLDER_NAMES[v]?.[key]??v})}
 function translateSentence(s,locale){
  const key=locale==="en"?"en":"ja";
- for(const rule of RULES){const m=s.match(rule.re);if(m)return fill(rule[key],m,key)}
+ for(const rule of RULES){const m=s.match(rule.re);if(m)return typeof rule[key]==="function"?rule[key](m):fill(rule[key],m,key)}
  for(const p of PREFIXES){if(s.startsWith(p[0])){const rest=s.slice(p[0].length),inner=translateLine(rest,locale);return (locale==="en"?p[1]:p[2])+(inner??rest)}}
  return null
 }

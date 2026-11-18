@@ -48,6 +48,15 @@ export function visibleFacts(state){return state.world.canon.facts.filter(f=>sta
 export function npcKnownFacts(state,npc){const scope=new Set(Array.isArray(npc?.knowledgeScope)?npc.knowledgeScope:[]);return state.world.canon.facts.filter(f=>scope.has(f.id)).map(f=>f.text)}
 export async function narrate(state,action,roll){const playerWorldName=state.player?.worldNameKnown?state.world.name:"UNKNOWN";if(hasDirectAI()){const raw=await directChat({aiTask:"narration",timeoutMs:45000,system:"You are Elyndra's player-facing narrator. The player only knows visibleFacts, playerLocation, and results directly perceived from this action. Never reveal unknown world names, locations, nations, factions, history, rules, hidden Canon, or secrets. Describe only Engine-confirmed results; never alter dice, Canon, HP, items, or state. Keep the narration concise (roughly 80-180 CJK characters or equivalent length). Do not emit system labels such as [世界動向], 【世界動向】, or SYSTEM. The runtime language contract appended by directChat is the sole authority for output language.",user:JSON.stringify({action,roll,player:{name:state.player?.name||"無名者",worldName:playerWorldName,playerLocation:state.player.location},weather:playerWeatherSnapshot(state),visibleFacts:visibleFacts(state)})});return sanitizePlayerText(raw,700,"")}const raw=(await post("/api/narrate",{action,roll,world:{name:playerWorldName,day:state.world.state.day,location:state.player.location},weather:playerWeatherSnapshot(state),visibleFacts:visibleFacts(state)})).text;return sanitizePlayerText(raw,700,"")}
 function emitWorldProgress(cb,progress,label,detail){try{cb?.({progress,label,detail})}catch{}}
+// While one world stage waits on the AI, keep the bar creeping forward (a few % at most) and say how long it has waited.
+export function createWorldProgressHeartbeat(onProgress,{now=()=>Date.now(),setIntervalFn=setInterval,clearIntervalFn=clearInterval,intervalMs=1000,quietSeconds=5,maxCreep=6}={}){
+ let last=null,shown=0,startedAt=now(),timer=null;
+ const emit=row=>{try{onProgress?.(row)}catch{}};
+ const tick=()=>{if(!last)return;const waited=Math.max(0,Math.floor((now()-startedAt)/1000));if(waited<quietSeconds)return;const cap=Math.min(99,last.progress+maxCreep);if(shown<cap&&waited%3===0)shown+=1;emit({progress:shown,label:last.label,detail:`AI 仍在生成，已等待 ${waited} 秒；回應較慢時會自動重試或改用安全備援`,waitedSeconds:waited})};
+ const report=row=>{const progress=Number(row?.progress)||0;last={progress,label:row?.label,detail:row?.detail};startedAt=now();shown=Math.max(shown,progress);emit({...row,progress:shown,waitedSeconds:0});if(!timer){timer=setIntervalFn(tick,intervalMs);timer?.unref?.()}};
+ const stop=()=>{if(timer)clearIntervalFn(timer);timer=null};
+ return {report,stop,tick}
+}
 const WORLD_AI_CONCURRENCY=2;
 let worldAiActive=0;const worldAiWaiters=[];
 async function withWorldAiSlot(task){
@@ -303,6 +312,11 @@ async function reviewAndRepairWorldCandidate(candidate,diagnostics,report){
 }
 
 export async function generateWorldCandidate(seed,constitution,onProgress){
+ if(typeof onProgress!=="function")return generateWorldCandidateStages(seed,constitution,onProgress);
+ const heartbeat=createWorldProgressHeartbeat(onProgress);
+ try{return await generateWorldCandidateStages(seed,constitution,heartbeat.report)}finally{heartbeat.stop()}
+}
+async function generateWorldCandidateStages(seed,constitution,onProgress){
  const diagnostics=createGenerationDiagnostics();activeGenerationDiagnostics=diagnostics;
  let progressFloor=0;const report=(progress,label,detail)=>{if(progress<progressFloor)return;progressFloor=progress;emitWorldProgress(onProgress,progress,label,detail)};
  const directive=seedDirective(seed),auto=directive.contract.worldviewMode==="ai",expected=directive.contract;

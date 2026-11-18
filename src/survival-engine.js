@@ -1,6 +1,8 @@
 import {currentWeather} from "./weather-engine.js?v=57025";
 import {ensureEffectRuntime,syncEffectsFromSurvival,tickEffects,applyEffectTreatment,getEffects,observableEffectSnapshot} from "./effect-engine.js?v=57025";
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+// A real 0 is a value (safety 0, starving at 0); only a missing or broken value falls back to the default.
+const finiteOr=(v,d)=>{if(v===null||v===undefined||v==="")return d;const n=Number(v);return Number.isFinite(n)?n:d};
 const runtimeStateReady=state=>Boolean(state&&typeof state==="object"&&state.player&&state.world);
 const neutralSurvival=()=>({satiety:100,fatigue:0,exposure:0,injury:0,conditions:[]});
 function currentLocation(state){if(!runtimeStateReady(state))return null;const name=String(state.player?.location||"");return (state.world?.registry?.locations||[]).find(x=>x.name===name)||null}
@@ -9,12 +11,12 @@ function syncEffectBridge(state){const rules=survivalRules(state);ensureEffectRu
 export function ensureSurvival(state){
  if(!runtimeStateReady(state))return null;
  state.player.survival??={satiety:100,fatigue:0,exposure:0,injury:0,conditions:[],lastMinute:Number(state.world?.state?.clock?.totalMinutes)||0};
- const s=state.player.survival;if(!Number.isFinite(Number(s.satiety))&&Number.isFinite(Number(s.hunger)))s.satiety=100-clamp(Number(s.hunger),0,100);delete s.hunger;for(const k of ["satiety","fatigue","exposure","injury"])s[k]=clamp(Number(s[k])||0,0,100);s.conditions=Array.isArray(s.conditions)?s.conditions:[];s.lastMinute=Number.isFinite(s.lastMinute)?s.lastMinute:Number(state.world?.state?.clock?.totalMinutes)||0;
+ const s=state.player.survival;if(!Number.isFinite(Number(s.satiety))&&Number.isFinite(Number(s.hunger)))s.satiety=100-clamp(Number(s.hunger),0,100);delete s.hunger;for(const k of ["satiety","fatigue","exposure","injury"])s[k]=clamp(finiteOr(s[k],k==="satiety"?100:0),0,100);s.conditions=Array.isArray(s.conditions)?s.conditions:[];s.lastMinute=Number.isFinite(s.lastMinute)?s.lastMinute:Number(state.world?.state?.clock?.totalMinutes)||0;
  const rules=survivalRules(state);if(!rules.hunger)s.satiety=100;if(!rules.fatigue)s.fatigue=0;if(!rules.statusEffects)s.conditions=[];syncEffectBridge(state);return s
 }
 function refreshConditions(state,s){const rules=survivalRules(state);if(!rules.statusEffects){s.conditions=[];syncEffectBridge(state);return}const out=[];if(rules.hunger&&s.satiety<=35)out.push("飢餓");if(rules.fatigue&&s.fatigue>=65)out.push("疲勞");if(s.exposure>=65)out.push("環境暴露");if(s.injury>=55)out.push("傷勢");s.conditions=out;syncEffectBridge(state)}
 export function tickSurvival(state,minutes,{kind="",rest=false}={}){
- const s=ensureSurvival(state);if(!s)return null;const rules=survivalRules(state),m=Math.max(0,Number(minutes)||0),loc=currentLocation(state),weather=currentWeather(state),shelter=clamp(((Number(loc?.worldState?.safety)||50)+(Number(loc?.worldState?.infrastructure)||50))/200,0,1),danger=clamp(Number(weather?.danger)||0,0,5);
+ const s=ensureSurvival(state);if(!s)return null;const rules=survivalRules(state),m=Math.max(0,Number(minutes)||0),loc=currentLocation(state),weather=currentWeather(state),shelter=clamp((finiteOr(loc?.worldState?.safety,50)+finiteOr(loc?.worldState?.infrastructure,50))/200,0,1),danger=clamp(Number(weather?.danger)||0,0,5);
  if(rest){s.fatigue=rules.fatigue?clamp(s.fatigue-m/6,0,100):0;s.exposure=clamp(s.exposure-m/12*(.5+shelter),0,100);s.injury=clamp(s.injury-m/24*(.4+shelter),0,100);s.satiety=rules.hunger?clamp(s.satiety-m/720,0,100):100}else{s.satiety=rules.hunger?clamp(s.satiety-m/360,0,100):100;s.fatigue=rules.fatigue?clamp(s.fatigue+m/(String(kind).toUpperCase()==="TRAVEL"?90:150),0,100):0;s.exposure=clamp(s.exposure+(m/180)*Math.max(0,danger-1)*(1-shelter*.7),0,100)}
  const hp=Number(state.player?.hp)||0,max=Math.max(1,Number(state.player?.maxHp)||1);s.injury=Math.max(s.injury,clamp((1-hp/max)*70,0,100));refreshConditions(state,s);tickEffects(state,m,{rest,warmth:rest&&shelter>=.6});if(rest&&m>=120)applyEffectTreatment(state,"REST",{power:Math.min(35,m/12)});s.lastMinute=Number(state.world?.state?.clock?.totalMinutes)||s.lastMinute;if((rules.hunger&&s.satiety<=5)||(rules.fatigue&&s.fatigue>=95)||s.exposure>=95){state.player.hp=Math.max(1,(Number(state.player.hp)||1)-1)}return s
 }

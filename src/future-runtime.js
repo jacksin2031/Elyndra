@@ -85,9 +85,12 @@ function historicize(state,event){
 }
 function processTimelineImpacts(state,rt,changes){
  for(const timeline of state.world?.timeline||[]){
+  // impactHistory keeps only its last 20 rows, so an index cursor drifts; each row is marked once it is applied.
   const rows=Array.isArray(timeline.impactHistory)?timeline.impactHistory:[],seen=Math.max(0,Number(rt.timelineImpactCursor[timeline.id])||0);
-  for(const row of rows.slice(seen)){
-   const future=ensureFutureEngine(state).find(x=>x.id==="FUT-"+timeline.id);if(!future)continue;const delta=Number(TIMELINE_DELTA[String(row.action||"").toUpperCase()]||0);
+  if(!rows.some(row=>row?.futureProcessed===true))for(const row of rows.slice(0,seen))if(row&&typeof row==="object")row.futureProcessed=true;
+  for(const row of rows){
+   if(!row||typeof row!=="object"||row.futureProcessed===true)continue;
+   const future=ensureFutureEngine(state).find(x=>x.id==="FUT-"+timeline.id);if(!future)continue;row.futureProcessed=true;const delta=Number(TIMELINE_DELTA[String(row.action||"").toUpperCase()]||0);
    if(delta){const before=future.pressure;applyFuturePressure(state,future.id,delta,"TIMELINE_IMPACT:"+row.action);changes.push({futureId:future.id,delta,before,after:future.pressure,source:"TIMELINE_IMPACT"})}
   }
   rt.timelineImpactCursor[timeline.id]=rows.length

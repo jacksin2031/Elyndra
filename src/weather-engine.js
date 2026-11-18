@@ -94,8 +94,11 @@ export function tickWeather(state,{force=false}={}){
  w.history.push({weatherId:next.id,minute:clock,locationKey:key});w.history=w.history.slice(-24);state.events??=[];state.events.push(record);return record
 }
 export function retargetWeather(state){initializeWeather(state);if(state.world.weather.locationKey!==locationKey(state))return tickWeather(state,{force:true});return null}
+// Weather with no explicit modifiers still hinders by danger (danger 5: travel -2, observe -1, risky -1).
+export function dangerActionModifiers(danger){const d=clamp(Math.round(Number(danger)||0),0,5);if(d>=5)return {TRAVEL:-2,OBSERVE:-1,RISKY:-1};if(d>=4)return {TRAVEL:-1,OBSERVE:-1,RISKY:-1};if(d>=3)return {TRAVEL:-1,OBSERVE:-1};if(d>=2)return {TRAVEL:-1};return {}}
 export function weatherActionModifier(state,kind){
- const p=currentWeather(state),n=Number(p?.actionModifiers?.[kind])||0;return clamp(Math.round(n),-2,2)
+ const p=currentWeather(state),mods=p?.actionModifiers&&typeof p.actionModifiers==="object"?p.actionModifiers:{};
+ const n=Object.keys(mods).length?Number(mods[kind])||0:Number(dangerActionModifiers(p?.danger)[kind])||0;return clamp(Math.round(n),-2,2)
 }
 function readWeather(state){
  const sys=normalizeWeatherSystem(state.world?.bible?.weatherSystem,state.world?.seedContract||state.world?.seed||{}),runtime=state.world?.weather||{},p=sys.phenomena.find(x=>x.id===runtime.currentId)||sys.phenomena[0];
