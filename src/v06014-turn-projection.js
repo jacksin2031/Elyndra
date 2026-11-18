@@ -17,7 +17,7 @@ function canonicalTravelTarget(state,label,roll,assessment={}){
  return groundedTravelDestination(state,label,roll,intent)
 }
 export function projectSuccessfulTravel(state,label,result,assessment={},formatText=v=>String(v??"")){
- if(!state||!result||result.deterministic||result.ruleEffects?.travel||result.roll?.success!==true)return null;
+ if(!state||!result||result.deterministic||result.ruleEffects?.travel||result.ruleEffects?.dungeon?.handled||result.roll?.success!==true)return null;
  const intent=intentOf(assessment),kind=String(intent?.kind||result.actionKind||result.roll?.profile?.kind||"").toUpperCase(),semantic=String(intent?.intent||"").toUpperCase();
  if(kind!=="TRAVEL"&&semantic!=="TRAVEL"&&String(result.actionKind||"").toUpperCase()!=="TRAVEL")return null;
  const before=currentProjectionLocation(state),target=canonicalTravelTarget(state,label,result.roll,assessment);if(!before||!target||target===before)return null;

@@ -61,16 +61,18 @@ export function findTravelPlan(state,destinationId){
  if(!dist.has(target.id))return null;const routes=[];let cursor=target.id;while(cursor!==start.id){const p=prev.get(cursor);if(!p)return null;routes.unshift(p.route);cursor=p.from}
  return {fromId:start.id,toId:target.id,routes,minutes:dist.get(target.id),distanceKm:routes.reduce((n,r)=>n+Number(r.distanceKm||0),0)}
 }
+// The location code must move with the name; a stale locationId would pull the player back on the next repair.
+function syncLocationIds(state,target){const lid=String(target?.id||"")||null;state.player.locationId=lid;state.world.state.locationId=lid}
 export function travelTo(state,destination,{roll=null,actionKind="",baseMinutes=45,force=false}={}){
  const target=typeof destination==="string"?locations(state).find(x=>x.id===destination||x.name===destination):destination;if(!target)return {ok:false,reason:"DESTINATION_UNKNOWN"};
  const start=current(state);if(start?.id===target.id){target.known=true;return {ok:true,target,plan:{routes:[],minutes:0,distanceKm:0},extraMinutes:0}}
- if(force){target.known=true;state.player.location=target.name;state.world.state.location=target.name;state.world.state.region=target.region||state.world.state.region;target.discoveredDay??=state.world.state.day;retargetWeather(state);return {ok:true,target,plan:{routes:[],minutes:0,distanceKm:0,forced:true},extraMinutes:0}}
+ if(force){target.known=true;state.player.location=target.name;state.world.state.location=target.name;syncLocationIds(state,target);state.world.state.region=target.region||state.world.state.region;target.discoveredDay??=state.world.state.day;retargetWeather(state);return {ok:true,target,plan:{routes:[],minutes:0,distanceKm:0,forced:true},extraMinutes:0}}
  if(String(actionKind||roll?.profile?.kind||"").toUpperCase()!=="TRAVEL")return {ok:false,reason:"TRAVEL_ACTION_REQUIRED"};
  if(!force&&roll?.success===false)return {ok:false,reason:"TRAVEL_CHECK_FAILED"};
  const access=locationAccessStatus(state,target);if(!force&&!access.allowed){state.events??=[];state.events.push({id:uid("EV"),type:"TRAVEL_ACCESS_BLOCKED",visibility:"PLAYER_KNOWN",destinationId:target.id,missing:access.missing.map(x=>({type:x.type,id:x.id,hint:x.hint||""})),summary:access.missing.map(x=>x.hint||"尚未滿足進入條件").join(" · "),day:state.world?.state?.day||1,at:Date.now()});return {ok:false,reason:"ACCESS_REQUIREMENT_MISSING",missing:access.missing}}
  target.known=true;const plan=findTravelPlan(state,target.id);if(!plan)return {ok:false,reason:"NO_CANON_ROUTE"};
  const extraMinutes=force?0:Math.max(0,plan.minutes-Math.max(0,Number(baseMinutes)||0));if(extraMinutes){advanceTime(state,extraMinutes);tickSurvival(state,extraMinutes,{kind:"TRAVEL"});tickWeather(state)}
- state.player.location=target.name;state.world.state.location=target.name;state.world.state.region=target.region||state.world.state.region;target.discoveredDay??=state.world.state.day;
+ state.player.location=target.name;state.world.state.location=target.name;syncLocationIds(state,target);state.world.state.region=target.region||state.world.state.region;target.discoveredDay??=state.world.state.day;
  for(const route of plan.routes)route.lastUsedMinute=state.world.state.clock?.totalMinutes||0;
  retargetWeather(state);state.events??=[];state.events.push({id:uid("EV"),type:"TRAVEL_COMPLETED",visibility:"PLAYER_KNOWN",fromId:plan.fromId,toId:plan.toId,distanceKm:plan.distanceKm,minutes:plan.minutes,summary:"你沿著可通行路線抵達 "+target.name+"。",day:state.world.state.day,at:Date.now()});
  return {ok:true,target,plan,extraMinutes}

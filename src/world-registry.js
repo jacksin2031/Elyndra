@@ -30,7 +30,8 @@ export function ensureWorldRegistry(state){
 export function repairPlayerLocation(state){
  const r=ensureWorldRegistry(state);if(!r.locations.length)return null;
  const player=String(state.player?.location||"").trim(),worldLoc=String(state.world?.state?.location||"").trim(),unknown=!player||player==="未知地點";
- const playerEntity=r.locations.find(x=>x.id===state.player?.locationId)||r.locations.find(x=>x.name===player)||null,worldEntity=r.locations.find(x=>x.id===state.world?.state?.locationId)||r.locations.find(x=>x.name===worldLoc)||null;
+ // The place name is authoritative: an id left behind by an older move must not drag the player back.
+ const playerEntity=r.locations.find(x=>x.name===player)||r.locations.find(x=>x.id===state.player?.locationId)||null,worldEntity=r.locations.find(x=>x.name===worldLoc)||r.locations.find(x=>x.id===state.world?.state?.locationId)||null;
  let entity=unknown?(worldEntity||[...r.locations].reverse().find(x=>x.known===true)||r.locations[0]||null):(playerEntity||worldEntity||[...r.locations].reverse().find(x=>x.known===true)||null);
  if(entity){
    state.player.locationId=String(entity.id||"")||null;
@@ -48,7 +49,7 @@ export function repairPlayerLocation(state){
 }
 export function currentLocationRecord(state){
  const r=ensureWorldRegistry(state),player=String(state.player?.location||"").trim(),worldLoc=String(state.world?.state?.location||"").trim();
- return r.locations.find(x=>x.id===state.player?.locationId)||r.locations.find(x=>x.id===state.world?.state?.locationId)||r.locations.find(x=>x.name===player)||r.locations.find(x=>x.name===worldLoc)||null
+ return r.locations.find(x=>x.name===player)||r.locations.find(x=>x.name===worldLoc)||r.locations.find(x=>x.id===state.player?.locationId)||r.locations.find(x=>x.id===state.world?.state?.locationId)||null
 }
 export function isNpcPresent(state,npc){
  if(!npc||npc.alive===false)return false;

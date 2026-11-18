@@ -59,6 +59,8 @@ function localNarrative(state,label,roll,profile,effects={}){
  if(roll.success)return `你在${loc}完成了「${label}」。`;
  return `你在${loc}嘗試「${label}」，但沒有達到原本的目的；局勢仍在變化，你可以換一種做法。`
 }
+// In a ruin the room-by-room result carries the turn; keep only the roll line ahead of it.
+function dungeonLead(state,label,roll,profile){return roll?.grade==="CRITICAL_SUCCESS"||roll?.grade==="CRITICAL_FAILURE"?localNarrative(state,label,roll,profile):""}
 function localNpcActionTarget(state,label,assessment=null){
  const intent=String(assessment?.actionIntent?.intent||assessment?.intent||"").toUpperCase(),targetId=clean(assessment?.actionIntent?.targetId||assessment?.targetId,120),rows=state?.world?.registry?.npcs||[];
  const socialIntent=["TALK","PERSUADE","THREATEN","GIVE_ITEM","SHOW_ITEM"].includes(intent)||/詢問|請教|交談|對話|攀談|告訴|回答|打聽|打听|稱讚|称赞|讚美|誇獎|道歉|賠罪|威脅|威胁|恐嚇|說服|talk|ask|speak|tell|inquire|compliment|praise|apolog|threaten|persuade/i.test(label);
@@ -190,7 +192,7 @@ export function performAction(state,action="free",customText="",assessment=null)
  const survival=tickSurvival(state,effectiveMinutes,{kind:profile.kind,rest:restGranted});if(restGranted)recoverMagic(state,Math.max(8,Math.round(effectiveMinutes/20)));
  const consequence=commitResolutionConsequences(state,resolution,{kind:profile.kind});
  const culture=applyCultureAction(state,label,roll),magic=resolveMagicAction(state,label,roll),talent=resolveTalentAction(state,label),dungeon=exploreDungeon(state,label,roll);
- const baseText=localNarrative(state,label,roll,profile,{npcRelationship}),text=[baseText,magic?.event?.summary||"",improvised.applied?improvised.summary:"",travelMitigation.applied?travelMitigation.summary:""].filter(Boolean).join("\n");
+ const baseText=localNarrative(state,label,roll,profile,{npcRelationship}),text=[dungeon?.text?dungeonLead(state,label,roll,profile):baseText,dungeon?.text||"",magic?.event?.summary||"",improvised.applied?improvised.summary:"",travelMitigation.applied?travelMitigation.summary:""].filter(Boolean).join("\n");
  state.narrative=text;
  state.events.push({id:id(),type:"PLAYER_ACTION",visibility:"PLAYER_KNOWN",action:"free",customText:label,originalAction:originalLabel,actionAssessment:assessment?{verdict:assessment.verdict,kind:assessment.kind,reason:assessment.reason,confidence:assessment.confidence}:null,actionKind:profile.kind,roll,resolutionTier:resolution.tier,...(consequence.summary?{summary:consequence.summary,consequenceSummary:consequence.promptSummary,consequences:consequence.changes}:{}),day:state.world.state.day,time:`${String(state.world.state.clock.hour).padStart(2,"0")}:${String(state.world.state.clock.minute).padStart(2,"0")}`,minutes:effectiveMinutes,at:Date.now()});
  primeStallBreaker(state);
