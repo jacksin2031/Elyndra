@@ -50,8 +50,8 @@ test("R5 spell backlash and law costs never take HP below 1; unknown spells expl
  const r=resolveMagicAction(s,"施法 火花術",{success:false});
  assert.equal(r.handled,true);assert.equal(s.player.hp,1);
  const missing=resolveMagicAction(s,"施法 冰霜術",{success:true});
- assert.equal(missing.reason,"SPELL_NOT_LEARNED");assert.equal(missing.summary,"你還沒有學會這個法術。");
- assert.equal(translateEngineSentences(missing.summary,"en"),"You have not learned that spell yet.");
+ assert.equal(missing.reason,"SPELL_NOT_LEARNED");assert.match(missing.summary,/^你還沒有學會.*目前會的法術：火花術。$/);
+ assert.match(translateEngineSentences(missing.summary,"en"),/^You have not learned .*Spells you know: 火花術\.$/);
  assert.match(translateEngineSentences("火花術 的施術沒有成功，施術負荷與反噬已照規則結算。","ja"),/火花術の発動に失敗/);
 });
 
