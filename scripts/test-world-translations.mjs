@@ -2,6 +2,10 @@
 // Stored in each .elyndra file so the game can enter any of the four locales without an AI translation call.
 export const OPENING_NARRATIVE="上一秒你還在熟悉的城市街頭，下一秒腳下卻是潮濕的石板。鹹腥海風灌進鼻腔，耳邊是聽不懂的叫賣聲；你本能地摸向口袋裡的手機，卻只摸到陌生的粗布。四周的人用打量外地人的眼光看著你。";
 export const TEST_WORLD_TRANSLATIONS=[
+ ["火花術","火花术","Spark","火花の術"],
+ ["治癒微光","治愈微光","Healing Glimmer","癒しの微光"],
+ ["燈塔結界","灯塔结界","Lighthouse Ward","灯台の結界"],
+ ["燈塔術","灯塔术","Lighthouse Arts","灯台術"],
  ["試煉之境","试炼之境","Realm of Trials","試練の境"],
  ["試煉鎮廣場","试炼镇广场","Trial Town Square","試練町の広場"],
  [OPENING_NARRATIVE,"上一秒你还在熟悉的城市街头，下一秒脚下却是潮湿的石板。咸腥海风灌进鼻腔，耳边是听不懂的叫卖声；你本能地摸向口袋里的手机，却只摸到陌生的粗布。四周的人用打量外地人的眼光看着你。","One moment you were on a familiar city street; the next, damp flagstones are under your feet. Salty sea wind fills your nose and the hawkers' cries are in a language you cannot understand. You reach for the phone in your pocket and find only rough, unfamiliar cloth. The people around you size you up like a stranger.","さっきまで見慣れた街角にいたはずが、次の瞬間には湿った石畳の上に立っていた。潮の匂いの風が鼻を突き、耳に入る呼び声は一言も分からない。ポケットのスマホを探っても、触れるのは見知らぬ粗い布だけ。周りの人々はよそ者を見る目でこちらをうかがっている。"],

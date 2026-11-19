@@ -1,3 +1,4 @@
+import {TEST_WORLD_TRANSLATIONS} from "../scripts/test-world-translations.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
@@ -55,4 +56,12 @@ test("dungeon world starts at the ruins entrance and can go deeper",async()=>{
 
 test("the generator rebuilds a fresh world in memory for tests that need one",()=>{
  const s=buildTestWorld("town");assert.equal(s.world.name,"試煉之境");assert.equal(s.combat?.active===true,false);
+});
+
+test("spell names and the spell school shown on suggestions are translated in every locale",()=>{
+ for(const name of ["火花術","治癒微光","燈塔結界","燈塔術"]){
+  const row=TEST_WORLD_TRANSLATIONS.find(r=>r[0]===name);
+  assert.ok(row,name);
+  for(let i=1;i<=3;i++)assert.ok(row[i]&&row[i]!==name,`${name} locale ${i}`);
+ }
 });
