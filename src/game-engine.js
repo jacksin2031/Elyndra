@@ -73,7 +73,7 @@ function markLocalNpcInteraction(state,label,assessment=null){
  const npc=localNpcActionTarget(state,label,assessment);if(!npc)return null;
  const firstEncounter=npc.encountered!==true;npc.known=true;npc.encountered=true;markEntityObserved(state,"npc",npc.id,{reason:"PLAYER_LOCAL_SOCIAL_ACTION"});
  npc.memories??=[];const minute=Number(state?.world?.state?.clock?.totalMinutes)||0,summary=`玩家在當前場景主動嘗試與${playerVisibleNpcName(state,npc)}互動：「${clean(label,140)}」`;
- npc.memories.push({id:id(),type:"interaction",summary,day:state?.world?.state?.day||1,minute,mode:"LOCAL",grounded:true});npc.memories=npc.memories.slice(-12);npc.lastActionMinute=minute;
+ if(!npc.memories.some(m=>m?.summary===summary))npc.memories.push({id:id(),type:"interaction",summary,day:state?.world?.state?.day||1,minute,mode:"LOCAL",grounded:true});npc.memories=npc.memories.slice(-12);npc.lastActionMinute=minute;
  state.events??=[];state.events.push({id:id(),type:"NPC_INTERACTION",visibility:"PLAYER_KNOWN",npcId:npc.id,firstEncounter,summary,day:state?.world?.state?.day||1,minute,at:Date.now()});
  return {npcId:npc.id,firstEncounter}
 }
