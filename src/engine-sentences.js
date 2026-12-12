@@ -67,6 +67,20 @@ const RULES=[
  R(/^(.+?) 似乎認得這件東西。$/u,"$1 seems to recognize it.","$1はこの品に見覚えがあるようです。"),
  R(/^(.+?) 收下了。$/u,"$1 accepts it.","$1は受け取りました。"),
  R(/^(.+?) 看了看，但認不出它的來歷。$/u,"$1 looks it over but cannot tell where it came from.","$1は眺めましたが、その由来はわからないようです。"),
+ // Playtest fixes: plain item use, equipment, and the main quest's stage titles and goals.
+ R(/^你使用了「(.+?)」。$/u,'You use "$1".',"「$1」を使いました。"),
+ R(/^你裝備了「(.+?)」。$/u,'You equip "$1".',"「$1」を装備しました。"),
+ R(/^你卸下了「(.+?)」。$/u,'You take off "$1".',"「$1」を外しました。"),
+ R(/^在「(.+?)」站穩腳步$/u,'Get your footing in "$1"',"「$1」で足場を固める"),
+ R(/^摸清「(.+?)」的生存規則$/u,'Learn how to survive in "$1"',"「$1」で生き抜く決まりを知る"),
+ R(/^從「(.+?)」開始理解這裡的人$/u,'Start understanding the people here through "$1"',"「$1」からこの土地の人々を理解する"),
+ R(/^追查「(.+?)」背後的矛盾$/u,'Trace the contradiction behind "$1"',"「$1」の裏にある矛盾を追う"),
+ R(/^面對「(.+?)」累積至今的選擇$/u,'Face the choices "$1" has built up so far',"「$1」でこれまで積み重ねた選択と向き合う"),
+ R(/^先確認自身狀態、眼前危險與可立即利用的安全條件。$/u,"First check your condition, the danger in front of you, and any safety you can use right away.","まず自分の状態、目の前の危険、すぐ使える安全な条件を確かめます。"),
+ R(/^確認道路、生活方式與至少一項能被親自驗證的當地規則。$/u,"Learn the roads, how people live, and at least one local rule you can check for yourself.","道や暮らし方、そして自分で確かめられる土地の決まりを少なくとも一つ確認します。"),
+ R(/^在不預設對方立場的前提下，建立可持續的交流並理解其自身目標。$/u,"Without assuming where they stand, build a lasting exchange and understand their own goals.","相手の立場を決めつけずに、続けられる交流を築き、相手自身の目的を理解します。"),
+ R(/^尋找另一條獨立證據，確認目前理解是否能解釋已知現象。$/u,"Find another independent piece of evidence and check whether your current understanding explains what is known.","別の独立した証拠を探し、今の理解で既知の現象を説明できるか確かめます。"),
+ R(/^根據已確認的證據、關係與後果，決定你願意承擔甚麼代價。$/u,"Based on the evidence, relationships and consequences you have confirmed, decide what price you are willing to pay.","確認した証拠、関係、結果をもとに、どんな代償を引き受けるかを決めます。"),
  R(/^你還沒有學會「(.+?)」。$/u,'You have not learned "$1".',"「$1」はまだ習得していません。"),
  R(/^你還沒有學會這個法術。$/u,"You have not learned that spell.","その魔法はまだ習得していません。"),
  R(/^目前會的法術：(.+)。$/u,"Spells you know: $1.","使える魔法：$1。"),
@@ -150,7 +164,8 @@ const PLACEHOLDER_NAMES={"未知地點":{en:"an unknown place",ja:"不明な場�
 function fill(template,m,key){return template.replace(/\$(\d)/g,(_,i)=>{const v=m[Number(i)]??"";return PLACEHOLDER_NAMES[v]?.[key]??v})}
 function translateSentence(s,locale){
  const key=locale==="en"?"en":"ja";
- for(const rule of RULES){const m=s.match(rule.re);if(m)return typeof rule[key]==="function"?rule[key](m):fill(rule[key],m,key)}
+ // A lazy capture must not swallow a following sentence: "A 收下了。" after "你把…送給了 A。" is its own sentence.
+ for(const rule of RULES){const m=s.match(rule.re);if(m&&m.slice(1).some(g=>g&&/。[^」]/u.test(g)&&!/「[^」]*。/u.test(g)))continue;if(m)return typeof rule[key]==="function"?rule[key](m):fill(rule[key],m,key)}
  for(const p of PREFIXES){if(s.startsWith(p[0])){const rest=s.slice(p[0].length),inner=translateLine(rest,locale);return (locale==="en"?p[1]:p[2])+(inner??rest)}}
  return null
 }

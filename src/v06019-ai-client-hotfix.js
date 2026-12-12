@@ -50,7 +50,13 @@ function localJapaneseAssessment(state,action){
  let targetId=null;if(classification.kind==="SOCIAL"){const present=npcs.filter(n=>n?.known===true&&n?.alive!==false&&(n?.companion?.status==="ACTIVE"||(locId&&String(n?.locationId||"")===locId)));if(present.length===1)targetId=String(present[0].id||"")||null}
  return {verdict:"ALLOW",kind:classification.kind,normalizedAction:requested,playerVisibleAction:requested,reason:"日本語の明示的な行動意図を Engine がローカル判定しました。",requirements:[],confidence:98,source:"ENGINE_FASTPATH_JA",actionIntent:{kind:classification.kind,intent:classification.intent,raw:requested,subActions:[requested],targetId}}
 }
-export function fastLocalActionAssessment(state,action){return localJapaneseAssessment(state,action)||base.fastLocalActionAssessment(state,action)}
+// Commands the Engine settles without a roll (inventory, rest, waiting, notes, eating, equipping, trading,
+// giving an item, travel to a known place, ruin rooms) keep the Engine fast path in Japanese too;
+// the Japanese classifier only decides the remaining observe/talk/move phrasing.
+export function fastLocalActionAssessment(state,action){
+ if(isJapanese()){const local=localJapaneseAssessment(state,action);if(local?.actionIntent?.intent==="REST")return local;const engine=base.fastLocalActionAssessment(state,action);if(engine&&(engine.kind==="GENERAL"||engine.kind==="RISKY"||engine.kind==="TRAVEL"||(engine.kind==="SOCIAL"&&engine.actionIntent?.kind==="SOCIAL"&&/渡す|あげる|見せる|差し出す|贈る|同行|離脱/u.test(String(action||"")))))return engine}
+ return localJapaneseAssessment(state,action)||base.fastLocalActionAssessment(state,action)
+}
 export async function assessPlayerAction(state,action){const requested=clean(action),assessment=await base.assessPlayerAction(state,requested);return repairJapanesePlayerAssessment(assessment,requested)}
 function fallbackScene(action,roll,snapshot){
  const requested=clean(action),loc=clean(snapshot?.world?.location||snapshot?.player?.location||"");

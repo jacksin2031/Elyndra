@@ -20,7 +20,7 @@ import {playerVisibleLocationName} from "./player-location-visibility.js?v=57025
 import {playerVisibleNpcName} from "./player-entity-visibility.js?v=57029";
 import {resolveSocialAction} from "./social-conflict-engine.js?v=60002";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
-import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest} from "./action-phrases.js?v=61009";
+import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61009";
 import {inviteCompanion,acceptCompanionOffer,dismissCompanion} from "./npc-engine.js?v=57028";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const clean=(v,max=180)=>typeof v==="string"?v.trim().slice(0,max):"";
@@ -108,15 +108,15 @@ export function resolveEngineFeasibility(state,label,assessment=null){
 }
 function deterministicInfoAction(state,label){
  const q=clean(label,180),survival=ensureSurvival(state);
- if(/^(?:查看|打開|檢查)?(?:我的)?(?:背包|物品|inventory)$/i.test(q)){
+ if(INVENTORY_COMMAND.test(q)){
   const rows=(state.inventory||[]).slice(0,16).map(x=>x.name+" ×"+(Number(x.quantity)||1));return {handled:true,text:rows.length?"背包："+rows.join("、"):"背包目前是空的。",kind:"INVENTORY"}
  }
- if(/^(?:查看|檢查)?(?:我的)?(?:角色狀態|狀態|能力狀態|character status|status)$/i.test(q))return {handled:true,text:`目前狀態：HP ${Number(state.player?.hp)||0}/${Number(state.player?.maxHp)||0}；飽食度 ${Math.round(survival.satiety)}；疲勞 ${Math.round(survival.fatigue)}；傷勢 ${Math.round(survival.injury)}。`,kind:"STATUS"};
- if(/^(?:查看|檢查)?(?:目前)?(?:任務|任務列表|quest|quests)$/i.test(q)){
+ if(STATUS_COMMAND.test(q))return {handled:true,text:`目前狀態：HP ${Number(state.player?.hp)||0}/${Number(state.player?.maxHp)||0}；飽食度 ${Math.round(survival.satiety)}；疲勞 ${Math.round(survival.fatigue)}；傷勢 ${Math.round(survival.injury)}。`,kind:"STATUS"};
+ if(QUEST_COMMAND.test(q)){
   const main=state.quests?.main,side=(state.world?.registry?.sideQuests||[]).filter(x=>x.known===true&&x.status!=="COMPLETED");const parts=[];if(main)parts.push("主線："+(main.objectives?.[0]||main.title||"目前沒有明確目標"));if(side.length)parts.push("支線："+side.slice(0,6).map(x=>x.title).join("、"));return {handled:true,text:parts.join("\n")||"目前沒有已知任務。",kind:"QUEST"}
  }
  if(isTimeQuestion(q)){const c=state.world?.state?.clock||{};return {handled:true,text:`現在是第 ${Number(state.world?.state?.day)||1} 天 ${String(Number(c.hour)||0).padStart(2,"0")}:${String(Number(c.minute)||0).padStart(2,"0")}。`,kind:"TIME"}}
- if(/^(?:查看|打開|檢查)?(?:世界)?(?:地圖|已知地點|map)$/i.test(q)){
+ if(MAP_COMMAND.test(q)){
   const names=(state.world?.registry?.locations||[]).filter(x=>x.known===true).map(x=>x.name).filter(Boolean).slice(0,20);return {handled:true,text:names.length?"已知地點："+names.join("、"):"目前沒有已知地點。",kind:"MAP"}
  }
  return null

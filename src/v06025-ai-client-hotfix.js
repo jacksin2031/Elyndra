@@ -3,6 +3,7 @@ import {canonizeGeneration} from "./world-registry.js?v=57025";
 import {saveWorld} from "./storage.js?v=60005";
 import {evolutionBackoff,noteEvolutionFailure,clearEvolutionFailure} from "./v06030-background-backoff.js?v=60029";
 export * from "./v06024-ai-client-hotfix.js?v=60026&base=1";
+import {canonicalizeWorldNames} from "./world-name-aliases.js?v=61009";
 
 const clean=(value,max=1200)=>String(value??"").normalize("NFC").trim().slice(0,max);
 const OBSERVE=/(?:観察|調べ|確認|探す|見回す|見渡す|痕跡|足跡|様子を見る|耳を澄ます|聞き耳|確かめ|見比べ|記録)/u;
@@ -35,3 +36,6 @@ export async function generateRegionExpansion(state,reason,options={}){
 
 export function startTurnAIJobs(action,roll,snapshot,options={}){const jobs=base.startTurnAIJobs(action,roll,snapshot,options);if(!japanese()||!jobs?.playerAction||roll?.success!==true||!OBSERVE.test(String(action||"")))return jobs;const playerAction=Promise.resolve(jobs.playerAction).then(scene=>v06025RefineObservationScene(scene,action,roll));return {...jobs,playerAction}}
 export const __v06025={OBSERVE,WEAK_OBSERVE_NARRATIVE};
+
+// Typed names in the player's language (e.g. "talk to Martha", "回復薬を買う") are matched against the world's canonical names.
+export function fastLocalActionAssessment(state,action){const canonical=canonicalizeWorldNames(state,action);return base.fastLocalActionAssessment(state,canonical)}

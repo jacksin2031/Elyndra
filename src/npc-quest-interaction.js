@@ -33,13 +33,13 @@ export function evaluateNpcQuestInteraction(state,npcId,interaction={}){const np
 export function npcQuestInteractionSnapshot(state,npcId){const npc=ensureWorldRegistry(state).npcs.find(x=>x.id===npcId);if(!npc)return [];return ensureNpcQuestLifecycle(state).filter(q=>q.issuerNpcId===npc.id&&q.known===true).slice(-8).map(q=>({id:q.id,title:q.title,objective:q.objective,status:q.status,dueDay:q.dueDay,commitmentId:q.commitmentId||""}))}
 // Typed answers to an offered side quest: "接受鹽路護衛", "答應瑪爾塔", "接下委託" accept; "婉拒…", "拒絕…" decline.
 // Questions ("鹽路護衛是甚麼？") and hedged lines never accept; the issuer has to be here.
-const QUEST_ACCEPT=/接受|答應|答应|接下|接了|承接|應承|应承|同意|我來幫|我来帮|交給我|交给我|包在我身上|\baccept\b|take (?:the|this|your) (?:job|quest|request|task)|i'?ll (?:do|take) it/i;
-const QUEST_DECLINE=/婉拒|拒絕|拒绝|不接|回絕|回绝|推掉|推辭|推辞|謝絕|谢绝|\bdecline\b|turn (?:it|this|the \w+) down|\brefuse\b/i;
-const QUEST_HEDGE=/[?？]|嗎|吗|甚麼|什麼|什么|是否|能否|如果|假如|要不要|考慮|考虑|想想|不想|不要|不打算|\bif\b|\bwhat\b|\bwhether\b|maybe|think about/i;
+const QUEST_ACCEPT=/接受|答應|答应|接下|接了|承接|應承|应承|同意|我來幫|我来帮|交給我|交给我|包在我身上|\baccept\b|take (?:the|this|your) (?:job|quest|request|task)|i'?ll (?:do|take) it|引き受け|を受ける|を受けます|請け負|任せて/i;
+const QUEST_DECLINE=/婉拒|拒絕|拒绝|不接|回絕|回绝|推掉|推辭|推辞|謝絕|谢绝|\bdecline\b|turn (?:it|this|the \w+) down|\brefuse\b|断る|お断り|辞退/i;
+const QUEST_HEDGE=/[?？]|嗎|吗|甚麼|什麼|什么|是否|能否|如果|假如|要不要|考慮|考虑|想想|不想|不要|不打算|\bif\b|\bwhat\b|\bwhether\b|maybe|think about|かな|でしょうか|ですか|どうしよう|考え|何/i;
 export function typedQuestResponse(state,label,isPresent=()=>true,{dryRun=false}={}){
  const q=clean(label,180);if(!q||QUEST_HEDGE.test(q))return null;const decline=QUEST_DECLINE.test(q),accept=!decline&&QUEST_ACCEPT.test(q);if(!decline&&!accept)return null;
  const r=ensureWorldRegistry(state),open=ensureNpcQuestLifecycle(state).filter(x=>x.known===true&&["OFFERED","DISCOVERABLE"].includes(x.status)).map(quest=>({quest,npc:resolveIssuer(state,quest)})).filter(x=>x.npc&&isPresent(x.npc));
- const byTitle=open.filter(x=>x.quest.title&&q.includes(x.quest.title)),byNpc=open.filter(x=>x.npc.name&&q.includes(x.npc.name)),generic=/委託|委托|任務|任务|請求|请求|工作|差事|job|quest|request|task|offer/i.test(q);
+ const byTitle=open.filter(x=>x.quest.title&&q.includes(x.quest.title)),byNpc=open.filter(x=>x.npc.name&&q.includes(x.npc.name)),generic=/委託|委托|任務|任务|請求|请求|工作|差事|job|quest|request|task|offer|依頼|仕事|クエスト/i.test(q);
  const pick=byTitle.length===1?byTitle[0]:byNpc.length===1&&(generic||q.replace(byNpc[0].npc.name,"").replace(/[，,。.!！\s]/g,"").length<=4)?byNpc[0]:(!byTitle.length&&!byNpc.length&&generic&&open.length===1)?open[0]:null;
  if(!pick){const named=r.sideQuests.find(x=>x.title&&q.includes(x.title));return named||generic?{ok:false,action:decline?"DECLINE":"ACCEPT",reason:named?"QUEST_NOT_OPEN":"QUEST_NOT_FOUND",quest:named||null}:null}
  if(dryRun)return {ok:true,dryRun:true,action:decline?"DECLINE":"ACCEPT",quest:pick.quest,npc:pick.npc};

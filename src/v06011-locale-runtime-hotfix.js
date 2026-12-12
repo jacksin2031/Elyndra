@@ -1,5 +1,6 @@
 import * as base from "./locale-runtime.js?v=60010&base=1";
 import { translateEngineSentences } from "./engine-sentences.js?v=61009";
+import { localizeWorldNames } from "./world-name-aliases.js?v=61009";
 export * from "./locale-runtime.js?v=60010&base=1";
 
 const JA_EXACT=new Map([
@@ -84,6 +85,8 @@ function jaDynamic(text){
 export function safePlayerVisibleText(value,locale=base.loadLocale()){
  const id=base.normalizeLocale(locale),text=String(value??"");if(id==="en"&&/[\u4e00-\u9fff]/u.test(text))return translateEngineSentences(text,"en")??text;if(id!=="ja"||!text)return text;
  const exact=JA_EXACT.get(text);if(exact)return exact;
+ // Engine sentences are written in Chinese with kanji the leak check can miss (e.g. "現在是第 1 天 11:07。"), so try them first.
+ if(/[\u4e00-\u9fff]/u.test(text)){const known=translateEngineSentences(text,"ja");if(known!==null&&!jaLeak(known))return known}
  if(!jaLeak(text))return text;
  // v0.60.13: never turn an unknown leak into a generic Japanese sentence.
  // Returning the original value preserves semantic identity so field-aware callers
@@ -95,5 +98,5 @@ export function safePlayerVisibleText(value,locale=base.loadLocale()){
 export function hasLocaleLeak(value,locale=base.loadLocale()){const id=base.normalizeLocale(locale);return id==="ja"?jaLeak(value):base.hasLocaleLeak(value,id)}
 export function uiText(key,locale=base.loadLocale()){const id=base.normalizeLocale(locale),source=String(key??"");if(id==="ja"&&JA_EXACT.has(source))return JA_EXACT.get(source);return safePlayerVisibleText(base.uiText(source,id),id)}
 export function uiFormat(key,vars={},locale=base.loadLocale()){return safePlayerVisibleText(base.uiFormat(key,vars,locale),locale)}
-export function translatedText(state,value,locale=base.loadLocale()){return safePlayerVisibleText(base.translatedText(state,value,locale),locale)}
+export function translatedText(state,value,locale=base.loadLocale()){const id=base.normalizeLocale(locale);return localizeWorldNames(state,safePlayerVisibleText(localizeWorldNames(state,base.translatedText(state,value,locale),id),locale),id)}
 export function sessionTranslatedText(value,locale=base.loadLocale()){return safePlayerVisibleText(base.sessionTranslatedText(value,locale),locale)}

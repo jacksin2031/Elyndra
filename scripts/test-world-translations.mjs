@@ -100,6 +100,13 @@ export const TEST_WORLD_TRANSLATIONS=[
  ["殘存通道","残存通道","Remnant Passage","残された通路"],
  ["封閉內層","封闭内层","Sealed Inner Layer","封じられた内層"],
  ["核心遺構","核心遗构","Core Remains","中枢遺構"],
- ["深層斷面","深层断面","Deep Fault","深層の断面"]
+ ["深層斷面","深层断面","Deep Fault","深層の断面"],
+ // Side quests and the ruin relic, which reach the screen in quest lists and dungeon results.
+ ["鹽路護衛","盐路护卫","Salt Road Escort","塩の道の護衛"],
+ ["護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林","护送玛尔塔的商队穿过雾林道，击退沿途的哥布林","Escort Martha's caravan through the Misty Woodland Path and drive off the goblins on the way","マルタの隊商を護衛して霧の林道を抜け、道中のゴブリンを追い払う"],
+ ["遺跡的回音","遗迹的回音","Echoes of the Ruins","遺跡の残響"],
+ ["替歐倫隊長調查迴響遺跡，找到封印鬆動的證據並回報","替欧伦队长调查回响遗迹，找到封印松动的证据并回报","Investigate the Echo Ruins for Captain Oren, find evidence that the seal is loosening, and report back","オーレン隊長の代わりに残響の遺跡を調べ、封印が緩んでいる証拠を見つけて報告する"],
+ ["迴響遺跡封印","回响遗迹封印","Echo Ruins Seal","残響の遺跡の封印"],
+ ["與「迴響遺跡封印」相關的殘留證據","与「回响遗迹封印」相关的残留证据","Remaining evidence tied to the Echo Ruins Seal","「残響の遺跡の封印」に関わる残された証拠"]
 ];
 export const TEST_WORLD_LOCALES=["zh-Hans","en","ja"];

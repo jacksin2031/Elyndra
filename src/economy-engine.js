@@ -53,17 +53,17 @@ function currencyName(state,id){return (state.world?.economy?.currencies||[]).fi
 // "兩瓶", "3個", "x2", "two" — how many units the player asked to buy or sell.
 const QTY_ZH={一:1,兩:2,两:2,二:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10};
 export function tradeQuantity(text,{all=Infinity}={}){
- const q=String(text||"");if(/全部|所有|全都|all of|everything/i.test(q))return all;
- let m=q.match(/[x×*]\s*(\d+)|(\d+)\s*(?:個|个|瓶|份|包|把|件|束|捆|塊|块|張|张|顆|颗|枝|支|根|袋|罐|只|隻|pcs?|units?)?/i);if(m&&(m[1]||m[2]))return Math.max(1,Number(m[1]||m[2]));
- m=q.match(/([一兩两二三四五六七八九十])\s*(?:個|个|瓶|份|包|把|件|束|捆|塊|块|張|张|顆|颗|枝|支|根|袋|罐|只|隻)/u);if(m)return QTY_ZH[m[1]];
+ const q=String(text||"");if(/全部|所有|全都|all of|everything|すべて|全て/i.test(q))return all;
+ let m=q.match(/[x×*]\s*(\d+)|(\d+)\s*(?:個|个|瓶|份|包|把|件|束|捆|塊|块|張|张|顆|颗|枝|支|根|袋|罐|只|隻|つ|本|枚|杯|pcs?|units?)?/i);if(m&&(m[1]||m[2]))return Math.max(1,Number(m[1]||m[2]));
+ m=q.match(/([一兩两二三四五六七八九十])\s*(?:個|个|瓶|份|包|把|件|束|捆|塊|块|張|张|顆|颗|枝|支|根|袋|罐|只|隻|つ|本|枚|杯)/u);if(m)return QTY_ZH[m[1]];
  m=q.match(/\b(two|three|four|five|six|seven|eight|nine|ten)\b/i);if(m)return {two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10}[m[1].toLowerCase()];
  return 1
 }
-const BUY_VERB=/購買|購入|买|買|採購|采购|buy|purchase/i,SELL_VERB=/出售|賣掉|賣出|賣給|賣|卖|sell/i;
+const BUY_VERB=/購買|購入|买|買|採購|采购|buy|purchase/i,SELL_VERB=/出售|賣掉|賣出|賣給|賣|卖|sell|売る|売り|売却/i;
 export function resolveEconomyAction(state,label,roll){
  const q=String(label||"");if(roll?.success===false)return null;const snap=marketSnapshot(state);if(!snap)return null;
  if(/住宿|旅店|投宿|lodging|inn|stay overnight/i.test(q))return {handled:true,...payForLodging(state)};
- if(/兌換|兑换|換錢|换钱|換成|换成|exchange/i.test(q)){const wallet=state.player.wallet||{},named=id=>q.includes(id)||(currencyName(state,id)!==id&&q.includes(currencyName(state,id))),from=Object.keys(wallet).find(id=>id!==snap.currency?.id&&Number(wallet[id])>0&&named(id));if(from){const m=q.match(/(\d+)/),amount=m?Number(m[1]):Math.min(Number(wallet[from])||0,10);return {handled:true,...exchangeCurrency(state,from,Math.min(Number(wallet[from])||0,amount))}}}
+ if(/兌換|兑换|換錢|换钱|換成|换成|exchange|両替/i.test(q)){const wallet=state.player.wallet||{},named=id=>q.includes(id)||(currencyName(state,id)!==id&&q.includes(currencyName(state,id))),from=Object.keys(wallet).find(id=>id!==snap.currency?.id&&Number(wallet[id])>0&&named(id));if(from){const m=q.match(/(\d+)/),amount=m?Number(m[1]):Math.min(Number(wallet[from])||0,10);return {handled:true,...exchangeCurrency(state,from,Math.min(Number(wallet[from])||0,amount))}}}
  if(SELL_VERB.test(q)&&!/買賣|买卖/.test(q)){const item=[...(state.inventory||[])].filter(x=>x?.name&&q.includes(x.name)).sort((a,b)=>b.name.length-a.name.length)[0];if(item)return {handled:true,...sellItem(state,item.id,tradeQuantity(q,{all:item.quantity==null?1:Number(item.quantity)||1}))}}
  if(BUY_VERB.test(q)){const g=[...snap.goods].filter(x=>q.includes(x.name)).sort((a,b)=>b.name.length-a.name.length)[0];if(g)return {handled:true,...buyGood(state,g.id,Math.min(tradeQuantity(q,{all:g.stock}),g.stock||1))}}
  return null
