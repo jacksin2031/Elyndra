@@ -21,7 +21,8 @@ function translationKey(value){let h=2166136261;for(const ch of String(value??""
 export function worldCanonicalNames(state){
  const world=state?.world||{},registry=world.registry||{},names=new Set();
  const add=value=>{const name=text(value);if(name.length>=2&&name.length<=80)names.add(name)};
- for(const npc of list(registry.npcs))add(npc?.name);
+ // Roles, goals and story titles also show inside 「」 in engine lines ("X 在 Y 繼續自己的「雜貨商人」生活。").
+ for(const npc of list(registry.npcs)){add(npc?.name);add(npc?.role);add(npc?.goal)}
  for(const loc of list(registry.locations)){add(loc?.name);for(const good of list(loc?.market?.goods))add(good?.name);for(const currency of list(loc?.trade?.currencies))add(currency?.name)}
  for(const faction of list(registry.factions)){add(faction?.name);for(const currency of list(faction?.trade?.currencies))add(currency?.name)}
  for(const quest of list(registry.sideQuests)){add(quest?.title);add(quest?.objective)}
@@ -32,12 +33,15 @@ export function worldCanonicalNames(state){
  for(const enemy of list(state?.combat?.enemies))add(enemy?.name);
  for(const fighter of list(state?.combat?.combatants)){add(fighter?.name);add(fighter?.loot)}
  add(state?.quests?.main?.title);
+ for(const entry of list(state?.knowledge))add(entry?.title);
+ for(const event of [...list(world.timeline),...list(world.futures)])add(event?.title);
+ for(const entry of list(world.history))add(entry?.title);
  return [...names]
 }
 
 function signature(state){
  const t=state?.localization?.translations||{};
- return [list(state?.world?.registry?.npcs).length,list(state?.world?.registry?.locations).length,list(state?.world?.registry?.sideQuests).length,list(state?.inventory).length,list(state?.player?.magic?.knownSpells).length,list(state?.combat?.enemies).length,list(state?.combat?.combatants).length,...LOCALES.map(id=>Object.keys(t[id]||{}).length)].join(",")
+ return [list(state?.world?.registry?.npcs).length,list(state?.world?.registry?.locations).length,list(state?.world?.registry?.sideQuests).length,list(state?.inventory).length,list(state?.player?.magic?.knownSpells).length,list(state?.combat?.enemies).length,list(state?.combat?.combatants).length,list(state?.knowledge).length,list(state?.world?.timeline).length,...LOCALES.map(id=>Object.keys(t[id]||{}).length)].join(",")
 }
 
 function tables(state){
@@ -62,6 +66,7 @@ function tables(state){
   latinAlias:latinKeys.length?new RegExp(`(?<![A-Za-z])(?:${latinKeys.sort((a,b)=>b.length-a.length).map(escape).join("|")})(?:e?s)?(?![A-Za-z])`,"giu"):null,
   otherAlias:pattern(otherKeys),
   canonical:pattern([...names]),
+  shown:Object.fromEntries(LOCALES.map(id=>[id,byLocale[id].size?pattern([...new Set(byLocale[id].values())]):null])),
   names:Object.fromEntries(LOCALES.map(id=>[id,byLocale[id].size?pattern([...names]):null]))};
  CACHE.set(state,row);return row
 }
@@ -88,6 +93,8 @@ function traditionalAroundNames(value,names){
 export function localizeWorldNames(state,value,locale){
  const source=String(value??""),id=String(locale||"");if(!source||!LOCALES.includes(id))return source;const t=tables(state),re=t?.names?.[id];if(!re)return source;
  const map=t.byLocale[id],quotes=[...source.matchAll(/「[^「」\n]*」|"[^"\n]*"/gu)].map(m=>[m.index,m.index+m[0].length]);
+ // Names already shown in this locale stay as they are: "潮銀商会" must not become "しお銀商会" on a second pass.
+ const done=t.shown[id]?[...source.matchAll(t.shown[id])].map(m=>[m.index,m.index+m[0].length]):[];
  // Text the player typed comes back quoted. Leave a name inside such a quote as typed, unless the whole quote is that name.
- return source.replace(re,(match,offset)=>{const end=offset+match.length,inside=quotes.find(([a,b])=>offset>a&&end<b);return inside&&!(offset===inside[0]+1&&end===inside[1]-1)?match:map.get(match)||match})
+ return source.replace(re,(match,offset)=>{const end=offset+match.length;if(done.some(([a,b])=>offset<b&&end>a&&!(a===offset&&b===end&&map.get(match)===match)))return match;const inside=quotes.find(([a,b])=>offset>a&&end<b);return inside&&!(offset===inside[0]+1&&end===inside[1]-1)?match:map.get(match)||match})
 }

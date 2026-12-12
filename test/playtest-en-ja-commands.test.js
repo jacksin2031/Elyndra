@@ -126,3 +126,25 @@ test("exploring deeper into an open ruin needs no AI",()=>{
  });
  withLocale("en",()=>assert.equal(fastLocalActionAssessment(world("dungeon"),"leave the ruins"),null));
 });
+
+test("journal and world event lines translate, with world names in the player's language",()=>{
+ const s=world("town");
+ const rows=[
+  ["本回合已確實成立的後果：疲勞 +3、耗時 10 分鐘、周遭警戒升高、開場異常持續逼近（2/4）",/Fatigue \+3, Time spent 10 min, Local alert rose/,/疲労 \+3、経過時間 10分/],
+  ["拉斯 因「推進目標：「替商會拉攏外地人」」移動到 潮銀港。",/moves to Tidesilver Harbor/,/潮銀港へ移動しました/],
+  ["拉斯 因「離開危險區域並確保基本安全」移動到 試煉鎮廣場。",/to get away from danger/,/危険な場所を離れて/],
+  ["瑪爾塔 在 試煉鎮廣場 繼續自己的「雜貨商人」生活。",/carries on with life as "General goods merchant" in Trial Town Square/,/暮らしを続けています/],
+  ["潮銀商會 維持現有勢力範圍，等待更合適的時機。",/^Tidesilver Guild holds its current ground/,/^潮銀商会は/],
+  ["鎮上的人開始談論「哥布林劫掠商隊」的徵兆。",/Goblins raid the caravans/,/ゴブリンの隊商襲撃/],
+  ["完成支線任務：初次跑腿，獲得 8 潮銀",/Side quest complete: First errand\. You receive 8 Tidesilver/,/サブクエスト達成：はじめてのお使い/],
+  ["摸清「試煉鎮廣場」的生存規則：確認道路、生活方式與至少一項能被親自驗證的當地規則。",/: /,/：/],
+  ["追查「入門法術書」背後的矛盾",/Beginner's spellbook/,/入門魔法書/],
+  ["十步外的樹影已經看不清。",/ten paces away/,/十歩先/],
+  ["這件物品目前沒有可以直接使用的效果。",/no effect you can use/,/直接使用できる効果/]
+ ];
+ for(const [line,en,ja] of rows)for(const [locale,re] of [["en",en],["ja",ja]]){
+  const shown=withLocale(locale,()=>translatedText(s,line,locale));
+  assert.match(shown,re,`${locale}: ${line} → ${shown}`);
+  assert.equal(hasLocaleLeak(shown,locale),false,`${locale} leaked: ${shown}`);
+ }
+});

@@ -81,6 +81,23 @@ const RULES=[
  R(/^在不預設對方立場的前提下，建立可持續的交流並理解其自身目標。$/u,"Without assuming where they stand, build a lasting exchange and understand their own goals.","相手の立場を決めつけずに、続けられる交流を築き、相手自身の目的を理解します。"),
  R(/^尋找另一條獨立證據，確認目前理解是否能解釋已知現象。$/u,"Find another independent piece of evidence and check whether your current understanding explains what is known.","別の独立した証拠を探し、今の理解で既知の現象を説明できるか確かめます。"),
  R(/^根據已確認的證據、關係與後果，決定你願意承擔甚麼代價。$/u,"Based on the evidence, relationships and consequences you have confirmed, decide what price you are willing to pay.","確認した証拠、関係、結果をもとに、どんな代償を引き受けるかを決めます。"),
+ // World and journal event lines (npc-engine.js, faction-engine.js, quest-engine.js, npc-quest-interaction.js, consequence-engine.js).
+ R(/^本回合已確實成立的後果：(.+?)。?$/u,m=>consequenceList(m[1],"en"),m=>consequenceList(m[1],"ja")),
+ R(/^(.+?) 在 (.+?) 繼續自己的「(.+?)」生活。$/u,'$1 carries on with life as "$3" in $2.',"$1は$2で「$3」としての暮らしを続けています。"),
+ R(/^(.+?) 因「(.+)」移動到 (.+?)。$/u,m=>`${m[1]} moves to ${m[3]} (${npcReason(m[2],"en")}).`,m=>`${m[1]}は${npcReason(m[2],"ja")}ため、${m[3]}へ移動しました。`),
+ R(/^(.+?) 暫時休息，恢復自己的體力。$/u,"$1 takes a short rest to recover.","$1はしばらく休み、体力を回復しています。"),
+ R(/^(.+?) 維持現有勢力範圍，等待更合適的時機。$/u,"$1 holds its current ground and waits for a better moment.","$1は今の勢力範囲を保ち、より良い機会を待っています。"),
+ R(/^鎮上的人開始談論「(.+?)」的徵兆。$/u,'People in town have started talking about signs of "$1".',"町の人々が「$1」の兆しについて噂し始めました。"),
+ R(/^玩家在當前場景主動嘗試與眼前的陌生人互動：「(.+)」$/u,'You reached out to the person in front of you: "$1"',"目の前の相手に自分から関わろうとしました：「$1」"),
+ R(/^你答應協助 (.+?)：(.+)$/u,"You agreed to help $1: $2","$1への協力を引き受けました：$2"),
+ R(/^(.+?) 向你提出支線：「(.+?)」——(.+)$/u,'$1 offers you a side quest: "$2" ($3)',"$1からサブクエスト「$2」を持ちかけられました（$3）"),
+ R(/^完成支線任務：(.+?)，獲得 (\d+) (.+)$/u,"Side quest complete: $1. You receive $2 $3.","サブクエスト達成：$1。$2 $3を獲得しました。"),
+ R(/^完成支線任務：(.+)$/u,"Side quest complete: $1","サブクエスト達成：$1"),
+ R(/^玩家完成了「(.+?)」。$/u,'The player completed "$1".',"プレイヤーが「$1」を達成しました。"),
+ R(/^開局事件已進入玩家可直接感知的場景。$/u,"The opening event is now part of the scene in front of you.","冒頭の出来事が、目の前の場面に現れました。"),
+ R(/^附近出現更多來源不明的活動痕跡，但你仍無法確認背後是誰。$/u,"More signs of unexplained activity turn up nearby, but you still cannot tell who is behind them.","近くで出所の分からない活動の痕跡が増えていますが、誰の仕業かはまだ確かめられません。"),
+ R(/^這件物品目前沒有可以直接使用的效果。$/u,"This item has no effect you can use directly right now.","このアイテムには現在、直接使用できる効果がありません。"),
+ R(/^你取得了關於「(.+?)」的可驗證歷史證據。$/u,'You obtain verifiable historical evidence about "$1".',"「$1」について、検証可能な歴史的証拠を手に入れました。"),
  // Combat round results (combat-engine.js, social-conflict-engine.js).
  R(/^你對 (.+?) 的攻擊取得效果。$/u,"Your attack on $1 lands.","$1への攻撃が決まりました。"),
  R(/^你的戰術動作改變了 (.+?) 的處境。$/u,"Your tactical move changes $1's position.","あなたの戦術的な動きが$1の状況を変えました。"),
@@ -187,6 +204,40 @@ const PREFIXES=[
  ["這個變化已經直接進入你的日常行動範圍：","This change has already entered the range of your daily actions: ","この変化は、すでにあなたの日常の行動範囲へ直接影響しています："],
  ["眼前已出現一項可以直接確認的改變：","A change you can confirm directly has appeared before you: ","目の前に直接確認できる変化が現れています："]
 ];
+// "本回合已確實成立的後果：疲勞 +3、耗時 10 分鐘、開場異常持續逼近（2/4）" — the same parts consequence-engine.js writes in each locale.
+const CONSEQUENCE_PARTS=[
+ [/^疲勞 ([+-]\d+)$/u,m=>`Fatigue ${m[1]}`,m=>`疲労 ${m[1]}`],
+ [/^傷勢 ([+-]\d+)$/u,m=>`Injury ${m[1]}`,m=>`負傷 ${m[1]}`],
+ [/^魔法負荷 ([+-]\d+)$/u,m=>`Magic strain ${m[1]}`,m=>`魔力負荷 ${m[1]}`],
+ [/^耗時 (\d+) 分鐘$/u,m=>`Time spent ${m[1]} min`,m=>`経過時間 ${m[1]}分`],
+ [/^周遭警戒升高$/u,()=>"Local alert rose",()=>"周囲の警戒が上昇"],
+ [/^開場異常已經惡化爆發$/u,()=>"The opening anomaly has erupted",()=>"冒頭の異変が悪化して噴出した"],
+ [/^開場異常被及時壓制$/u,()=>"The opening anomaly was contained in time",()=>"冒頭の異変を間に合ううちに抑え込んだ"],
+ [/^開場異常持續逼近（(\d+)\/(\d+)）$/u,m=>`The opening anomaly keeps closing in (${m[1]}/${m[2]})`,m=>`冒頭の異変が迫り続けている（${m[1]}/${m[2]}）`]
+];
+function consequenceList(body,locale){
+ const parts=body.split("、").map(part=>{const x=part.trim();for(const [re,en,ja] of CONSEQUENCE_PARTS){const m=x.match(re);if(m)return (locale==="en"?en:ja)(m)}return null});
+ if(parts.some(x=>x===null))return null;
+ return locale==="en"?`Consequences locked in this turn: ${parts.join(", ")}.`:`このターンで確定した結果：${parts.join("、")}。`
+}
+// Why an NPC moved: "先休息恢復體力" or "推進目標：「替商會拉攏外地人」".
+// The plans npc-cognition.js writes.
+const NPC_PLANS={
+ "先休息恢復體力":["to rest first","まず休んで体力を戻す"],
+ "先處理飢餓並尋找食物":["to find food first","まず空腹を満たす食べ物を探す"],
+ "處理目前最嚴重的身體狀態":["to deal with their worst injury","いちばん重い体の不調に対処する"],
+ "離開危險區域並確保基本安全":["to get away from danger","危険な場所を離れて身の安全を確保する"],
+ "履行尚未完成的承諾":["to keep an unfinished promise","まだ果たしていない約束を守る"],
+ "推進自己的長期目標":["to work toward a long-term goal","自分の長期的な目標を進める"],
+ "維持工作與日常生活":["to keep up with work and daily life","仕事と日々の暮らしを続ける"],
+ "維持自己的生活與安全":["to keep their life safe","自分の暮らしと安全を守る"]
+};
+function npcReason(reason,locale){
+ const goal=reason.match(/^推進目標：「(.+)」$/u);if(goal)return locale==="en"?`pursuing "${goal[1]}"`:`「${goal[1]}」を進める`;
+ const promise=reason.match(/^履行承諾：「(.+)」$/u);if(promise)return locale==="en"?`keeping a promise: "${promise[1]}"`:`「${promise[1]}」という約束を守る`;
+ const plan=NPC_PLANS[reason];if(plan)return locale==="en"?plan[0]:plan[1];
+ return locale==="en"?`"${reason}"`:`「${reason}」の`
+}
 const PLACEHOLDER_NAMES={"未知地點":{en:"an unknown place",ja:"不明な場所"},"未知地点":{en:"an unknown place",ja:"不明な場所"}};
 function fill(template,m,key){return template.replace(/\$(\d)/g,(_,i)=>{const v=m[Number(i)]??"";return PLACEHOLDER_NAMES[v]?.[key]??v})}
 function translateSentence(s,locale){
@@ -194,6 +245,8 @@ function translateSentence(s,locale){
  // A lazy capture must not swallow a following sentence: "A 收下了。" after "你把…送給了 A。" is its own sentence.
  for(const rule of RULES){const m=s.match(rule.re);if(m&&m.slice(1).some(g=>g&&/。[^」]/u.test(g)&&!/「[^」]*。/u.test(g)))continue;if(m)return typeof rule[key]==="function"?rule[key](m):fill(rule[key],m,key)}
  for(const p of PREFIXES){if(s.startsWith(p[0])){const rest=s.slice(p[0].length),inner=translateLine(rest,locale);return (locale==="en"?p[1]:p[2])+(inner??rest)}}
+ // A goal and its description joined by "：" ("摸清「X」的生存規則：確認道路…。") translate as two parts.
+ const colon=s.indexOf("：");if(colon>0&&!/「[^」]*$/u.test(s.slice(0,colon))){const head=translateSentence(s.slice(0,colon),locale),tail=head===null?null:translateLine(s.slice(colon+1),locale);if(head!==null&&tail!==null)return head+(locale==="en"?": ":"：")+tail}
  return null
 }
 function translateLine(line,locale){
