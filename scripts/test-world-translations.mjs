@@ -2,6 +2,16 @@
 // Stored in each .elyndra file so the game can enter any of the four locales without an AI translation call.
 export const OPENING_NARRATIVE="上一秒你還在熟悉的城市街頭，下一秒腳下卻是潮濕的石板。鹹腥海風灌進鼻腔，耳邊是聽不懂的叫賣聲；你本能地摸向口袋裡的手機，卻只摸到陌生的粗布。四周的人用打量外地人的眼光看著你。";
 export const TEST_WORLD_TRANSLATIONS=[
+ ["確認道路、生活方式與至少一項能被親自驗證的當地規則。","确认道路、生活方式与至少一项能被亲自验证的当地规则。","Confirm the roads, the way of life, and at least one local rule you can verify yourself.","道路・生活様式・自分で確かめられる現地のルールを少なくとも一つ確認する。"],
+ ["空氣裡浮著藍色光點","空气里浮着蓝色光点","Blue specks of light drift in the air","空気中に青い光の粒が漂っている"],
+ ["摸清「試煉鎮廣場」的生存規則","摸清「试炼镇广场」的生存规则","Learn the survival rules of Trial Town Square","「試練町の広場」の生存ルールを探る"],
+ ["摸清「霧林道」的生存規則","摸清「雾林道」的生存规则","Learn the survival rules of the Misty Woodland Path","「霧の林道」の生存ルールを探る"],
+ ["摸清「迴響遺跡」的生存規則","摸清「回响遗迹」的生存规则","Learn the survival rules of the Echo Ruins","「残響の遺跡」の生存ルールを探る"],
+ ["白霧吞沒遠處","白雾吞没远处","White fog swallows the distance","白い霧が遠くを呑み込んでいる"],
+ ["雷聲與暴雨","雷声与暴雨","Thunder and driving rain","雷鳴と暴風雨"],
+ ["潮銀","潮银","Tidesilver","しお銀"],
+ ["鹽券","盐券","Salt scrip","塩券"],
+ ["測試者","测试者","Tester","テスター"],
  ["火花術","火花术","Spark","火花の術"],
  ["治癒微光","治愈微光","Healing Glimmer","癒しの微光"],
  ["燈塔結界","灯塔结界","Lighthouse Ward","灯台の結界"],

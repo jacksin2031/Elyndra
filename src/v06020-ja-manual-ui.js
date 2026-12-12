@@ -21,6 +21,7 @@ const STRONG_ZH=/(?:這|这|們|们|為|为|與|与|從|从|讓|让|對|对|處|
 export function localizeV06020JapaneseVisibleText(value){
  const raw=String(value??"");if(!raw)return raw;
  const base=localizeV06015JapaneseVisibleText(raw),trimmed=base.trim(),exact=EXACT.get(trimmed);let text=exact?base.replace(trimmed,exact):base;
+ text=text.replace(/改往「(.+?)」尋找新線索/g,"「$1」へ向かい、新しい手掛かりを探す").replace(/先找出(.+?)最安全有效的進退路線/g,"$1で最も安全で有効な進退ルートを見つける");
  return text
   .replaceAll("目の當たり","目の当たり")
   .replaceAll("隠された狀態","隠された状態")
