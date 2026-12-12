@@ -2,15 +2,15 @@
 
 **Elyndra** 是一款以瀏覽器運行的 **AI × TRPG × World Discovery** 異世界 RPG。
 
-目前版本：**v0.61.9**（本機整合版；GitHub main／線上部署狀態另行核實）
+目前版本：**v0.61.9**（GitHub `main` 與線上版本相同，2026-12-12 部署通過）
 
-本機唯一開發入口：`F:\Elyndra`。啟動方式、存檔及歷史資料位置見 [本機使用與整合說明](docs/LOCAL_WORKSPACE.md)。
+本機開發入口：`F:\Elyndra`；雲端開發直接使用 GitHub repository。本機啟動方式、存檔及歷史資料位置見 [本機使用與整合說明](docs/LOCAL_WORKSPACE.md)。
 
 > 每一個世界，都有自己的真相。
 >
 > **AI proposes. Game Engine decides. Database remembers.**
 
-線上版本：<https://a24dc523.github.io/Elyndra/>
+線上版本：<https://jacksin2031.github.io/Elyndra/>
 
 ## 核心特色
 
@@ -90,14 +90,15 @@ python -m http.server 4173 --bind 127.0.0.1
 
 然後開啟：<http://127.0.0.1:4173/>。
 
-如要在其他位置重新取得本次 v0.61.9 程式基準，可 clone 既有功能分支；私人保存區不在 GitHub：
+在其他位置取得程式：
 
 ```bash
-git clone --branch feature/webgpu-browser-decision-engine https://github.com/A24DC523/Elyndra.git
-git -C Elyndra switch --detach b0e747b9577ce0cd55a57862c10e4036fc4ab391
+git clone https://github.com/jacksin2031/Elyndra.git
+cd Elyndra
+python -m http.server 4173 --bind 127.0.0.1
 ```
 
-本次核對的分支 commit 是 `b0e747b9577ce0cd55a57862c10e4036fc4ab391`；GitHub 預設 `main` 仍是 v0.61.7。
+私人保存區（`.local-data/`）只在本機，不在 GitHub。
 
 由於專案使用 ES Modules、Service Worker 與 IndexedDB，請不要直接用 `file://` 開啟 `index.html`。
 
