@@ -16,3 +16,6 @@ coverage/
 .creator-redesign-baseline.log
 .failure-context.txt
 Elyndra-autotest-debug-*.json
+
+# Private local archive (recovered sources, saves, browser evidence) — never commit or deploy
+.local-data/
