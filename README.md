@@ -2,7 +2,7 @@
 
 **Elyndra** 是一款以瀏覽器運行的 **AI × TRPG × World Discovery** 異世界 RPG。
 
-目前版本：**v0.61.9**（GitHub `main` 與線上版本相同，2026-12-12 部署通過）
+目前版本：**v0.61.10**（GitHub `main` 與線上版本相同，2026-12-12 部署通過）
 
 本機開發入口：`F:\Elyndra`；雲端開發直接使用 GitHub repository。本機啟動方式、存檔及歷史資料位置見 [本機使用與整合說明](docs/LOCAL_WORKSPACE.md)。
 
