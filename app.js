@@ -7,7 +7,7 @@ import {initCreatorConsole,setCreatorConsoleStep,syncCreatorConsolePreview} from
 import {initWorldStyleLibrary} from "./src/world-style-library.js?v=61002";
 import {initWorldAmbience} from "./src/world-ambience.js?v=61002";
 import {SUPPORTED_LOCALES,loadLocale,saveLocale,normalizeLocale,uiText,uiFormat,applyDocumentLocale,ensureWorldLocale,translatedText,sessionTranslatedText,hasLocaleLeak,missingVisibleTranslations,applyTranslationBundle,applyWorldLocaleToDocument,applySessionTranslationBundle,applySessionLocaleToDocument,documentTranslationCandidates} from "./src/locale-runtime.js?v=60010";
-import {localizedStaticText} from "./src/v0594-static-i18n.js?v=59010";
+import {localizedStaticText} from "./src/v0594-static-i18n.js?v=61009";
 import {localizeEngineActionLabel} from "./src/action-label-templates.js?v=61009";
 import {rollGradeText,rollSkillText,skillKindText} from "./src/roll-text.js?v=61009";
 import {loadAISettings,saveAISettings,selectAIProvider,clearAISettings,testDirectAI,setDirectAIRuntimeControl,clearDirectAIRuntimeControl,providerRateLimitSnapshot,PROVIDERS} from "./src/ai-settings.js?v=60010";

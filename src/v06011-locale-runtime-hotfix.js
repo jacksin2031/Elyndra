@@ -1,6 +1,7 @@
 import * as base from "./locale-runtime.js?v=60010&base=1";
 import { translateEngineSentences } from "./engine-sentences.js?v=61009";
 import { localizeWorldNames } from "./world-name-aliases.js?v=61009";
+import { toSimplifiedChinese } from "./v0594-static-i18n.js?v=61009";
 export * from "./locale-runtime.js?v=60010&base=1";
 
 const JA_EXACT=new Map([
@@ -83,7 +84,7 @@ function jaDynamic(text){
 }
 
 export function safePlayerVisibleText(value,locale=base.loadLocale()){
- const id=base.normalizeLocale(locale),text=String(value??"");if(id==="en"&&/[\u4e00-\u9fff]/u.test(text))return translateEngineSentences(text,"en")??text;if(id!=="ja"||!text)return text;
+ const id=base.normalizeLocale(locale),text=String(value??"");if(id==="zh-Hans")return /[\u4e00-\u9fff]/u.test(text)?toSimplifiedChinese(text):text;if(id==="en"&&/[\u4e00-\u9fff]/u.test(text))return translateEngineSentences(text,"en")??text;if(id!=="ja"||!text)return text;
  const exact=JA_EXACT.get(text);if(exact)return exact;
  // Engine sentences are written in Chinese with kanji the leak check can miss (e.g. "現在是第 1 天 11:07。"), so try them first.
  if(/[\u4e00-\u9fff]/u.test(text)){const known=translateEngineSentences(text,"ja");if(known!==null&&!jaLeak(known))return known}

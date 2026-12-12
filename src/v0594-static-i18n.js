@@ -172,5 +172,13 @@ HANS_FULL_S="𫝈㑔㑇㐹𠉂𪠟刾𪟎𪠵𠵾𪡛𠰱𪢌𫬐㘎𫝦㚯㛣�
 const HANS_FULL_MAP=(()=>{const map=new Map(),t=Array.from(HANS_FULL_T),s=Array.from(HANS_FULL_S);t.forEach((ch,i)=>map.set(ch,s[i]));for(const [k,v] of Object.entries(HANS_CHAR_MAP))map.set(k,v);return map})();
 function toHans(value){return Array.from(String(value??'')).map(ch=>HANS_FULL_MAP.get(ch)||ch).join('')}
 export function toSimplifiedChinese(value){return toHans(value)}
+// Simplified→Traditional for text the player types in Simplified Chinese, so it reaches the
+// Traditional-Chinese engine rules. A Simplified character shared by several Traditional ones
+// takes the usual one; characters that are also ordinary Traditional characters stay as typed.
+const HANT_PREFER=Object.freeze({并:'並',个:'個',伪:'偽',尽:'盡',净:'淨',别:'別',汇:'匯',历:'歷',参:'參',启:'啟',叹:'嘆',尝:'嘗',恶:'惡',当:'當',苏:'蘇',团:'團',采:'採',坛:'壇',墙:'牆',奖:'獎',宁:'寧',岁:'歲',荫:'蔭',弥:'彌',录:'錄',复:'復',凄:'淒',摆:'擺',术:'術',壳:'殼',毁:'毀',冲:'衝',湿:'濕',卤:'滷',为:'為',炼:'煉',烟:'煙',获:'獲',产:'產',画:'畫',发:'發',荡:'蕩',众:'眾',竖:'豎',签:'簽',绝:'絕',绣:'繡',绿:'綠',线:'線',纤:'纖',骂:'罵',脏:'髒',馆:'館',艳:'豔',药:'藥',里:'裡',证:'證',说:'說',谣:'謠',赞:'讚',迹:'跡',针:'針',钥:'鑰',钩:'鉤',钟:'鐘',钻:'鑽',锐:'銳',锈:'鏽',锤:'錘',镰:'鐮',镇:'鎮',鉴:'鑑',闲:'閒',阅:'閱',鸡:'雞',须:'須',颜:'顏',饥:'飢',么:'麼'});
+const HANT_KEEP=new Set(Array.from('干系征御谷吁才制志回周丑板只松咸出台面曲胡蒙泛升雕向修克冬凌刮即卷吃合吊同困家局峰巨弦扣折挨捆搜教旗既暗杯查核欲污沾溯玩真矩私秘糊累群致表逾'));
+let HANT_MAP=null;
+function hantMap(){if(HANT_MAP)return HANT_MAP;const map=new Map();for(const [t,s] of HANS_FULL_MAP){if(t===s||Array.from(s).length!==1||HANT_KEEP.has(s))continue;if(!map.has(s))map.set(s,t)}for(const [s,t] of Object.entries(HANT_PREFER))map.set(s,t);HANT_MAP=map;return map}
+export function toTraditionalChinese(value){const map=hantMap();return Array.from(String(value??'')).map(ch=>map.get(ch)||ch).join('')}
 export const WORLD_TAG_CANONICAL=Object.freeze(Object.keys(ROWS));
 export function localizedStaticText(value,locale='zh-Hant'){const raw=String(value??'');if(locale==='zh-Hant')return raw;if(locale==='zh-Hans')return toHans(raw);const row=ROWS[raw];return row?.[locale]||raw}

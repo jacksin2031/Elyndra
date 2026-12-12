@@ -5,6 +5,8 @@
 // the two so that typed English/Japanese/Simplified names reach the engine, and engine
 // sentences show the names in the player's language.
 
+import {toSimplifiedChinese,toTraditionalChinese} from "./v0594-static-i18n.js?v=61009";
+
 const LOCALES=["en","ja","zh-Hans"];
 const LATIN=/^[\x20-\x7e]+$/;
 const CACHE=new WeakMap();
@@ -52,22 +54,34 @@ function tables(state){
    if(LATIN.test(shown)&&/[a-z]{3}s$/i.test(shown)){const single=key.replace(/s$/,"");if(!aliases.has(single))aliases.set(single,name)}
   }
  }
+ // A name typed in Simplified Chinese ("干粮") is the canonical Traditional name ("乾糧").
+ for(const name of names){const hans=toSimplifiedChinese(name);if(hans!==name&&!aliases.has(hans))aliases.set(hans,name)}
  const pattern=rows=>rows.length?new RegExp(rows.sort((a,b)=>b.length-a.length).map(escape).join("|"),"gu"):null;
  const aliasKeys=[...aliases.keys()],latinKeys=aliasKeys.filter(x=>LATIN.test(x)),otherKeys=aliasKeys.filter(x=>!LATIN.test(x));
  const row={sig,byLocale,aliases,
   latinAlias:latinKeys.length?new RegExp(`(?<![A-Za-z])(?:${latinKeys.sort((a,b)=>b.length-a.length).map(escape).join("|")})(?:e?s)?(?![A-Za-z])`,"giu"):null,
   otherAlias:pattern(otherKeys),
+  canonical:pattern([...names]),
   names:Object.fromEntries(LOCALES.map(id=>[id,byLocale[id].size?pattern([...names]):null]))};
  CACHE.set(state,row);return row
 }
 
 // Typed text → canonical names, so "buy a healing potion" reaches the engine as "buy a 治療藥水".
 export function canonicalizeWorldNames(state,value){
- const source=String(value??"");if(!source.trim())return source;const t=tables(state);if(!t||!t.aliases.size)return source;
+ const source=String(value??"");if(!source.trim())return source;const t=tables(state);
  let out=source;
- if(t.latinAlias)out=out.replace(t.latinAlias,match=>{const lower=match.toLowerCase();return t.aliases.get(lower)||t.aliases.get(lower.replace(/e?s$/,""))||t.aliases.get(lower.replace(/s$/,""))||match});
- if(t.otherAlias)out=out.replace(t.otherAlias,match=>t.aliases.get(match)||match);
+ if(t?.latinAlias)out=out.replace(t.latinAlias,match=>{const lower=match.toLowerCase();return t.aliases.get(lower)||t.aliases.get(lower.replace(/e?s$/,""))||t.aliases.get(lower.replace(/s$/,""))||match});
+ if(t?.otherAlias)out=out.replace(t.otherAlias,match=>t.aliases.get(match)||match);
+ // The engine's rules read Traditional Chinese, so Simplified typing is converted around the names.
+ if(globalThis.ELYNDRA_LOCALE==="zh-Hans")out=traditionalAroundNames(out,t?.canonical);
  return out
+}
+
+function traditionalAroundNames(value,names){
+ if(!names)return toTraditionalChinese(value);
+ let out="",last=0;names.lastIndex=0;
+ for(const m of value.matchAll(names)){out+=toTraditionalChinese(value.slice(last,m.index))+m[0];last=m.index+m[0].length}
+ return out+toTraditionalChinese(value.slice(last))
 }
 
 // Canonical names inside engine text → the names shown in the player's language.

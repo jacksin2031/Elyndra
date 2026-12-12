@@ -67,6 +67,7 @@ const ZONE_ZH={ENGAGED:"近身",NEAR:"近距離",FAR:"遠距離"};
 function typedCombatKind(state,raw){const q=String(raw||"");if(/撤退|逃離|逃跑|脫離|retreat|escape|flee/i.test(q))return null;if(/(?:喊|叫|勸|劝|要求|命令|逼).{0,8}(?:投降|放下武器|停手|住手|離開|离开)|投降吧|勸降|劝降|喊話|喊话|交涉|談判|谈判|surrender|yield|stand down|drop your weapons|negotiate|parley|降伏|武器を捨て|投降しろ|交渉/i.test(q))return "SOCIAL";if(isCastRequest(state,q)||/唱え|詠唱|魔法/u.test(q)&&!/攻撃|防御/u.test(q))return "CAST";if(/丟|扔|擲|掷|投擲|投掷|砸|拋|抛|throw|hurl|toss|pelt/i.test(q)&&/石|岩|磚|砖|瓶|刀|矛|東西|东西|rock|stone|brick|bottle|knife|spear/i.test(q))return "ATTACK";return null}
 // Plain typed lines in English or Japanese that name a basic move ("防御する", "ゴブリンを攻撃する", "回復薬を飲む").
 function typedCombatPreset(state,raw){const q=String(raw||"");
+ if(/撤退|撤離|撤离|逃離|逃跑|逃走|脫離|脱离|退却|逃げ/u.test(q)&&!/攻擊|攻撃|攻击/u.test(q))return "retreat";
  if(/防御|守りを固め|身構え|ガード|\b(?:guard|block|parry|brace)\b/iu.test(q))return "defend";
  const item=(state.inventory||[]).some(x=>x?.name&&q.includes(x.name));if(item&&/飲む|飲み|食べ|使う|使用|喝|吃|服用|\b(?:drink|eat|use|quaff|apply)\b/iu.test(q))return "item";
  if(/攻撃|斬り|斬る|切りつけ|殴|突き刺|叩き|\b(?:attack|strike|hit|slash|stab)\b/iu.test(q))return "attack";
