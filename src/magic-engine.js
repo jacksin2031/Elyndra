@@ -49,7 +49,7 @@ export function magicReasonText(reason){return MAGIC_REASON_TEXT[String(reason||
 export const CAST_VERB=/魔法|施法|施放|施展|詠唱|咏唱|唸咒|念咒|術式|咒文|咒語|spell|cast|magic/i;
 export function requestedSpellName(label){const q=String(label||"");let m=q.match(/[「『]([^」』]{1,16})[」』]/u);if(m)return m[1];m=q.match(/(?:施放|施展|詠唱|咏唱|使用|施)(?:了)?\s*([^\s，。,!！?？「」對对向朝]{2,12}?)(?=$|[\s，。,!！?？]|對|对|向|朝|攻擊|攻击)/u);if(m&&!/^(?:魔法|法術|法术|咒語|一下|一個|一个)$/.test(m[1]))return m[1];m=q.match(/\bcast(?:s|ing)?\s+([a-z][a-z' -]{1,30}?)(?:\s+(?:on|at)\b|[.!?]|$)/i);return m?m[1].trim():""}
 export function knownSpellNamed(state,label){ensureMagicRuntime(state);const q=String(label||"");return [...state.player.magic.knownSpells].sort((a,b)=>String(b.name).length-String(a.name).length).find(x=>x.name&&q.includes(x.name))||null}
-export function isCastRequest(state,label){const q=String(label||"");return CAST_VERB.test(q)||Boolean(knownSpellNamed(state,q)&&/使用|用|放|施|cast|use/i.test(q))}
+export function isCastRequest(state,label){const q=String(label||"");return CAST_VERB.test(q)||Boolean(knownSpellNamed(state,q)&&/使用|用|放|施|cast|use|使う|唱え|発動/i.test(q))}
 // Plain-language reason a cast could not happen, never a raw code.
 export function unlearnedSpellText(state,label){ensureMagicRuntime(state);const name=requestedSpellName(label),known=state.player.magic.knownSpells.map(x=>x.name).filter(Boolean);return (name?`你還沒有學會「${name}」。`:"你還沒有學會這個法術。")+(known.length?`目前會的法術：${known.join("、")}。`:"你目前還沒有學會任何法術。")}
 export function resolveMagicAction(state,label,roll){

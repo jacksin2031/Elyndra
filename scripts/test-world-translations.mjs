@@ -107,6 +107,8 @@ export const TEST_WORLD_TRANSLATIONS=[
  ["遺跡的回音","遗迹的回音","Echoes of the Ruins","遺跡の残響"],
  ["替歐倫隊長調查迴響遺跡，找到封印鬆動的證據並回報","替欧伦队长调查回响遗迹，找到封印松动的证据并回报","Investigate the Echo Ruins for Captain Oren, find evidence that the seal is loosening, and report back","オーレン隊長の代わりに残響の遺跡を調べ、封印が緩んでいる証拠を見つけて報告する"],
  ["迴響遺跡封印","回响遗迹封印","Echo Ruins Seal","残響の遺跡の封印"],
+ ["生鏽小刀","生锈小刀","Rusty knife","錆びた小刀"],
+ ["骨製法杖","骨制法杖","Bone staff","骨の杖"],
  ["與「迴響遺跡封印」相關的殘留證據","与「回响遗迹封印」相关的残留证据","Remaining evidence tied to the Echo Ruins Seal","「残響の遺跡の封印」に関わる残された証拠"]
 ];
 export const TEST_WORLD_LOCALES=["zh-Hans","en","ja"];

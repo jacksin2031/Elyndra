@@ -28,13 +28,14 @@ export function worldCanonicalNames(state){
  for(const spell of list(state?.player?.magic?.knownSpells))add(spell?.name);
  for(const site of list(world.dungeons?.sites))for(const room of list(site?.rooms)){const full=text(room?.name);add(full);add(full.split(" · ").pop())}
  for(const enemy of list(state?.combat?.enemies))add(enemy?.name);
+ for(const fighter of list(state?.combat?.combatants)){add(fighter?.name);add(fighter?.loot)}
  add(state?.quests?.main?.title);
  return [...names]
 }
 
 function signature(state){
  const t=state?.localization?.translations||{};
- return [list(state?.world?.registry?.npcs).length,list(state?.world?.registry?.locations).length,list(state?.world?.registry?.sideQuests).length,list(state?.inventory).length,list(state?.player?.magic?.knownSpells).length,list(state?.combat?.enemies).length,...LOCALES.map(id=>Object.keys(t[id]||{}).length)].join(",")
+ return [list(state?.world?.registry?.npcs).length,list(state?.world?.registry?.locations).length,list(state?.world?.registry?.sideQuests).length,list(state?.inventory).length,list(state?.player?.magic?.knownSpells).length,list(state?.combat?.enemies).length,list(state?.combat?.combatants).length,...LOCALES.map(id=>Object.keys(t[id]||{}).length)].join(",")
 }
 
 function tables(state){

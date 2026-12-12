@@ -5,7 +5,7 @@
  "state": {
   "formatVersion": 12,
   "world": {
-   "id": "9eef3548-ddb0-450d-8548-25b283f3ff48",
+   "id": "ca34f114-7a95-4e7b-87db-7bf55e05d9de",
    "name": "試煉之境",
    "seed": {
     "playerName": "測試者",
@@ -1175,16 +1175,16 @@
    },
    "weather": {
     "version": 1,
-    "currentId": "WTH-STORM",
+    "currentId": "WTH-CLEAR",
     "startedMinute": 0,
-    "nextChangeMinute": 97,
-    "locationKey": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
+    "nextChangeMinute": 267,
+    "locationKey": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
     "sequence": 1,
     "history": [
      {
-      "weatherId": "WTH-STORM",
+      "weatherId": "WTH-CLEAR",
       "minute": 0,
-      "locationKey": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725"
+      "locationKey": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42"
      }
     ],
     "legacyNeutral": false
@@ -1217,9 +1217,9 @@
      "mixed",
      "barter"
     ],
-    "reconciledAt": 1797043271459
+    "reconciledAt": 1797043894729
    },
-   "createdAt": 1797043271398,
+   "createdAt": 1797043894669,
    "version": 5,
    "constitution": [
     {
@@ -1330,28 +1330,28 @@
       "canonical": true
      },
      {
-      "id": "AI-F-1797043271411-0",
+      "id": "AI-F-1797043894683-0",
       "type": "ai_candidate",
       "visibility": "public",
       "text": "試煉鎮由灰燼守望管理",
       "canonical": true
      },
      {
-      "id": "AI-F-1797043271411-1",
+      "id": "AI-F-1797043894683-1",
       "type": "ai_candidate",
       "visibility": "public",
       "text": "迴響遺跡禁止平民進入",
       "canonical": true
      },
      {
-      "id": "AI-F-1797043271411-2",
+      "id": "AI-F-1797043894683-2",
       "type": "ai_candidate",
       "visibility": "public",
       "text": "潮銀是沿海通用貨幣",
       "canonical": true
      },
      {
-      "id": "AI-F-1797043271411-3",
+      "id": "AI-F-1797043894683-3",
       "type": "ai_candidate",
       "visibility": "hidden",
       "text": "燈塔其實是封住迴響的封印網",
@@ -1386,7 +1386,7 @@
     },
     "flags": {},
     "region": "潮聲海岸",
-    "locationId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
+    "locationId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
     "crisis": {
      "stage": "DORMANT",
      "pressure": 0,
@@ -1399,7 +1399,7 @@
    "registry": {
     "locations": [
      {
-      "id": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
+      "id": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
       "name": "試煉鎮廣場",
       "type": "城鎮",
       "region": "潮聲海岸",
@@ -1473,59 +1473,59 @@
        "version": 1,
        "goods": [
         {
-         "id": "GOOD-179023974",
+         "id": "GOOD-652680251",
          "name": "鹽",
-         "basePrice": 2,
+         "basePrice": 3,
+         "stock": 8
+        },
+        {
+         "id": "GOOD-160563557",
+         "name": "魔晶粉",
+         "basePrice": 18,
+         "stock": 4
+        },
+        {
+         "id": "GOOD-147531366",
+         "name": "月光草",
+         "basePrice": 3,
          "stock": 3
         },
         {
-         "id": "GOOD-243414736",
-         "name": "魔晶粉",
-         "basePrice": 13,
-         "stock": 9
-        },
-        {
-         "id": "GOOD-230382545",
-         "name": "月光草",
-         "basePrice": 2,
-         "stock": 8
-        },
-        {
-         "id": "GOOD-1395466355",
+         "id": "GOOD-331114392",
          "name": "治療藥水",
-         "basePrice": 20,
-         "stock": 6
+         "basePrice": 15,
+         "stock": 5
         },
         {
-         "id": "GOOD-1254490999",
+         "id": "GOOD-1242033598",
          "name": "短劍",
-         "basePrice": 7,
-         "stock": 6
+         "basePrice": 17,
+         "stock": 3
         },
         {
-         "id": "GOOD-1254173024",
+         "id": "GOOD-1242351573",
          "name": "乾糧",
-         "basePrice": 5,
-         "stock": 5
+         "basePrice": 19,
+         "stock": 10
         },
         {
-         "id": "GOOD-1254453805",
+         "id": "GOOD-1242070792",
          "name": "烤魚",
-         "basePrice": 10,
-         "stock": 8
+         "basePrice": 18,
+         "stock": 5
         },
         {
-         "id": "GOOD-232378164",
+         "id": "GOOD-149526985",
          "name": "海藻湯",
-         "basePrice": 10,
-         "stock": 5
+         "basePrice": 18,
+         "stock": 8
         }
        ],
        "lastMinute": 0
       }
      },
      {
-      "id": "LOC-37e585b8-8d19-460a-bc6e-5ce27919913b",
+      "id": "LOC-e1eed815-7d7a-47ad-8407-325813c4f2fb",
       "name": "迴響遺跡",
       "type": "遺跡",
       "region": "潮聲海岸",
@@ -1577,7 +1577,7 @@
       "encountered": false
      },
      {
-      "id": "LOC-98150946-a6ce-43e2-9584-aa50ca86243c",
+      "id": "LOC-0beabc2d-13b7-415a-ab25-7b6057880482",
       "name": "霧林道",
       "type": "森林",
       "region": "潮聲海岸",
@@ -1629,7 +1629,7 @@
       "encountered": false
      },
      {
-      "id": "LOC-7c1cc346-c6ac-47b1-baa2-926377e8ae45",
+      "id": "LOC-a5e7120d-74c1-4cb8-8013-e03041861d3a",
       "name": "潮銀港",
       "type": "港口",
       "region": "潮聲海岸",
@@ -1697,7 +1697,7 @@
     ],
     "npcs": [
      {
-      "id": "NPC-545a5a1c-bc4f-40ad-b00d-8ccba4d78ff5",
+      "id": "NPC-06183abb-d1ac-42b3-bd2a-933c8ef668ff",
       "name": "瑪爾塔",
       "role": "雜貨商人",
       "description": "精明的雜貨店老闆，什麼都賣，也什麼都想買。",
@@ -1705,7 +1705,7 @@
       "goal": "在鹽價暴漲前囤貨",
       "agency": {
        "want": "在鹽價暴漲前囤貨",
-       "fear": "害怕失去目前僅有的安全生活",
+       "fear": "害怕被迫在承諾與自身利益之間二選一",
        "secret": "",
        "boundary": "",
        "currentPlan": "先處理自己的日常責任與近期目標",
@@ -1713,28 +1713,28 @@
       },
       "behaviorProfile": {
        "mannerisms": [
-        "說到不願觸碰的話題時會短暫移開視線"
+        "緊張時會下意識整理袖口或衣角"
        ],
        "speechPatterns": [
-        "面對陌生人時避免誇張承諾，傾向留下退路",
+        "談到自己在意的人或地方時，句子會明顯變短",
         "說話方式會持續反映這項性格：精打細算但守信"
        ],
        "habits": [
-        "休息前會回想當天仍未處理完的事情"
+        "對熟悉環境的小變化特別敏感"
        ],
        "values": [
         "重視可靠資訊與可兌現的交換"
        ],
        "fears": [
-        "害怕失去目前僅有的安全生活"
+        "害怕被迫在承諾與自身利益之間二選一"
        ],
        "contradictions": [
-        "希望事情保持可控，卻又會被強烈好奇心推著冒險"
+        "重視承諾，但面對現實風險時會先保護自己的生活圈"
        ],
        "promises": [],
        "grudges": []
       },
-      "locationId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
+      "locationId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
       "factionId": null,
       "historyRefs": [],
       "knowledgeScope": [],
@@ -1767,12 +1767,12 @@
       },
       "memories": [
        {
-        "id": "MEM-1dd43ad5-c3df-4762-a0fa-9bb36e533cbd",
+        "id": "MEM-6c699687-ef55-4d65-95b6-ea2507ecdfdb",
         "type": "quest_completed",
         "summary": "玩家完成了「初次跑腿」。",
         "subject": "",
         "entityRefs": [
-         "SQ-ed9f2d73-4c75-4380-9edb-0e53ed963775"
+         "SQ-8936987a-3ed8-4190-baf2-9449917d58ee"
         ],
         "emotionalTag": "",
         "source": "QUEST",
@@ -1783,12 +1783,12 @@
         "mode": ""
        },
        {
-        "id": "MEM-5deb2e3b-7f79-4e99-8a17-4b1cf9434311",
+        "id": "MEM-10af38ab-51a4-481e-bea3-2d0bca871d51",
         "type": "quest_offered",
         "summary": "瑪爾塔 向你提出支線：「鹽路護衛」——護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
         "subject": "",
         "entityRefs": [
-         "SQ-d738ec80-25c7-47c5-bea0-f59b7d9590c7"
+         "SQ-cfd343f0-c956-4d63-bf1e-d1204fd4a7b0"
         ],
         "emotionalTag": "",
         "source": "QUEST",
@@ -1799,7 +1799,7 @@
         "mode": ""
        },
        {
-        "id": "MEM-9c4965ed-301f-41aa-884a-68957d3a48ec",
+        "id": "MEM-757c5949-e472-4dae-804a-f4ffe7df5c08",
         "type": "relationship_change",
         "summary": "玩家完成了「初次跑腿」。",
         "subject": "",
@@ -1823,7 +1823,7 @@
        "memory": {
         "recent": [
          {
-          "id": "MEM-9c4965ed-301f-41aa-884a-68957d3a48ec",
+          "id": "MEM-757c5949-e472-4dae-804a-f4ffe7df5c08",
           "type": "RELATIONSHIP_CHANGE",
           "summary": "玩家完成了「初次跑腿」。",
           "subject": "",
@@ -1839,12 +1839,12 @@
           "mode": ""
          },
          {
-          "id": "MEM-1dd43ad5-c3df-4762-a0fa-9bb36e533cbd",
+          "id": "MEM-6c699687-ef55-4d65-95b6-ea2507ecdfdb",
           "type": "QUEST_COMPLETED",
           "summary": "玩家完成了「初次跑腿」。",
           "subject": "",
           "entityRefs": [
-           "SQ-ed9f2d73-4c75-4380-9edb-0e53ed963775"
+           "SQ-8936987a-3ed8-4190-baf2-9449917d58ee"
           ],
           "emotionalTag": "",
           "source": "QUEST",
@@ -1855,12 +1855,12 @@
           "mode": ""
          },
          {
-          "id": "MEM-5deb2e3b-7f79-4e99-8a17-4b1cf9434311",
+          "id": "MEM-10af38ab-51a4-481e-bea3-2d0bca871d51",
           "type": "QUEST_OFFERED",
           "summary": "瑪爾塔 向你提出支線：「鹽路護衛」——護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
           "subject": "",
           "entityRefs": [
-           "SQ-d738ec80-25c7-47c5-bea0-f59b7d9590c7"
+           "SQ-cfd343f0-c956-4d63-bf1e-d1204fd4a7b0"
           ],
           "emotionalTag": "",
           "source": "QUEST",
@@ -1873,12 +1873,12 @@
         ],
         "longTerm": [
          {
-          "id": "MEM-1dd43ad5-c3df-4762-a0fa-9bb36e533cbd",
+          "id": "MEM-6c699687-ef55-4d65-95b6-ea2507ecdfdb",
           "type": "QUEST_COMPLETED",
           "summary": "玩家完成了「初次跑腿」。",
           "subject": "",
           "entityRefs": [
-           "SQ-ed9f2d73-4c75-4380-9edb-0e53ed963775"
+           "SQ-8936987a-3ed8-4190-baf2-9449917d58ee"
           ],
           "emotionalTag": "",
           "source": "QUEST",
@@ -1889,12 +1889,12 @@
           "mode": ""
          },
          {
-          "id": "MEM-5deb2e3b-7f79-4e99-8a17-4b1cf9434311",
+          "id": "MEM-10af38ab-51a4-481e-bea3-2d0bca871d51",
           "type": "QUEST_OFFERED",
           "summary": "瑪爾塔 向你提出支線：「鹽路護衛」——護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
           "subject": "",
           "entityRefs": [
-           "SQ-d738ec80-25c7-47c5-bea0-f59b7d9590c7"
+           "SQ-cfd343f0-c956-4d63-bf1e-d1204fd4a7b0"
           ],
           "emotionalTag": "",
           "source": "QUEST",
@@ -1936,7 +1936,7 @@
        "hunger": 20,
        "occupation": "雜貨商人",
        "schedulePhase": "ACTIVE",
-       "homeLocationId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
+       "homeLocationId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
        "lastMoveMinute": 0,
        "lastWorkMinute": 0,
        "needs": [],
@@ -1951,7 +1951,7 @@
       }
      },
      {
-      "id": "NPC-50283513-6118-4ce1-84ad-05c35670b127",
+      "id": "NPC-018572e3-a153-4377-9781-6419fd0cf5bc",
       "name": "歐倫",
       "role": "灰燼守望隊長",
       "description": "臉上有燒傷疤痕的隊長，正為遺跡的異狀煩惱。",
@@ -1967,14 +1967,14 @@
       },
       "behaviorProfile": {
        "mannerisms": [
-        "說到不願觸碰的話題時會短暫移開視線"
+        "遇到意外時習慣先壓低聲音再靠近確認"
        ],
        "speechPatterns": [
-        "面對陌生人時避免誇張承諾，傾向留下退路",
+        "願意幫忙時通常不會直接說熱心話，而是先提出具體做法",
         "說話方式會持續反映這項性格：嚴肅、重承諾"
        ],
        "habits": [
-        "休息前會回想當天仍未處理完的事情"
+        "到陌生地方後會先記住出口與人流方向"
        ],
        "values": [
         "保護自己認定需要照顧的人"
@@ -1988,8 +1988,8 @@
        "promises": [],
        "grudges": []
       },
-      "locationId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
-      "factionId": "FAC-77cc226d-2851-4125-b841-42dfd9689832",
+      "locationId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
+      "factionId": "FAC-677b21cc-8c9c-4056-9c08-a78ed2255722",
       "historyRefs": [],
       "knowledgeScope": [],
       "known": true,
@@ -2030,7 +2030,7 @@
        "hunger": 20,
        "occupation": "灰燼守望隊長",
        "schedulePhase": "ACTIVE",
-       "homeLocationId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
+       "homeLocationId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
        "lastMoveMinute": 0,
        "lastWorkMinute": 0,
        "needs": [],
@@ -2074,7 +2074,7 @@
       }
      },
      {
-      "id": "NPC-a67f09af-a77f-4fc7-aa0b-3c2c01584c1b",
+      "id": "NPC-b8fa28df-8cb9-4c4d-8b0d-8c4a893cd7d3",
       "name": "莉瑟",
       "role": "魔法學者",
       "description": "研究燈塔符文的年輕學者，願意教外地人基礎法術。",
@@ -2082,7 +2082,7 @@
       "goal": "解讀迴響遺跡的符文",
       "agency": {
        "want": "解讀迴響遺跡的符文",
-       "fear": "害怕因自己的判斷讓身邊的人承受代價",
+       "fear": "害怕失去目前僅有的安全生活",
        "secret": "",
        "boundary": "",
        "currentPlan": "先處理自己的日常責任與近期目標",
@@ -2090,28 +2090,28 @@
       },
       "behaviorProfile": {
        "mannerisms": [
-        "不安時會反覆摸索手邊最熟悉的物件"
+        "遇到意外時習慣先壓低聲音再靠近確認"
        ],
        "speechPatterns": [
-        "很少直接說「不知道」，通常會先說自己能確認到哪一步",
+        "願意幫忙時通常不會直接說熱心話，而是先提出具體做法",
         "說話方式會持續反映這項性格：好奇、話多"
        ],
        "habits": [
-        "習慣把重要事情留到人少時才說"
+        "到陌生地方後會先記住出口與人流方向"
        ],
        "values": [
         "重視可靠資訊與可兌現的交換"
        ],
        "fears": [
-        "害怕因自己的判斷讓身邊的人承受代價"
+        "害怕失去目前僅有的安全生活"
        ],
        "contradictions": [
-        "討厭別人說謊，自己卻會為了保護重要的人隱瞞真相"
+        "希望事情保持可控，卻又會被強烈好奇心推著冒險"
        ],
        "promises": [],
        "grudges": []
       },
-      "locationId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
+      "locationId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
       "factionId": null,
       "historyRefs": [],
       "knowledgeScope": [],
@@ -2153,7 +2153,7 @@
        "hunger": 20,
        "occupation": "魔法學者",
        "schedulePhase": "ACTIVE",
-       "homeLocationId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
+       "homeLocationId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
        "lastMoveMinute": 0,
        "lastWorkMinute": 0,
        "needs": [],
@@ -2197,7 +2197,7 @@
       }
      },
      {
-      "id": "NPC-d7ec9136-f866-4fb6-a22d-b5eed16ed096",
+      "id": "NPC-f97f7027-8a46-4e64-949a-0f350f4f9cc8",
       "name": "拉斯",
       "role": "商會掮客",
       "description": "潮銀商會的掮客，笑容可掬但從不吃虧。",
@@ -2205,7 +2205,7 @@
       "goal": "替商會拉攏外地人",
       "agency": {
        "want": "替商會拉攏外地人",
-       "fear": "害怕因自己的判斷讓身邊的人承受代價",
+       "fear": "害怕失去目前僅有的安全生活",
        "secret": "",
        "boundary": "",
        "currentPlan": "先處理自己的日常責任與近期目標",
@@ -2213,29 +2213,29 @@
       },
       "behaviorProfile": {
        "mannerisms": [
-        "不安時會反覆摸索手邊最熟悉的物件"
+        "說到不願觸碰的話題時會短暫移開視線"
        ],
        "speechPatterns": [
-        "很少直接說「不知道」，通常會先說自己能確認到哪一步",
+        "面對陌生人時避免誇張承諾，傾向留下退路",
         "說話方式會持續反映這項性格：圓滑、愛討價還價"
        ],
        "habits": [
-        "習慣把重要事情留到人少時才說"
+        "休息前會回想當天仍未處理完的事情"
        ],
        "values": [
         "重視可靠資訊與可兌現的交換"
        ],
        "fears": [
-        "害怕因自己的判斷讓身邊的人承受代價"
+        "害怕失去目前僅有的安全生活"
        ],
        "contradictions": [
-        "討厭別人說謊，自己卻會為了保護重要的人隱瞞真相"
+        "希望事情保持可控，卻又會被強烈好奇心推著冒險"
        ],
        "promises": [],
        "grudges": []
       },
-      "locationId": "LOC-7c1cc346-c6ac-47b1-baa2-926377e8ae45",
-      "factionId": "FAC-ba5d5740-c0a2-4f8e-acc7-9c19e190e990",
+      "locationId": "LOC-a5e7120d-74c1-4cb8-8013-e03041861d3a",
+      "factionId": "FAC-4e1fed48-e5f2-4c15-afff-7478501966e8",
       "historyRefs": [],
       "knowledgeScope": [],
       "known": true,
@@ -2276,7 +2276,7 @@
        "hunger": 20,
        "occupation": "商會掮客",
        "schedulePhase": "ACTIVE",
-       "homeLocationId": "LOC-7c1cc346-c6ac-47b1-baa2-926377e8ae45",
+       "homeLocationId": "LOC-a5e7120d-74c1-4cb8-8013-e03041861d3a",
        "lastMoveMinute": 0,
        "lastWorkMinute": 0,
        "needs": [],
@@ -2322,7 +2322,7 @@
     ],
     "factions": [
      {
-      "id": "FAC-77cc226d-2851-4125-b841-42dfd9689832",
+      "id": "FAC-677b21cc-8c9c-4056-9c08-a78ed2255722",
       "name": "灰燼守望",
       "goal": "維持試煉鎮秩序並重新封印迴響遺跡",
       "description": "由倖存衛兵組成的自治武裝，掌管鎮上治安。",
@@ -2364,7 +2364,7 @@
       "influence": 25,
       "playerReputation": 10,
       "relations": {
-       "FAC-ba5d5740-c0a2-4f8e-acc7-9c19e190e990": -30
+       "FAC-4e1fed48-e5f2-4c15-afff-7478501966e8": -30
       },
       "worldState": {
        "stability": 50,
@@ -2379,7 +2379,7 @@
       "strategy": "HOLD"
      },
      {
-      "id": "FAC-ba5d5740-c0a2-4f8e-acc7-9c19e190e990",
+      "id": "FAC-4e1fed48-e5f2-4c15-afff-7478501966e8",
       "name": "潮銀商會",
       "goal": "壟斷鹽路貿易",
       "description": "掌控港口與鹽價的商人聯盟，和灰燼守望關係緊張。",
@@ -2421,7 +2421,7 @@
       "influence": 25,
       "playerReputation": 0,
       "relations": {
-       "FAC-77cc226d-2851-4125-b841-42dfd9689832": -30
+       "FAC-677b21cc-8c9c-4056-9c08-a78ed2255722": -30
       },
       "worldState": {
        "stability": 50,
@@ -2438,7 +2438,7 @@
     ],
     "sideQuests": [
      {
-      "id": "SQ-fb276262-8eba-4983-b385-afedb43c77ff",
+      "id": "SQ-6c8f5d96-4001-4dd0-b2ad-1fecd1004a68",
       "title": "遺跡的回音",
       "objective": "替歐倫隊長調查迴響遺跡，找到封印鬆動的證據並回報",
       "known": true,
@@ -2456,12 +2456,12 @@
       "conditions": [],
       "matchedConditions": [],
       "historyRefs": [],
-      "locationId": "LOC-37e585b8-8d19-460a-bc6e-5ce27919913b",
-      "issuerNpcId": "NPC-50283513-6118-4ce1-84ad-05c35670b127",
-      "factionId": "FAC-77cc226d-2851-4125-b841-42dfd9689832",
+      "locationId": "LOC-e1eed815-7d7a-47ad-8407-325813c4f2fb",
+      "issuerNpcId": "NPC-018572e3-a153-4377-9781-6419fd0cf5bc",
+      "factionId": "FAC-677b21cc-8c9c-4056-9c08-a78ed2255722",
       "continuityMode": "NEW_THREAD",
       "predecessorQuestIds": [],
-      "arcId": "SQ-fb276262-8eba-4983-b385-afedb43c77ff",
+      "arcId": "SQ-6c8f5d96-4001-4dd0-b2ad-1fecd1004a68",
       "chainDepth": 0,
       "motivation": "",
       "stakes": "",
@@ -2477,7 +2477,7 @@
       "dueDay": null
      },
      {
-      "id": "SQ-ed9f2d73-4c75-4380-9edb-0e53ed963775",
+      "id": "SQ-8936987a-3ed8-4190-baf2-9449917d58ee",
       "title": "初次跑腿",
       "objective": "幫瑪爾塔把一袋鹽送到廣場哨站",
       "known": true,
@@ -2493,12 +2493,12 @@
       "conditions": [],
       "matchedConditions": [],
       "historyRefs": [],
-      "locationId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
-      "issuerNpcId": "NPC-545a5a1c-bc4f-40ad-b00d-8ccba4d78ff5",
+      "locationId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
+      "issuerNpcId": "NPC-06183abb-d1ac-42b3-bd2a-933c8ef668ff",
       "factionId": null,
       "continuityMode": "NEW_THREAD",
       "predecessorQuestIds": [],
-      "arcId": "SQ-ed9f2d73-4c75-4380-9edb-0e53ed963775",
+      "arcId": "SQ-8936987a-3ed8-4190-baf2-9449917d58ee",
       "chainDepth": 0,
       "motivation": "",
       "stakes": "",
@@ -2511,7 +2511,7 @@
       "outcome": {
        "status": "COMPLETED",
        "day": 1,
-       "eventId": "f3599c51-8b58-47c5-a91e-40cba8eddd27",
+       "eventId": "de364063-dd07-49f8-9871-0d9001b99fe1",
        "summary": "完成支線任務：初次跑腿，獲得 8 潮銀"
       },
       "interactionTriggers": [],
@@ -2521,7 +2521,7 @@
       "dueDay": null
      },
      {
-      "id": "SQ-d738ec80-25c7-47c5-bea0-f59b7d9590c7",
+      "id": "SQ-cfd343f0-c956-4d63-bf1e-d1204fd4a7b0",
       "title": "鹽路護衛",
       "objective": "護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
       "known": true,
@@ -2539,14 +2539,14 @@
       "conditions": [],
       "matchedConditions": [],
       "historyRefs": [],
-      "locationId": "LOC-98150946-a6ce-43e2-9584-aa50ca86243c",
-      "issuerNpcId": "NPC-545a5a1c-bc4f-40ad-b00d-8ccba4d78ff5",
+      "locationId": "LOC-0beabc2d-13b7-415a-ab25-7b6057880482",
+      "issuerNpcId": "NPC-06183abb-d1ac-42b3-bd2a-933c8ef668ff",
       "factionId": null,
       "continuityMode": "FOLLOW_UP",
       "predecessorQuestIds": [
-       "SQ-ed9f2d73-4c75-4380-9edb-0e53ed963775"
+       "SQ-8936987a-3ed8-4190-baf2-9449917d58ee"
       ],
-      "arcId": "SQ-ed9f2d73-4c75-4380-9edb-0e53ed963775",
+      "arcId": "SQ-8936987a-3ed8-4190-baf2-9449917d58ee",
       "chainDepth": 1,
       "motivation": "上次跑腿讓瑪爾塔開始信任你",
       "stakes": "",
@@ -2586,9 +2586,9 @@
     "revision": 9,
     "entries": [
      {
-      "id": "LEDGER-bed047d4-2883-4e82-a847-858c7b34d3c6",
+      "id": "LEDGER-273f8520-789a-47b4-a87e-9ce79c9021d9",
       "revision": 1,
-      "sourceEventId": "992322ea-d2c8-4d5f-97cc-cf90a0cabc0e",
+      "sourceEventId": "046993bb-2a01-4018-94d7-e11e94e2d075",
       "type": "WORLD_CREATED",
       "summary": "WORLD_CREATED",
       "worldDay": 1,
@@ -2599,12 +2599,12 @@
       "entityRefs": [],
       "historyRefs": [],
       "effects": [],
-      "at": 1797043271399
+      "at": 1797043894670
      },
      {
-      "id": "LEDGER-448a9db0-473c-4da8-ba4d-4ff4df64aa19",
+      "id": "LEDGER-a0bfcc6a-703a-4a47-accf-d02f153f591c",
       "revision": 2,
-      "sourceEventId": "EV-9e6b3177-938e-45b8-88dc-1493fecee612",
+      "sourceEventId": "EV-59479f11-1f74-47bc-bc6b-85986a9dd771",
       "type": "OPENING_HOOK_PRESENTED",
       "summary": "開局事件已進入玩家可直接感知的場景。",
       "worldDay": 1,
@@ -2615,14 +2615,14 @@
       "entityRefs": [],
       "historyRefs": [],
       "effects": [],
-      "at": 1797043271417
+      "at": 1797043894686
      },
      {
-      "id": "LEDGER-4832328d-285c-4fe0-bde0-b3b9c6576dbd",
+      "id": "LEDGER-ec310969-c26d-477a-acfc-bcee3a590eb3",
       "revision": 3,
       "sourceEventId": "WTH-EV-1-0",
       "type": "WEATHER_CHANGED",
-      "summary": "雨點砸在屋簷上，遠方雷光一閃。",
+      "summary": "陽光照在石板路上。",
       "worldDay": 1,
       "worldMinute": 0,
       "visibility": "OBSERVABLE",
@@ -2631,12 +2631,12 @@
       "entityRefs": [],
       "historyRefs": [],
       "effects": [],
-      "at": 1797043271432
+      "at": 1797043894701
      },
      {
-      "id": "LEDGER-ca4e35e0-b3e1-48fb-8a85-bb3d9654109e",
+      "id": "LEDGER-b2cd76b4-25bc-4a7b-9aa6-6517464e4152",
       "revision": 4,
-      "sourceEventId": "EV-2ff426bd-b446-4c05-be4b-daeb8a4808c8",
+      "sourceEventId": "EV-fba086c2-36d9-427e-87f2-39c6ba36a517",
       "type": "WORLD_CANON_EXPANDED",
       "summary": "locations +2 · npcs +2 · factions +1 · sideQuests +1",
       "worldDay": 1,
@@ -2647,12 +2647,12 @@
       "entityRefs": [],
       "historyRefs": [],
       "effects": [],
-      "at": 1797043271432
+      "at": 1797043894701
      },
      {
-      "id": "LEDGER-cf480a26-5060-4d41-bff3-57a2cd82f1d4",
+      "id": "LEDGER-b791c381-1970-4e73-900c-4555dc723f23",
       "revision": 5,
-      "sourceEventId": "EV-ORIGIN-9eef3548-ddb0-450d-8548-25b283f3ff48",
+      "sourceEventId": "EV-ORIGIN-ca34f114-7a95-4e7b-87db-7bf55e05d9de",
       "type": "ORIGIN_RUNTIME_APPLIED",
       "summary": "ORIGIN_RUNTIME_APPLIED",
       "worldDay": 1,
@@ -2663,12 +2663,12 @@
       "entityRefs": [],
       "historyRefs": [],
       "effects": [],
-      "at": 1797043271441
+      "at": 1797043894710
      },
      {
-      "id": "LEDGER-4b88af37-0b08-411c-9b90-3865ceb5e33e",
+      "id": "LEDGER-244d70c6-5708-4595-8c87-9b892b49a329",
       "revision": 6,
-      "sourceEventId": "EV-e61d0e21-56ef-4be2-b5a6-fd3463426c96",
+      "sourceEventId": "EV-2fe504e3-e101-4e38-a3c4-06de61511218",
       "type": "WORLD_CANON_EXPANDED",
       "summary": "locations +2 · npcs +2 · factions +1 · sideQuests +1",
       "worldDay": 1,
@@ -2679,12 +2679,12 @@
       "entityRefs": [],
       "historyRefs": [],
       "effects": [],
-      "at": 1797043271442
+      "at": 1797043894711
      },
      {
-      "id": "LEDGER-735669c1-f2ee-4d51-b71e-430a2cc16983",
+      "id": "LEDGER-50805598-dfcf-4bdb-ae8e-219a454d2ad9",
       "revision": 7,
-      "sourceEventId": "f3599c51-8b58-47c5-a91e-40cba8eddd27",
+      "sourceEventId": "de364063-dd07-49f8-9871-0d9001b99fe1",
       "type": "QUEST_COMPLETED",
       "summary": "完成支線任務：初次跑腿，獲得 8 潮銀",
       "worldDay": 1,
@@ -2695,12 +2695,12 @@
       "entityRefs": [],
       "historyRefs": [],
       "effects": [],
-      "at": 1797043271444
+      "at": 1797043894713
      },
      {
-      "id": "LEDGER-1c70dcaa-b839-45ef-ad5e-9ac33b3b96f6",
+      "id": "LEDGER-40efea85-885c-4a23-a6d0-906ffa4e5ee2",
       "revision": 8,
-      "sourceEventId": "EV-e29d3983-df1e-4cab-b53a-4a9f3cc5c19f",
+      "sourceEventId": "EV-5a156b16-4de2-41c7-8919-e42d55ba612c",
       "type": "WORLD_CANON_EXPANDED",
       "summary": "sideQuests +1",
       "worldDay": 1,
@@ -2711,12 +2711,12 @@
       "entityRefs": [],
       "historyRefs": [],
       "effects": [],
-      "at": 1797043271445
+      "at": 1797043894714
      },
      {
-      "id": "LEDGER-8fb034d9-d615-41ec-b249-3f362a2ac153",
+      "id": "LEDGER-5f5a275c-ed5c-4c98-b050-549448242a64",
       "revision": 9,
-      "sourceEventId": "EV-5a5649da-7090-4b00-acf8-b9126c34d616",
+      "sourceEventId": "EV-2f849e4b-c6ca-4450-ac73-ab61b6e5b510",
       "type": "SIDE_QUEST_OFFERED",
       "summary": "瑪爾塔 向你提出支線：「鹽路護衛」——護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
       "worldDay": 1,
@@ -2727,7 +2727,7 @@
       "entityRefs": [],
       "historyRefs": [],
       "effects": [],
-      "at": 1797043271453
+      "at": 1797043894724
      }
     ]
    },
@@ -2735,7 +2735,7 @@
     "version": 2,
     "civilizations": [
      {
-      "id": "DEF-CIVILIZATION-SLOT-3jpd2z",
+      "id": "DEF-CIVILIZATION-SLOT-14umg2c",
       "kind": "CIVILIZATION",
       "name": "__CIVILIZATION_SLOT_1__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2750,7 +2750,7 @@
       "createdRevision": 1
      },
      {
-      "id": "DEF-CIVILIZATION-SLOT-3toyry",
+      "id": "DEF-CIVILIZATION-SLOT-15ol959",
       "kind": "CIVILIZATION",
       "name": "__CIVILIZATION_SLOT_2__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2765,7 +2765,7 @@
       "createdRevision": 1
      },
      {
-      "id": "DEF-CIVILIZATION-SLOT-43okgx",
+      "id": "DEF-CIVILIZATION-SLOT-15elnga",
       "kind": "CIVILIZATION",
       "name": "__CIVILIZATION_SLOT_3__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2780,7 +2780,7 @@
       "createdRevision": 1
      },
      {
-      "id": "DEF-CIVILIZATION-SLOT-4do65w",
+      "id": "DEF-CIVILIZATION-SLOT-140nmzf",
       "kind": "CIVILIZATION",
       "name": "__CIVILIZATION_SLOT_4__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2797,7 +2797,7 @@
     ],
     "species": [
      {
-      "id": "DEF-SPECIES-SLOT-e0ylly",
+      "id": "DEF-SPECIES-SLOT-1bndp9r",
       "kind": "SPECIES",
       "name": "__SPECIES_SLOT_1__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2812,7 +2812,7 @@
       "createdRevision": 1
      },
      {
-      "id": "DEF-SPECIES-SLOT-dqyzwz",
+      "id": "DEF-SPECIES-SLOT-1bxdayq",
       "kind": "SPECIES",
       "name": "__SPECIES_SLOT_2__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2827,7 +2827,7 @@
       "createdRevision": 1
      },
      {
-      "id": "DEF-SPECIES-SLOT-dgze80",
+      "id": "DEF-SPECIES-SLOT-1c7cwnp",
       "kind": "SPECIES",
       "name": "__SPECIES_SLOT_3__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2842,7 +2842,7 @@
       "createdRevision": 1
      },
      {
-      "id": "DEF-SPECIES-SLOT-fewm2t",
+      "id": "DEF-SPECIES-SLOT-1a9fosw",
       "kind": "SPECIES",
       "name": "__SPECIES_SLOT_4__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2859,7 +2859,7 @@
     ],
     "languages": [
      {
-      "id": "DEF-LANGUAGE-SLOT-1t8adxc",
+      "id": "DEF-LANGUAGE-SLOT-10yk7r3",
       "kind": "LANGUAGE",
       "name": "__LANGUAGE_SLOT_1__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2874,7 +2874,7 @@
       "createdRevision": 1
      },
      {
-      "id": "DEF-LANGUAGE-SLOT-1u29709",
+      "id": "DEF-LANGUAGE-SLOT-118jtg2",
       "kind": "LANGUAGE",
       "name": "__LANGUAGE_SLOT_2__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2889,7 +2889,7 @@
       "createdRevision": 1
      },
      {
-      "id": "DEF-LANGUAGE-SLOT-1ts9lba",
+      "id": "DEF-LANGUAGE-SLOT-11ijf51",
       "kind": "LANGUAGE",
       "name": "__LANGUAGE_SLOT_3__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2904,7 +2904,7 @@
       "createdRevision": 1
      },
      {
-      "id": "DEF-LANGUAGE-SLOT-1um8ee7",
+      "id": "DEF-LANGUAGE-SLOT-zkm7a8",
       "kind": "LANGUAGE",
       "name": "__LANGUAGE_SLOT_4__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -2919,7 +2919,7 @@
       "createdRevision": 1
      },
      {
-      "id": "DEF-LANGUAGE-SLOT-1uc8sp8",
+      "id": "DEF-LANGUAGE-SLOT-zulsz7",
       "kind": "LANGUAGE",
       "name": "__LANGUAGE_SLOT_5__",
       "description": "World Constitution 保留的隱藏存在槽位；實際名稱與細節在相關區域／劇情需要時深化。",
@@ -3712,7 +3712,7 @@
    },
    "causalCore": {
     "version": 2,
-    "initializedAt": 1797043271403
+    "initializedAt": 1797043894674
    },
    "creation": {
     "schemaVersion": 2,
@@ -5053,7 +5053,7 @@
     "opening": {
      "hookPresented": true,
      "hookEngaged": false,
-     "hookId": "HOOK-aae71f8f-53d1-4dbf-aad0-5d9f1dd9eaef",
+     "hookId": "HOOK-5d8f864e-0277-4f14-a0c9-ab8d055d0467",
      "presentedDay": 1,
      "engagedDay": null
     },
@@ -5069,37 +5069,37 @@
    "graph": {
     "nodes": [
      {
-      "id": "EVN-f3599c51-8b58-47c5-a91e-40cba8eddd27",
+      "id": "EVN-de364063-dd07-49f8-9871-0d9001b99fe1",
       "type": "event",
       "label": "完成支線任務：初次跑腿，獲得 8 潮銀",
       "visibility": "public",
-      "eventId": "f3599c51-8b58-47c5-a91e-40cba8eddd27",
+      "eventId": "de364063-dd07-49f8-9871-0d9001b99fe1",
       "day": 1,
       "canonical": true
      },
      {
-      "id": "4b0f2dff-be2a-4943-8f70-30ae3aac1455",
+      "id": "f25ff73a-36ca-481a-b9c9-812870fd664d",
       "type": "conflict",
       "label": "燈塔熄滅後，灰燼守望與商會爭奪沿海秩序",
       "visibility": "discoverable",
       "canonical": true
      },
      {
-      "id": "bad728f4-455c-487e-b1e4-beefb5c201f0",
+      "id": "ad3b9d44-3342-49c2-bfa5-c5bb1aabb978",
       "type": "secret",
       "label": "燈塔其實是封住迴響的封印網",
       "visibility": "hidden",
       "canonical": true
      },
      {
-      "id": "089610ae-cb19-401e-9be2-6139c39833a2",
+      "id": "92fe7aa0-29d2-4c20-a403-97bec088e846",
       "type": "crisis",
       "label": "迴響遺跡的封印正在鬆動，哥布林被迴響驅趕到地表",
       "visibility": "discoverable",
       "canonical": true
      },
      {
-      "id": "6a06db50-8747-4210-907f-cf0704598ef1",
+      "id": "6c58a9bb-244f-438a-881e-63ce248bc248",
       "type": "rule",
       "label": "施法會消耗體內魔力，強力法術需要魔晶粉或月光草等施法材料",
       "visibility": "discoverable",
@@ -5108,18 +5108,18 @@
     ],
     "edges": [
      {
-      "from": "bad728f4-455c-487e-b1e4-beefb5c201f0",
-      "to": "089610ae-cb19-401e-9be2-6139c39833a2",
+      "from": "ad3b9d44-3342-49c2-bfa5-c5bb1aabb978",
+      "to": "92fe7aa0-29d2-4c20-a403-97bec088e846",
       "type": "CAUSES"
      },
      {
-      "from": "4b0f2dff-be2a-4943-8f70-30ae3aac1455",
-      "to": "089610ae-cb19-401e-9be2-6139c39833a2",
+      "from": "f25ff73a-36ca-481a-b9c9-812870fd664d",
+      "to": "92fe7aa0-29d2-4c20-a403-97bec088e846",
       "type": "PRESSURES"
      },
      {
-      "from": "6a06db50-8747-4210-907f-cf0704598ef1",
-      "to": "4b0f2dff-be2a-4943-8f70-30ae3aac1455",
+      "from": "6c58a9bb-244f-438a-881e-63ce248bc248",
+      "to": "f25ff73a-36ca-481a-b9c9-812870fd664d",
       "type": "CONSTRAINS"
      }
     ],
@@ -5129,13 +5129,13 @@
     "version": 1,
     "routes": [
      {
-      "id": "RTE-dc41201a-ab3e-4511-a0ff-332cdab4662f",
-      "fromId": "LOC-37e585b8-8d19-460a-bc6e-5ce27919913b",
-      "toId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
-      "distanceKm": 10,
+      "id": "RTE-452f1974-45b7-4a94-aefb-17ba10e8e412",
+      "fromId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
+      "toId": "LOC-e1eed815-7d7a-47ad-8407-325813c4f2fb",
+      "distanceKm": 6,
       "terrain": "WATER",
       "hazard": 3,
-      "baseMinutes": 120,
+      "baseMinutes": 72,
       "open": true,
       "canonical": true,
       "generatedBy": "ENGINE_GEOGRAPHY",
@@ -5143,13 +5143,13 @@
       "lastUsedMinute": null
      },
      {
-      "id": "RTE-0966010b-739f-41c1-8a82-2691a28f91b5",
-      "fromId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
-      "toId": "LOC-7c1cc346-c6ac-47b1-baa2-926377e8ae45",
-      "distanceKm": 2,
+      "id": "RTE-ede8f679-238d-428a-af58-c49d9923ab4d",
+      "fromId": "LOC-0beabc2d-13b7-415a-ab25-7b6057880482",
+      "toId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
+      "distanceKm": 4,
       "terrain": "WATER",
       "hazard": 3,
-      "baseMinutes": 24,
+      "baseMinutes": 48,
       "open": true,
       "canonical": true,
       "generatedBy": "ENGINE_GEOGRAPHY",
@@ -5157,13 +5157,27 @@
       "lastUsedMinute": null
      },
      {
-      "id": "RTE-f07e3058-ff1f-4b0e-babd-ed3e0f8748b8",
-      "fromId": "LOC-7c1cc346-c6ac-47b1-baa2-926377e8ae45",
-      "toId": "LOC-98150946-a6ce-43e2-9584-aa50ca86243c",
-      "distanceKm": 12,
+      "id": "RTE-62771938-b69b-4b3f-8965-88513c7650b6",
+      "fromId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
+      "toId": "LOC-a5e7120d-74c1-4cb8-8013-e03041861d3a",
+      "distanceKm": 8,
       "terrain": "WATER",
       "hazard": 3,
-      "baseMinutes": 144,
+      "baseMinutes": 96,
+      "open": true,
+      "canonical": true,
+      "generatedBy": "ENGINE_GEOGRAPHY",
+      "createdDay": 1,
+      "lastUsedMinute": null
+     },
+     {
+      "id": "RTE-e9972993-2c1b-48ff-b68c-86535ad14a6f",
+      "fromId": "LOC-a5e7120d-74c1-4cb8-8013-e03041861d3a",
+      "toId": "LOC-e1eed815-7d7a-47ad-8407-325813c4f2fb",
+      "distanceKm": 14,
+      "terrain": "WATER",
+      "hazard": 3,
+      "baseMinutes": 168,
       "open": true,
       "canonical": true,
       "generatedBy": "ENGINE_GEOGRAPHY",
@@ -5195,14 +5209,14 @@
     "version": 1,
     "sites": [
      {
-      "id": "SITE-1527436913",
-      "locationId": "LOC-37e585b8-8d19-460a-bc6e-5ce27919913b",
+      "id": "SITE-215078586",
+      "locationId": "LOC-e1eed815-7d7a-47ad-8407-325813c4f2fb",
       "name": "迴響遺跡探索區",
       "status": "ACTIVE",
-      "currentRoomId": "ROOM-1011945731",
+      "currentRoomId": "ROOM-532094830",
       "rooms": [
        {
-        "id": "ROOM-1011945731",
+        "id": "ROOM-532094830",
         "name": "迴響遺跡 · 外圍入口",
         "depth": 0,
         "hazard": 3,
@@ -5212,29 +5226,43 @@
         "historyId": null,
         "artifactLabel": "與「迴響遺跡封印」相關的殘留證據",
         "connections": [
-         "ROOM-1011945732"
+         "ROOM-532094831"
         ]
        },
        {
-        "id": "ROOM-1011945732",
+        "id": "ROOM-532094831",
         "name": "迴響遺跡 · 殘存通道",
         "depth": 1,
-        "hazard": 4,
+        "hazard": 2,
         "visited": false,
         "cleared": false,
         "lootTaken": false,
         "historyId": null,
         "artifactLabel": "與「迴響遺跡封印」相關的殘留證據",
         "connections": [
-         "ROOM-1011945731",
-         "ROOM-1011945733",
-         "ROOM-1011945734"
+         "ROOM-532094830",
+         "ROOM-532094832"
         ]
        },
        {
-        "id": "ROOM-1011945733",
+        "id": "ROOM-532094832",
         "name": "迴響遺跡 · 封閉內層",
         "depth": 2,
+        "hazard": 1,
+        "visited": false,
+        "cleared": false,
+        "lootTaken": false,
+        "historyId": "HIST-3",
+        "artifactLabel": "與「迴響遺跡封印」相關的殘留證據",
+        "connections": [
+         "ROOM-532094831",
+         "ROOM-532094833"
+        ]
+       },
+       {
+        "id": "ROOM-532094833",
+        "name": "迴響遺跡 · 核心遺構",
+        "depth": 3,
         "hazard": 5,
         "visited": false,
         "cleared": false,
@@ -5242,38 +5270,7 @@
         "historyId": "HIST-3",
         "artifactLabel": "與「迴響遺跡封印」相關的殘留證據",
         "connections": [
-         "ROOM-1011945732",
-         "ROOM-1011945734"
-        ]
-       },
-       {
-        "id": "ROOM-1011945734",
-        "name": "迴響遺跡 · 核心遺構",
-        "depth": 3,
-        "hazard": 1,
-        "visited": false,
-        "cleared": false,
-        "lootTaken": false,
-        "historyId": null,
-        "artifactLabel": "與「迴響遺跡封印」相關的殘留證據",
-        "connections": [
-         "ROOM-1011945733",
-         "ROOM-1011945735",
-         "ROOM-1011945732"
-        ]
-       },
-       {
-        "id": "ROOM-1011945735",
-        "name": "迴響遺跡 · 深層斷面",
-        "depth": 4,
-        "hazard": 2,
-        "visited": false,
-        "cleared": false,
-        "lootTaken": false,
-        "historyId": "HIST-3",
-        "artifactLabel": "與「迴響遺跡封印」相關的殘留證據",
-        "connections": [
-         "ROOM-1011945734"
+         "ROOM-532094832"
         ]
        }
       ],
@@ -5322,7 +5319,7 @@
   "integrity": {
    "valid": true,
    "errors": [],
-   "checkedAt": 1797043271417,
+   "checkedAt": 1797043894687,
    "score": 100
   },
   "player": {
@@ -5435,7 +5432,7 @@
     "sponsorRef": null
    },
    "startingEquipmentPolicy": "NONE",
-   "locationId": "LOC-5ee9763f-69e1-4eff-948f-2f4f7adfc725",
+   "locationId": "LOC-5a081846-c404-4e6c-9e2e-6f2eee29db42",
    "level": 2,
    "xp": 40,
    "magic": {
@@ -5503,7 +5500,7 @@
       "amount": 25
      }
     ],
-    "id": "ITEM-7a44a43b-e87b-4235-85fa-ec16af99a864",
+    "id": "ITEM-fc06dcc3-1ff8-45f0-a4fd-a817817cce9e",
     "stackable": true,
     "identified": true,
     "equipped": false,
@@ -5541,7 +5538,7 @@
       "amount": 30
      }
     ],
-    "id": "ITEM-7a27708c-6af1-410d-b691-721ccdbcc872",
+    "id": "ITEM-2f32d041-4a77-4010-ae7c-303e349c9a34",
     "stackable": true,
     "identified": true,
     "equipped": false,
@@ -5583,7 +5580,7 @@
       "amount": 15
      }
     ],
-    "id": "ITEM-a312be58-af70-4831-a2cb-9bc256f79102",
+    "id": "ITEM-138043b4-e5d5-422d-9cb8-f172347bc674",
     "stackable": true,
     "identified": true,
     "equipped": false,
@@ -5618,7 +5615,7 @@
      "RISKY": 1
     },
     "equipped": true,
-    "id": "ITEM-d6b44af1-44b6-4776-bbce-da5762567321",
+    "id": "ITEM-25866bbd-e30f-4a56-bec1-6f84d2c8893e",
     "quantity": 1,
     "stackable": false,
     "identified": true,
@@ -5652,7 +5649,7 @@
     "checkBonuses": {
      "OBSERVE": 1
     },
-    "id": "ITEM-fb40b2f2-c6e2-4ffb-a62c-46e0130eea15",
+    "id": "ITEM-08f2f987-cfb0-4a8d-8742-1349cf4a8250",
     "quantity": 1,
     "stackable": false,
     "identified": true,
@@ -5689,7 +5686,7 @@
      "魔晶",
      "施法材料"
     ],
-    "id": "ITEM-73509517-7c2b-43f5-ae6a-d00c417c5b96",
+    "id": "ITEM-1caca545-8cb0-4ca6-a6ba-521b9f1b7084",
     "stackable": true,
     "identified": true,
     "equipped": false,
@@ -5725,7 +5722,7 @@
      "藥草",
      "施法材料"
     ],
-    "id": "ITEM-cdca5307-21d5-4cc0-8cff-5584a8ac93fc",
+    "id": "ITEM-bdba0c27-1495-4790-b184-d259ffdf66f9",
     "stackable": true,
     "identified": true,
     "equipped": false,
@@ -5756,7 +5753,7 @@
     "name": "燈塔符文拓片",
     "category": "QUEST",
     "description": "從遺跡入口拓下的符文，莉瑟會有興趣。",
-    "id": "ITEM-9d43fc9a-3ba3-4b28-b676-b40f50a8e503",
+    "id": "ITEM-196f40a1-ec23-4e32-847c-91a730d6444a",
     "quantity": 1,
     "stackable": false,
     "identified": true,
@@ -5824,82 +5821,82 @@
   ],
   "events": [
    {
-    "id": "992322ea-d2c8-4d5f-97cc-cf90a0cabc0e",
+    "id": "046993bb-2a01-4018-94d7-e11e94e2d075",
     "type": "WORLD_CREATED",
     "visibility": "PLAYER_KNOWN",
     "day": 1,
-    "at": 1797043271399
+    "at": 1797043894670
    },
    {
-    "id": "EV-9e6b3177-938e-45b8-88dc-1493fecee612",
+    "id": "EV-59479f11-1f74-47bc-bc6b-85986a9dd771",
     "type": "OPENING_HOOK_PRESENTED",
     "visibility": "INTERNAL",
-    "hookId": "HOOK-aae71f8f-53d1-4dbf-aad0-5d9f1dd9eaef",
+    "hookId": "HOOK-5d8f864e-0277-4f14-a0c9-ab8d055d0467",
     "summary": "開局事件已進入玩家可直接感知的場景。",
     "day": 1,
-    "at": 1797043271417
+    "at": 1797043894686
    },
    {
     "id": "WTH-EV-1-0",
     "type": "WEATHER_CHANGED",
     "visibility": "OBSERVABLE",
-    "weatherId": "WTH-STORM",
-    "summary": "雨點砸在屋簷上，遠方雷光一閃。",
+    "weatherId": "WTH-CLEAR",
+    "summary": "陽光照在石板路上。",
     "day": 1,
     "time": "08:00",
-    "at": 1797043271432
+    "at": 1797043894701
    },
    {
-    "id": "EV-2ff426bd-b446-4c05-be4b-daeb8a4808c8",
+    "id": "EV-fba086c2-36d9-427e-87f2-39c6ba36a517",
     "type": "WORLD_CANON_EXPANDED",
     "visibility": "INTERNAL",
     "day": 1,
     "summary": "locations +2 · npcs +2 · factions +1 · sideQuests +1",
-    "at": 1797043271432
+    "at": 1797043894701
    },
    {
-    "id": "EV-ORIGIN-9eef3548-ddb0-450d-8548-25b283f3ff48",
+    "id": "EV-ORIGIN-ca34f114-7a95-4e7b-87db-7bf55e05d9de",
     "type": "ORIGIN_RUNTIME_APPLIED",
     "visibility": "INTERNAL",
     "originId": "WC2_CROSSING",
     "knowledgePolicy": "EARTH_ONLY",
     "day": 1,
-    "at": 1797043271441
+    "at": 1797043894710
    },
    {
-    "id": "EV-e61d0e21-56ef-4be2-b5a6-fd3463426c96",
+    "id": "EV-2fe504e3-e101-4e38-a3c4-06de61511218",
     "type": "WORLD_CANON_EXPANDED",
     "visibility": "INTERNAL",
     "day": 1,
     "summary": "locations +2 · npcs +2 · factions +1 · sideQuests +1",
-    "at": 1797043271442
+    "at": 1797043894711
    },
    {
-    "id": "f3599c51-8b58-47c5-a91e-40cba8eddd27",
+    "id": "de364063-dd07-49f8-9871-0d9001b99fe1",
     "type": "QUEST_COMPLETED",
     "visibility": "PLAYER_KNOWN",
-    "questId": "SQ-ed9f2d73-4c75-4380-9edb-0e53ed963775",
+    "questId": "SQ-8936987a-3ed8-4190-baf2-9449917d58ee",
     "summary": "完成支線任務：初次跑腿，獲得 8 潮銀",
     "day": 1,
-    "at": 1797043271444
+    "at": 1797043894713
    },
    {
-    "id": "EV-e29d3983-df1e-4cab-b53a-4a9f3cc5c19f",
+    "id": "EV-5a156b16-4de2-41c7-8919-e42d55ba612c",
     "type": "WORLD_CANON_EXPANDED",
     "visibility": "INTERNAL",
     "day": 1,
     "summary": "sideQuests +1",
-    "at": 1797043271445
+    "at": 1797043894714
    },
    {
-    "id": "EV-5a5649da-7090-4b00-acf8-b9126c34d616",
+    "id": "EV-2f849e4b-c6ca-4450-ac73-ab61b6e5b510",
     "type": "SIDE_QUEST_OFFERED",
     "visibility": "PLAYER_KNOWN",
-    "questId": "SQ-d738ec80-25c7-47c5-bea0-f59b7d9590c7",
-    "npcId": "NPC-545a5a1c-bc4f-40ad-b00d-8ccba4d78ff5",
+    "questId": "SQ-cfd343f0-c956-4d63-bf1e-d1204fd4a7b0",
+    "npcId": "NPC-06183abb-d1ac-42b3-bd2a-933c8ef668ff",
     "summary": "瑪爾塔 向你提出支線：「鹽路護衛」——護送瑪爾塔的商隊穿過霧林道，擊退沿途的哥布林",
     "day": 1,
-    "at": 1797043271453,
+    "at": 1797043894724,
     "trigger": "TEST_FIXTURE"
    }
   ],
@@ -6013,6 +6010,8 @@
      "1nlesp7": "遗迹的回音",
      "1e1jtko": "替欧伦队长调查回响遗迹，找到封印松动的证据并回报",
      "3b9hq8": "回响遗迹封印",
+     "1vg2846": "生锈小刀",
+     "14l95vp": "骨制法杖",
      "mprzma": "与「回响遗迹封印」相关的残留证据"
     },
     "en": {
@@ -6119,6 +6118,8 @@
      "1nlesp7": "Echoes of the Ruins",
      "1e1jtko": "Investigate the Echo Ruins for Captain Oren, find evidence that the seal is loosening, and report back",
      "3b9hq8": "Echo Ruins Seal",
+     "1vg2846": "Rusty knife",
+     "14l95vp": "Bone staff",
      "mprzma": "Remaining evidence tied to the Echo Ruins Seal"
     },
     "ja": {
@@ -6225,6 +6226,8 @@
      "1nlesp7": "遺跡の残響",
      "1e1jtko": "オーレン隊長の代わりに残響の遺跡を調べ、封印が緩んでいる証拠を見つけて報告する",
      "3b9hq8": "残響の遺跡の封印",
+     "1vg2846": "錆びた小刀",
+     "14l95vp": "骨の杖",
      "mprzma": "「残響の遺跡の封印」に関わる残された証拠"
     }
    },
@@ -6333,6 +6336,8 @@
      "1nlesp7": "遺跡的回音",
      "1e1jtko": "替歐倫隊長調查迴響遺跡，找到封印鬆動的證據並回報",
      "3b9hq8": "迴響遺跡封印",
+     "1vg2846": "生鏽小刀",
+     "14l95vp": "骨製法杖",
      "mprzma": "與「迴響遺跡封印」相關的殘留證據"
     },
     "en": {
@@ -6439,6 +6444,8 @@
      "1nlesp7": "遺跡的回音",
      "1e1jtko": "替歐倫隊長調查迴響遺跡，找到封印鬆動的證據並回報",
      "3b9hq8": "迴響遺跡封印",
+     "1vg2846": "生鏽小刀",
+     "14l95vp": "骨製法杖",
      "mprzma": "與「迴響遺跡封印」相關的殘留證據"
     },
     "ja": {
@@ -6545,10 +6552,12 @@
      "1nlesp7": "遺跡的回音",
      "1e1jtko": "替歐倫隊長調查迴響遺跡，找到封印鬆動的證據並回報",
      "3b9hq8": "迴響遺跡封印",
+     "1vg2846": "生鏽小刀",
+     "14l95vp": "骨製法杖",
      "mprzma": "與「迴響遺跡封印」相關的殘留證據"
     }
    },
-   "translatedAt": 1797043271467
+   "translatedAt": 1797043894737
   },
   "drives": {
    "version": 1,
@@ -6586,12 +6595,12 @@
    "attempts": 1,
    "repairs": 1,
    "rollbacks": 0,
-   "lastAt": 1797043271459,
+   "lastAt": 1797043894729,
    "lastPhase": "MIGRATE",
    "lastIssues": [],
    "history": [
     {
-     "at": 1797043271459,
+     "at": 1797043894729,
      "phase": "MIGRATE",
      "changed": true,
      "rolledBack": false,

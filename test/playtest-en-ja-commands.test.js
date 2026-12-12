@@ -101,3 +101,28 @@ test("ruin results with the relic and the side quest translate fully",()=>{
  const line="你來到「核心遺構」。你在遺構中找到一件持久存在的遺物：與「迴響遺跡封印」相關的殘留證據。委託「遺跡的回音」有了進展。";
  for(const locale of ["en","ja"])assert.equal(hasLocaleLeak(translatedText(s,line,locale),locale),false,locale);
 });
+
+test("typed English and Japanese combat lines pick the right move and read in the player's language",async()=>{
+ const {combatAction}=await import("../src/combat-engine.js");
+ const cases={en:[["attack the goblin","ATTACK"],["cast Spark at the Goblin Shaman","CAST"],["defend","DEFEND"],["drink a healing potion","USE_ITEM"],["surrender now","SOCIAL"]],
+  ja:[["ゴブリンを攻撃する","ATTACK"],["ゴブリンシャーマンに火花の術を使う","CAST"],["防御する","DEFEND"],["回復薬を飲む","USE_ITEM"],["降伏しろ","SOCIAL"],["撤退する","RETREAT"]]};
+ for(const [locale,rows] of Object.entries(cases))for(const [typed,kind] of rows)withLocale(locale,()=>{
+  const s=world("combat"),r=combatAction(s,typed);
+  assert.equal(r.intent?.combatAction,kind,`${locale} "${typed}"`);
+  const shown=translatedText(s,String(r.summary||""),locale);
+  assert.equal(hasLocaleLeak(shown,locale),false,`${locale} "${typed}" leaked: ${shown}`);
+ });
+});
+
+test("combat result sentences translate, including position changes",()=>{
+ assert.equal(translateEngineSentences("你成功改變站位：近距離 → 近身。","en"),"You change position: near → close quarters.");
+ assert.equal(translateEngineSentences("ゴブリン 發動攻擊。","ja"),"ゴブリンが攻撃してきました。");
+});
+
+test("exploring deeper into an open ruin needs no AI",()=>{
+ for(const [locale,typed] of [["zh-Hant","往遺跡深處探索"],["en","explore deeper into the ruins"],["ja","遺跡の奥へ進む"]])withLocale(locale,()=>{
+  const s=world("dungeon"),as=fastLocalActionAssessment(s,typed);
+  assert.equal(as?.kind,"RISKY",`${locale} "${typed}"`);
+ });
+ withLocale("en",()=>assert.equal(fastLocalActionAssessment(world("dungeon"),"leave the ruins"),null));
+});

@@ -81,6 +81,31 @@ const RULES=[
  R(/^在不預設對方立場的前提下，建立可持續的交流並理解其自身目標。$/u,"Without assuming where they stand, build a lasting exchange and understand their own goals.","相手の立場を決めつけずに、続けられる交流を築き、相手自身の目的を理解します。"),
  R(/^尋找另一條獨立證據，確認目前理解是否能解釋已知現象。$/u,"Find another independent piece of evidence and check whether your current understanding explains what is known.","別の独立した証拠を探し、今の理解で既知の現象を説明できるか確かめます。"),
  R(/^根據已確認的證據、關係與後果，決定你願意承擔甚麼代價。$/u,"Based on the evidence, relationships and consequences you have confirmed, decide what price you are willing to pay.","確認した証拠、関係、結果をもとに、どんな代償を引き受けるかを決めます。"),
+ // Combat round results (combat-engine.js, social-conflict-engine.js).
+ R(/^你對 (.+?) 的攻擊取得效果。$/u,"Your attack on $1 lands.","$1への攻撃が決まりました。"),
+ R(/^你的戰術動作改變了 (.+?) 的處境。$/u,"Your tactical move changes $1's position.","あなたの戦術的な動きが$1の状況を変えました。"),
+ R(/^(.+?) 沒有接受你的交涉。$/u,"$1 does not accept your terms.","$1はあなたの交渉を受け入れませんでした。"),
+ R(/^你成功利用了環境中的「(.+?)」。$/u,'You make good use of "$1" in your surroundings.',"周囲の「$1」をうまく利用しました。"),
+ R(/^你成功改變站位：([A-Z_]+|近身|近距離|遠距離) → ([A-Z_]+|近身|近距離|遠距離)。$/u,m=>`You change position: ${zoneName(m[1],"en")} → ${zoneName(m[2],"en")}.`,m=>`立ち位置を変えました：${zoneName(m[1],"ja")} → ${zoneName(m[2],"ja")}。`),
+ R(/^主要目的沒有達成，但戰鬥局勢繼續推進。$/u,"You do not achieve your main aim, but the fight moves on.","主な目的は果たせませんでしたが、戦況は進んでいきます。"),
+ R(/^戰鬥局勢繼續推進。$/u,"The fight moves on.","戦況は進んでいきます。"),
+ R(/^你成功脫離了戰鬥。$/u,"You get clear of the fight.","戦闘から離脱しました。"),
+ R(/^你把這個回合用來協助同伴取得更好的位置。$/u,"You spend this round helping your companion into a better position.","このターンは、仲間がよい位置を取れるよう手助けしました。"),
+ R(/^你採取防禦姿態，準備承受接下來的攻勢。$/u,"You take a defensive stance and brace for the next attack.","防御の構えを取り、次の攻撃に備えました。"),
+ R(/^你的協助沒有完全形成優勢，但仍試圖替同伴分擔壓力。$/u,"Your help does not quite create an advantage, but you still try to take some pressure off your companion.","手助けは有利にまではつながりませんでしたが、仲間の負担を少しでも引き受けようとしました。"),
+ R(/^你的行動改變了戰場局勢。$/u,"Your action changes the state of the battlefield.","あなたの行動が戦場の状況を変えました。"),
+ R(/^(.+?) 發動攻擊。$/u,"$1 attacks.","$1が攻撃してきました。"),
+ R(/^(.+?) 的戰鬥方式發生變化。$/u,"$1 changes how it fights.","$1の戦い方が変わりました。"),
+ R(/^(.+?) 失去戰意並退出戰鬥。$/u,"$1 loses the will to fight and leaves the battle.","$1は戦意を失い、戦闘から退きました。"),
+ R(/^(.+?) 使用「(.+?)」，恢復了 (\d+) 點生命。$/u,'$1 uses "$2" and recovers $3 HP.',"$1は「$2」を使い、HPが$3回復しました。"),
+ R(/^你取得 (.+?)。$/u,"You obtain $1.","$1を手に入れました。"),
+ R(/^你得到 (\d+) (.+?) 賞金。$/u,"You receive a bounty of $1 $2.","賞金として$1$2を受け取りました。"),
+ R(/^(.+?) 拒絕了你的要求。$/u,"$1 refuses your demand.","$1はあなたの要求を拒みました。"),
+ R(/^(.+?) 的立場開始動搖，但尚未完全同意。$/u,"$1 begins to waver but has not fully agreed.","$1の立場は揺らぎ始めましたが、まだ完全には同意していません。"),
+ R(/^(.+?) 的抵抗意志被瓦解，選擇停止對抗。$/u,"$1's will to resist breaks, and they stop fighting.","$1は抵抗する意志をくじかれ、争うのをやめました。"),
+ R(/^(.+?) 沒有完全接受你的要求，而是提出了自己的條件。$/u,"$1 does not fully accept your demand and names their own terms instead.","$1はあなたの要求をすべては受け入れず、自分の条件を出してきました。"),
+ R(/^(.+?) 察覺到不對勁，對你的信任明顯下降。$/u,"$1 senses something is off, and their trust in you drops sharply.","$1は何かおかしいと気づき、あなたへの信頼が大きく下がりました。"),
+ R(/^(.+?) 對這次交涉產生更強烈的反感與戒備。$/u,"$1 grows more hostile and wary after this attempt to negotiate.","$1は今回の交渉で、いっそう反感と警戒を強めました。"),
  R(/^你還沒有學會「(.+?)」。$/u,'You have not learned "$1".',"「$1」はまだ習得していません。"),
  R(/^你還沒有學會這個法術。$/u,"You have not learned that spell.","その魔法はまだ習得していません。"),
  R(/^目前會的法術：(.+)。$/u,"Spells you know: $1.","使える魔法：$1。"),
@@ -152,6 +177,8 @@ function combatEndText(body,key){
   return part});
  return key==="en"?parts.join("; ")+".":parts.join("。")+"。"
 }
+const ZONES={ENGAGED:["close quarters","接近戦"],NEAR:["near","近距離"],FAR:["far","遠距離"],"近身":["close quarters","接近戦"],"近距離":["near","近距離"],"遠距離":["far","遠距離"]};
+function zoneName(id,key){const z=ZONES[id];return z?(key==="en"?z[0]:z[1]):id}
 const PREFIXES=[
  ["需要先滿足：","Requirement: ","先に満たす条件："], ["背包：","Inventory: ","持ち物："],["已知地點：","Known places: ","既知の場所："],["主線：","Main: ","メイン："],["支線：","Side: ","サブ："],
  ["交易無法完成：","Trade could not be completed: ","取引を完了できません："],
