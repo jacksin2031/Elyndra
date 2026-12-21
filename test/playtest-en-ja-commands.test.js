@@ -2,12 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {buildTestWorld} from "../scripts/build-test-world.mjs";
 import {migrateSave} from "../src/storage.js";
-import {fastLocalActionAssessment} from "../src/v06025-ai-client-hotfix.js?v=61012";
-import {performAction} from "../src/v06025-game-engine-hotfix.js?v=61012";
-import {translatedText,hasLocaleLeak} from "../src/v06011-locale-runtime-hotfix.js?v=61012";
-import {canonicalizeWorldNames,localizeWorldNames} from "../src/world-name-aliases.js?v=61012";
-import {translateEngineSentences} from "../src/engine-sentences.js?v=61012";
-import {parseDurationMinutes,isRestCommand,isWaitCommand,isNoteCommand,INVENTORY_COMMAND} from "../src/action-phrases.js?v=61012";
+import {fastLocalActionAssessment} from "../src/v06025-ai-client-hotfix.js?v=61013";
+import {performAction} from "../src/v06025-game-engine-hotfix.js?v=61013";
+import {translatedText,hasLocaleLeak} from "../src/v06011-locale-runtime-hotfix.js?v=61013";
+import {canonicalizeWorldNames,localizeWorldNames} from "../src/world-name-aliases.js?v=61013";
+import {translateEngineSentences} from "../src/engine-sentences.js?v=61013";
+import {parseDurationMinutes,isRestCommand,isWaitCommand,isNoteCommand,INVENTORY_COMMAND} from "../src/action-phrases.js?v=61013";
 
 // Playtest of the 「試煉之境」 test worlds with English and Japanese typed commands, no AI connected.
 const withLocale=(locale,fn)=>{const prev=globalThis.ELYNDRA_LOCALE;globalThis.ELYNDRA_LOCALE=locale;try{return fn()}finally{if(prev===undefined)delete globalThis.ELYNDRA_LOCALE;else globalThis.ELYNDRA_LOCALE=prev}};
