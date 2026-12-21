@@ -1,6 +1,7 @@
 import {recordDebug} from "./debug-telemetry.js?v=59012";
 import {createPipelineTrace,REPAIR_DISPOSITION,REPAIR_SEVERITY} from "./runtime-observability.js?v=59013";
 import {traditionalizeChineseText} from "./traditional-chinese-guard.js?v=59014";
+import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61013";
 
 // Deterministic repair gate. It may normalize, bind to existing Engine-owned data,
 // or remove unsupported claims. It MUST NOT invent Canon.
@@ -61,7 +62,7 @@ function transformStringValues(value,fn){if(typeof value==="string")return fn(va
 export function repairSceneCandidate(raw,{expectedOutcome="",locale=""}={}){
  const issues=[],dropped=[];if(!plain(raw))return finalize(null,raw,[issue("SCENE_NOT_OBJECT",REPAIR_DISPOSITION.REJECTED,REPAIR_SEVERITY.HARD_REJECT)]);
  if(!String(raw.outcome||"").trim()||!String(raw.narrative||"").trim()||!Array.isArray(raw.suggestions))return finalize(null,raw,[issue("SCENE_SHAPE_INCOMPLETE",REPAIR_DISPOSITION.REJECTED,REPAIR_SEVERITY.HARD_REJECT)]);
- const source=String(locale||"")==="zh-Hant"?transformStringValues(raw,traditionalizeChineseText):raw;if(!same(source,raw))issues.push(issue("LANGUAGE_TRADITIONALIZED",REPAIR_DISPOSITION.NORMALIZED,REPAIR_SEVERITY.RECOVERABLE));
+ const lang=String(locale||""),source=lang==="zh-Hant"?transformStringValues(raw,traditionalizeChineseText):lang==="zh-Hans"?transformStringValues(raw,toSimplifiedChinese):raw;if(!same(source,raw))issues.push(issue(lang==="zh-Hans"?"LANGUAGE_SIMPLIFIED":"LANGUAGE_TRADITIONALIZED",REPAIR_DISPOSITION.NORMALIZED,REPAIR_SEVERITY.RECOVERABLE));
  const value={...source,narrative:text(source.narrative,1800)};if("sceneTitle" in source)value.sceneTitle=text(source.sceneTitle,160);const expected=String(expectedOutcome||"").toUpperCase(),actual=String(source.outcome||"").toUpperCase();
  if(VALID_SCENE_OUTCOME.has(expected)&&actual!==expected){value.outcome=expected;issues.push(issue("OUTCOME_REBOUND",REPAIR_DISPOSITION.BOUND,REPAIR_SEVERITY.CONTRACT_VIOLATION))}else value.outcome=VALID_SCENE_OUTCOME.has(actual)?actual:expected||"FAILURE";
  const suggestions=[];for(const [index,row] of list(source.suggestions).entries()){const fixed=repairSuggestion(row,index);issues.push(...fixed.issues);if(fixed.value)suggestions.push(fixed.value);else dropped.push({index,reason:fixed.reason})}value.suggestions=suggestions.slice(0,4);if(list(source.suggestions).length>4)issues.push(issue("SUGGESTION_LIMIT_NORMALIZED",REPAIR_DISPOSITION.NORMALIZED,REPAIR_SEVERITY.RECOVERABLE));if(dropped.length)issues.push(issue("INVALID_SUGGESTIONS_DROPPED",REPAIR_DISPOSITION.DROPPED,REPAIR_SEVERITY.HARD_REJECT));return finalize(value,raw,issues,dropped)
