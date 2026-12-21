@@ -47,3 +47,27 @@ test("language leak detection only applies to en and ja scenes",async()=>{
  assert.equal(client.sceneLanguageLeak({narrative:"Hello",suggestions:[{label:"Look"}]},"en"),false);
  assert.equal(client.sceneLanguageLeak({narrative:"你好"},"zh-Hant"),false)
 });
+
+test("a scene whose narrative is not prose (Agnes once returned \"{}\") is rejected",()=>{
+ const out=repairSceneCandidate({outcome:"FAILURE",sceneTitle:"広場の霧",narrative:"{}",suggestions:[]},{expectedOutcome:"FAILURE",locale:"ja"});
+ assert.equal(out.value,null)
+});
+
+test("a malformed scene gets exactly one format retry and the retried scene is used",async()=>{
+ const bodies=[];
+ const server=createServer((req,res)=>{let b="";req.on("data",c=>b+=c);req.on("end",()=>{const body=JSON.parse(b);bodies.push(body);const sys=body.messages[0].content,isScene=/narrative/i.test(sys)&&!/operations/.test(sys.slice(0,400)),retry=/OUTPUT FORMAT CHECK/.test(sys);
+  const content=!isScene?JSON.stringify({baseRevision:0,operations:[]}):retry?JSON.stringify({outcome:"SUCCESS",sceneTitle:"Square",narrative:"The merchant lowers his voice and tells you about the echoes.",suggestions:[{label:"Ask about the echoes",kind:"SOCIAL"}]}):'{"outcome":"SUCCESS","sceneTitle":"Square","narrative":"{}"},{"suggestions":[]}';
+  res.writeHead(200,{"Content-Type":"application/json"});res.end(JSON.stringify({choices:[{message:{content}}]}))})});
+ await new Promise(r=>server.listen(0,"127.0.0.1",r));
+ const prior=globalThis.localStorage;globalThis.localStorage=memoryStorage();
+ try{
+  const settings=await appImport("ai-settings"),client=await appImport("ai-client"),locale=await appImport("locale-runtime"),adventure=await appImport("adventure-engine");
+  locale.saveLocale("en");
+  settings.saveAISettings({provider:"agnes",apiKey:"offline-test-key",endpoint:`http://127.0.0.1:${server.address().port}/v1/chat/completions`});
+  const state=migrateSave(buildTestWorld("town")),snapshot=adventure.buildSnapshot(state),roll={success:true,natural:15,total:17,dc:12,profile:{kind:"SOCIAL"}};
+  const jobs=client.startTurnAIJobs("Ask the merchant about the ruins",roll,snapshot,{stateSyncPlan:{mode:"ENGINE_ONLY",dirtyFlags:{},capabilities:[],immediateCapabilities:[]},baseRevision:0});
+  const scene=await jobs.playerAction;
+  assert.match(scene.narrative,/merchant lowers his voice/);
+  assert.equal(bodies.filter(b=>/OUTPUT FORMAT CHECK/.test(b.messages[0].content)).length,1)
+ }finally{server.close();if(prior===undefined)delete globalThis.localStorage;else globalThis.localStorage=prior;delete globalThis.ELYNDRA_LOCALE}
+});

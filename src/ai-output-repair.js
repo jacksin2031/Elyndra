@@ -1,7 +1,7 @@
 import {recordDebug} from "./debug-telemetry.js?v=59012";
 import {createPipelineTrace,REPAIR_DISPOSITION,REPAIR_SEVERITY} from "./runtime-observability.js?v=59013";
 import {traditionalizeChineseText} from "./traditional-chinese-guard.js?v=59014";
-import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61013";
+import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61014";
 
 // Deterministic repair gate. It may normalize, bind to existing Engine-owned data,
 // or remove unsupported claims. It MUST NOT invent Canon.
@@ -61,7 +61,7 @@ function repairSuggestion(input,index){
 function transformStringValues(value,fn){if(typeof value==="string")return fn(value);if(Array.isArray(value))return value.map(x=>transformStringValues(x,fn));if(plain(value)){const out={};for(const [k,v] of Object.entries(value))out[k]=transformStringValues(v,fn);return out}return value}
 export function repairSceneCandidate(raw,{expectedOutcome="",locale=""}={}){
  const issues=[],dropped=[];if(!plain(raw))return finalize(null,raw,[issue("SCENE_NOT_OBJECT",REPAIR_DISPOSITION.REJECTED,REPAIR_SEVERITY.HARD_REJECT)]);
- if(!String(raw.outcome||"").trim()||!String(raw.narrative||"").trim()||!Array.isArray(raw.suggestions))return finalize(null,raw,[issue("SCENE_SHAPE_INCOMPLETE",REPAIR_DISPOSITION.REJECTED,REPAIR_SEVERITY.HARD_REJECT)]);
+ if(!String(raw.outcome||"").trim()||!/\p{L}/u.test(String(raw.narrative||""))||!Array.isArray(raw.suggestions))return finalize(null,raw,[issue("SCENE_SHAPE_INCOMPLETE",REPAIR_DISPOSITION.REJECTED,REPAIR_SEVERITY.HARD_REJECT)]);
  const lang=String(locale||""),source=lang==="zh-Hant"?transformStringValues(raw,traditionalizeChineseText):lang==="zh-Hans"?transformStringValues(raw,toSimplifiedChinese):raw;if(!same(source,raw))issues.push(issue(lang==="zh-Hans"?"LANGUAGE_SIMPLIFIED":"LANGUAGE_TRADITIONALIZED",REPAIR_DISPOSITION.NORMALIZED,REPAIR_SEVERITY.RECOVERABLE));
  const value={...source,narrative:text(source.narrative,1800)};if("sceneTitle" in source)value.sceneTitle=text(source.sceneTitle,160);const expected=String(expectedOutcome||"").toUpperCase(),actual=String(source.outcome||"").toUpperCase();
  if(VALID_SCENE_OUTCOME.has(expected)&&actual!==expected){value.outcome=expected;issues.push(issue("OUTCOME_REBOUND",REPAIR_DISPOSITION.BOUND,REPAIR_SEVERITY.CONTRACT_VIOLATION))}else value.outcome=VALID_SCENE_OUTCOME.has(actual)?actual:expected||"FAILURE";
