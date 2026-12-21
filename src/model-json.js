@@ -102,6 +102,23 @@ function balancedModelJSONCandidates(value){
  return out
 }
 
+export function escapeModelStringControls(text){
+ const value=String(text??"");let out="",inString=false,escaped=false,changed=false;
+ for(const ch of value){
+  if(inString){
+   if(escaped){escaped=false;out+=ch;continue}
+   if(ch==="\\"){escaped=true;out+=ch;continue}
+   if(ch==='"'){inString=false;out+=ch;continue}
+   const code=ch.charCodeAt(0);
+   if(code<0x20){changed=true;out+=ch==="\n"?"\\n":ch==="\r"?"\\r":ch==="\t"?"\\t":"\\u"+code.toString(16).padStart(4,"0");continue}
+   out+=ch;continue
+  }
+  if(ch==='"')inString=true;
+  out+=ch
+ }
+ return changed?out:value
+}
+
 export function parseModelJSON(raw,options={}){
  parseLocale=String(options?.locale||activeModelLocale());
  const source=String(raw??"").trim().replace(/^```(?:json)?\s*/i,"").replace(/```$/,"").trim();
@@ -112,9 +129,12 @@ export function parseModelJSON(raw,options={}){
  const a=source.indexOf("{"),b=source.lastIndexOf("}");
  if(!structuredStart&&a>=0&&b>a&&(a!==0||b!==source.length-1))candidates.push(source.slice(a,b+1));
  let lastError=null;
- for(const candidate of [...new Set(candidates)]){
-  try{return parsedModelJSON(candidate)}
+ for(const rawCandidate of [...new Set(candidates)]){
+  try{return parsedModelJSON(rawCandidate)}
   catch(error){lastError=error}
+  // Models sometimes put raw newlines/tabs inside JSON strings ("Bad control character").
+  const candidate=escapeModelStringControls(rawCandidate);
+  if(candidate!==rawCandidate)try{return parsedModelJSON(candidate)}catch(error){lastError=error}
   const repaired=stripTrailingModelCommas(candidate);
   if(repaired!==candidate)try{return parsedModelJSON(repaired)}catch(error){lastError=error}
   const structural=insertMissingModelCommas(repaired);
