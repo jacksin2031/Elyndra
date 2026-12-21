@@ -31,27 +31,38 @@ export function languageIssue(text,locale,{simplifiedLeak,hasLocaleLeak}={}){
 
 function memoryStorage(){const data=new Map();return {get length(){return data.size},key:i=>[...data.keys()][i]??null,getItem:k=>data.has(k)?data.get(k):null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k),clear:()=>data.clear()}}
 
-export async function runAgnesLivePlaytest({apiKey=process.env.AGNES_API_KEY,endpoint=process.env.AGNES_API_URL,locales=Object.keys(PLAYTEST_ACTIONS),actions=PLAYTEST_ACTIONS,log=console.log}={}){
+function captureProviderResponses(){
+ const original=globalThis.fetch,rows=[];
+ globalThis.fetch=async(url,init)=>{
+  const response=await original(url,init);
+  try{const body=JSON.parse(String(init?.body||"{}"));const copy=response.clone();copy.text().then(text=>{let content=text;try{content=JSON.parse(text)?.choices?.[0]?.message?.content??text}catch{}rows.push({at:Date.now(),task:String(body?.messages?.[0]?.content||"").slice(0,40),status:response.status,content:String(content||"").slice(0,600)})}).catch(()=>{})}catch{}
+  return response
+ };
+ return {rows,restore:()=>{globalThis.fetch=original}}
+}
+
+export async function runAgnesLivePlaytest({apiKey=process.env.AGNES_API_KEY,endpoint=process.env.AGNES_API_URL,locales=Object.keys(PLAYTEST_ACTIONS),actions=PLAYTEST_ACTIONS,repeat=1,log=console.log}={}){
  const key=String(apiKey||"").trim();
  if(!key)return {status:"SKIPPED",turns:[],issues:[]};
  const hadStorage=Object.prototype.hasOwnProperty.call(globalThis,"localStorage"),priorStorage=globalThis.localStorage,priorLocale=globalThis.ELYNDRA_LOCALE;
  globalThis.localStorage=memoryStorage();
  if(!endpoint)globalThis.__ELYNDRA_FORCE_PROVIDER_PACING__=true;
- const turns=[],issues=[];
+ const turns=[],issues=[];let capture=null;
  try{
   const settings=await appImport("ai-settings"),client=await appImport("ai-client"),engine=await appImport("game-engine"),adventure=await appImport("adventure-engine"),sync=await appImport("state-sync"),locale=await appImport("locale-runtime");
   const {simplifiedChineseLeak}=await import("../src/traditional-chinese-guard.js");
   const {buildTestWorld}=await import("./build-test-world.mjs");
   const {migrateSave}=await import("../src/storage.js");
+  capture=captureProviderResponses();
   settings.saveAISettings({provider:"agnes",apiKey:key,...(endpoint?{endpoint:String(endpoint)}:{})});
   for(const id of locales){
    locale.saveLocale(id);
    const state=migrateSave(buildTestWorld("town"));
    locale.ensureWorldLocale?.(state,id);
    if(state.localization)state.localization.displayLocale=id;
-   for(const action of actions[id]||[]){
+   for(const action of (actions[id]||[]).flatMap(a=>Array(Math.max(1,repeat)).fill(a))){
     const row={locale:id,action,ok:false};turns.push(row);
-    const started=Date.now();
+    const started=Date.now(),issuesBefore=issues.length,responsesBefore=capture.rows.length;
     try{
      const assessment=await client.assessPlayerAction(state,action);
      row.assessment={source:assessment?.source,verdict:assessment?.verdict,kind:assessment?.kind};
@@ -76,11 +87,13 @@ export async function runAgnesLivePlaytest({apiKey=process.env.AGNES_API_KEY,end
      row.ok=!issues.some(x=>x.locale===id&&x.action===action);
     }catch(error){issues.push({locale:id,action,code:"TURN_THREW",detail:redact(error?.message||String(error),key).slice(0,240)})}
     row.ms=Date.now()-started;
+    if(issues.length>issuesBefore){await new Promise(r=>setTimeout(r,50));const raw=capture.rows.slice(responsesBefore).map(r=>`${r.status} ${redact(r.content,key).slice(0,280)}`);for(const issue of issues.slice(issuesBefore))issue.raw=raw}
     log(`${row.ok?"✓":"✗"} [${id}] ${action.slice(0,40)} … ${row.ms}ms ${row.mode||""} ${JSON.stringify(row.assessment||{})}`)
    }
   }
   return {status:issues.length?"FAILED":"PASSED",turns,issues}
  }finally{
+  capture?.restore();
   delete globalThis.__ELYNDRA_FORCE_PROVIDER_PACING__;
   if(priorLocale===undefined)delete globalThis.ELYNDRA_LOCALE;else globalThis.ELYNDRA_LOCALE=priorLocale;
   if(hadStorage)globalThis.localStorage=priorStorage;else delete globalThis.localStorage
@@ -93,11 +106,11 @@ if(import.meta.url===pathToFileURL(process.argv[1]||"").href){
  const arg=name=>{const i=process.argv.indexOf(name);return i>=0?process.argv[i+1]:""};
  const locales=arg("--locales")?arg("--locales").split(",").map(x=>x.trim()).filter(Boolean):undefined;
  try{
-  const result=await runAgnesLivePlaytest({locales});
+  const result=await runAgnesLivePlaytest({locales,repeat:Number(arg("--repeat"))||1});
   if(result.status==="SKIPPED"){if(process.argv.includes("--require")){annotate("error","AGNES_API_KEY_MISSING");process.exit(1)}annotate("warning","AGNES_API_KEY is not set; live playtest skipped.");process.exit(0)}
   const ok=result.turns.filter(t=>t.ok).length;
   annotate(result.issues.length?"error":"notice",`${result.status}: ${ok}/${result.turns.length} turns clean across ${[...new Set(result.turns.map(t=>t.locale))].join(", ")}`);
-  for(const issue of result.issues.slice(0,9))annotate("warning",`[${issue.locale}] ${issue.code} ${issue.detail||""} ${issue.sample?"« "+issue.sample+" »":""} :: ${issue.action.slice(0,60)}`);
+  for(const issue of result.issues.slice(0,9))annotate("warning",`[${issue.locale}] ${issue.code} ${issue.detail||""} ${issue.sample?"« "+issue.sample+" »":""} :: ${issue.action.slice(0,60)} :: RAW ${JSON.stringify(issue.raw||[]).slice(0,1500)}`);
   console.log(JSON.stringify(result,null,1));
   // Live AI output varies run to run: report issues as warnings, and only fail with --strict.
   process.exit(result.issues.length&&process.argv.includes("--strict")?1:0)

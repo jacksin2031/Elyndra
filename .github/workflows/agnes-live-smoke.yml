@@ -73,4 +73,4 @@ jobs:
       - name: Live Agnes playtest (zh-Hant, zh-Hans, en, ja)
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
-        run: node scripts/agnes-live-playtest.mjs
+        run: node scripts/agnes-live-playtest.mjs --repeat 2
