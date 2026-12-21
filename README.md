@@ -118,6 +118,14 @@ npm run cache:check
 npm run test:nondownload
 ```
 
+Agnes 真實 API 煙霧測試（會呼叫 2 次 Agnes，需要 API Key）：
+
+```bash
+AGNES_API_KEY=... node scripts/agnes-live-smoke.mjs --require
+```
+
+`.github/workflows/agnes-live-smoke.yml` 會用 repository secret `AGNES_API_KEY` 在 AI 相關檔案變更的 PR、push 到 `main` 或手動觸發時執行；沒有 secret 時只會留下警告，不會擋住 PR。Key 不會被印出或寫入檔案。
+
 GitHub Pages workflow 會在 Node 20 / Node 24 執行版本一致性、browser cache-bust dependency graph、JavaScript syntax、static i18n coverage 及 focused regression tests。Push 到 `main` 且測試通過後才會部署 Pages，之後再執行 live smoke verification。
 
 ## 目錄
