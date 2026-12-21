@@ -87,7 +87,7 @@ export async function runAgnesLivePlaytest({apiKey=process.env.AGNES_API_KEY,end
      row.ok=!issues.some(x=>x.locale===id&&x.action===action);
     }catch(error){issues.push({locale:id,action,code:"TURN_THREW",detail:redact(error?.message||String(error),key).slice(0,240)})}
     row.ms=Date.now()-started;
-    if(issues.length>issuesBefore){await new Promise(r=>setTimeout(r,50));const raw=capture.rows.slice(responsesBefore).map(r=>`${r.status} ${redact(r.content,key).slice(0,280)}`);for(const issue of issues.slice(issuesBefore))issue.raw=raw}
+    if(issues.length>issuesBefore){await new Promise(r=>setTimeout(r,400));const raw=capture.rows.slice(responsesBefore).map(r=>`${r.status} ${redact(r.content,key).slice(0,280)}`);for(const issue of issues.slice(issuesBefore))issue.raw=raw}
     log(`${row.ok?"✓":"✗"} [${id}] ${action.slice(0,40)} … ${row.ms}ms ${row.mode||""} ${JSON.stringify(row.assessment||{})}`)
    }
   }
