@@ -9,7 +9,7 @@ import {directorHistorySnapshot,validateWorldHistory} from "./world-history.js?v
 import {timelineAuthoringSlots,bindTimelineAuthoringSlots,validateWorldTimeline} from "./world-timeline.js?v=57025";
 import {playerWeatherSnapshot} from "./weather-engine.js?v=57025";
 import {createGenerationDiagnostics,recordGenerationStage,finalizeGenerationDiagnostics,normalizeWorldEvaluation,fallbackWorldEvaluation,applyWorldRepairPatch,applyFallbackRecoveryPatch,validateExpansionProvenance,backgroundQualitySnapshot} from "./world-quality.js?v=57025";
-import {WORLD_ARCHITECT_SKILL_DIRECTIVE,buildWorldArchitectBrief,worldArchitectRequiredSchema,worldDesignLogicIssues,fallbackWorldDesignLogic,repairWorldDesignLogic} from "./world-architect-skill.js?v=61013";
+import {WORLD_ARCHITECT_SKILL_DIRECTIVE,buildWorldArchitectBrief,worldArchitectRequiredSchema,worldDesignLogicIssues,fallbackWorldDesignLogic,repairWorldDesignLogic} from "./world-architect-skill.js?v=61014";
 import {parseModelJSON as parseJSON} from "./model-json.js?v=57025";
 import {npcBehaviorSnapshot} from "./player-experience.js?v=57028";
 import {normalizeActionIntent} from "./action-intent.js?v=57025";
@@ -17,7 +17,7 @@ import {buildTurnOutcomeKernel,turnDirectorMode as sharedTurnDirectorMode} from 
 import {ACTION_ASSESS_SYSTEM as SHARED_ACTION_ASSESS_SYSTEM,DEFERRED_TURN_SCHEMA as SHARED_DEFERRED_TURN_SCHEMA,sceneNarratorSystem,stateDirectorSystem,statePatchDirectorSystem} from "./ai-runtime-contracts.js?v=59000";
 import {planStateSync,validateStatePatch} from "./state-sync.js?v=57025";
 import {originNpcContext,originOpeningContract} from "./origin-runtime.js?v=57025";
-import {questContinuitySnapshot} from "./quest-engine.js?v=61013";
+import {questContinuitySnapshot} from "./quest-engine.js?v=61014";
 import {originComplianceSchema,fallbackOriginCompliance,evaluateOriginOpeningCompliance} from "./origin-opening-compliance.js?v=61002";
 import {historyDepthSnapshot} from "./history-depth.js?v=57025";
 import {knowledgeCanRevealCanon} from "./knowledge-model.js?v=57025";
@@ -28,13 +28,13 @@ import {WORLD_TRADITIONAL_CHINESE_CONTRACT,simplifiedChineseLeak} from "./tradit
 import {loadLocale,normalizeLocale,languageContract,registerLocalizedOutput,hasLocaleLeak} from "./locale-runtime.js?v=60010";
 import {repairAiOutput,isLocationTypeInstruction} from "./ai-output-repair.js?v=59014";
 import {recordDebug} from "./debug-telemetry.js?v=59012";
-import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61013";
-import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61013";
+import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61014";
+import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61014";
 import {needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
 import {isNpcPresent as npcHere} from "./world-registry.js?v=57025";
-import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61013";
-import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61013";
+import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61014";
+import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61014";
 const API_BASE=(globalThis.ELYNDRA_API_BASE||"").replace(/\/$/,"");
 const apiPath=path=>API_BASE?API_BASE+path:path;
 async function post(path,body,options={}){const serverToken=String(globalThis.ELYNDRA_API_TOKEN||"").trim(),r=await fetch(apiPath(path),{method:"POST",signal:options?.signal,headers:{"Content-Type":"application/json",...(serverToken?{Authorization:`Bearer ${serverToken}`}:{})},body:JSON.stringify({...body,locale:normalizeLocale(body?.locale||loadLocale())})});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||`AI_HTTP_${r.status}`);const data=await r.json();registerLocalizedOutput(data,normalizeLocale(body?.locale||loadLocale()));return data}
@@ -587,6 +587,8 @@ export function verifiedStatePatch(raw,context={}){
  }
  return repaired.value
 }
+const SCENE_SHAPE_RETRYABLE=/AI_SCENE_REJECTED:.*(?:SCENE_SHAPE_INCOMPLETE|SCENE_NOT_OBJECT)|INVALID_MODEL_JSON|EMPTY_AI_RESPONSE/i;
+export const SCENE_SHAPE_REMINDER="OUTPUT FORMAT CHECK: The previous answer was not one valid scene object. Return exactly ONE JSON object with non-empty string fields outcome, sceneTitle and narrative (real prose, never \"{}\" or JSON) and a suggestions array. No markdown fences, no second object.";
 export function sceneLanguageLeak(scene,locale){
  const id=normalizeLocale(locale);if(id!=="en"&&id!=="ja")return false;
  const texts=[scene?.narrative,scene?.sceneTitle,...(Array.isArray(scene?.suggestions)?scene.suggestions.map(x=>typeof x==="string"?x:x?.label):[])];
@@ -612,10 +614,16 @@ export function startTurnAIJobs(action,roll,snapshot,options={}){
   }).then(raw=>verifiedSceneOutput(parseJSON(raw),{expectedOutcome:kernel.result?.success===true?"SUCCESS":"FAILURE",locale:repairLocale,turnId:repairTurnId}));
   // Live playtests showed the scene narrator sometimes answering in Chinese for en/ja players.
   // Chinese variants are normalized deterministically in repair; en/ja get one stricter retry.
+  // A malformed scene (broken JSON, missing narrative or suggestions) also gets one retry before
+  // the caller falls back to Engine narration; there is never more than one extra scene request.
   const playerAction=requestScene().then(scene=>{
    if(!sceneLanguageLeak(scene,repairLocale))return scene;
    recordDebug("SCENE_LANGUAGE_RETRY",{locale:repairLocale,action:String(action||"").slice(0,180)});
    return requestScene(sceneLanguageReminder(repairLocale)).then(retry=>sceneLanguageLeak(retry,repairLocale)?scene:retry,()=>scene)
+  },error=>{
+   if(options?.signal?.aborted||!SCENE_SHAPE_RETRYABLE.test(String(error?.message||"")))throw error;
+   recordDebug("SCENE_SHAPE_RETRY",{locale:repairLocale,action:String(action||"").slice(0,180),error:String(error?.message||"").slice(0,160)});
+   return requestScene(SCENE_SHAPE_REMINDER)
   });
   const stateSync=immediateStateAI?directChat({
    aiTask:plan.mode==="DEEP"?"turn_state_deep":"turn_state_fast",signal:options?.signal,
