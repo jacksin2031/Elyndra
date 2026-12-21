@@ -68,7 +68,7 @@ export async function runAgnesLiveSmoke({apiKey=process.env.AGNES_API_KEY,endpoi
   const assessment=await client.assessPlayerAction(state,ACTION_PROBE);
   const latency=Date.now()-t1;
   const okSource=assessment?.source==="AI"||assessment?.source==="AI_RETRY";
-  const okVerdict=["ALLOW","BLOCK"].includes(String(assessment?.verdict||"").toUpperCase());
+  const okVerdict=["ALLOW","ADJUST","BLOCK"].includes(String(assessment?.verdict||"").toUpperCase());
   checks.push({name:"action_assessment",ok:okSource&&okVerdict,latencyMs:latency,source:assessment?.source,verdict:assessment?.verdict,kind:assessment?.kind,aiError:assessment?.aiError?redact(assessment.aiError,key).slice(0,240):undefined});
   if(!okSource)throw new Error(`ACTION_ASSESSMENT_NOT_AI: source=${assessment?.source} ${redact(assessment?.aiError||"",key).slice(0,240)}`);
   if(!okVerdict)throw new Error(`ACTION_ASSESSMENT_BAD_VERDICT: ${assessment?.verdict}`);
