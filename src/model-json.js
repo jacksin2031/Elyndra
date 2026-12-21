@@ -70,7 +70,12 @@ function closeUnfinishedModelJSON(value){
   if(ch==='"'){inString=true;continue}
   if(ch==='{')stack.push('}');else if(ch==='[')stack.push(']');else if(ch==='}'||ch===']'){if(stack.at(-1)!==ch)return value;stack.pop()}
  }
- if(inString||!stack.length||stack.length>4)return value;
+ if(inString){
+  // Output cut off mid-string (token limit): end the string, then close the open containers.
+  const closedString=(escaped?value.slice(0,-1):value)+'"';
+  return stack.length&&stack.length<=4?closedString+[...stack].reverse().join(''):value
+ }
+ if(!stack.length||stack.length>4)return value;
  return value+[...stack].reverse().join('')
 }
 
