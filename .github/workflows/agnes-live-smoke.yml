@@ -2,7 +2,7 @@ name: Agnes live smoke
 
 # Calls the real Agnes API with the repository secret AGNES_API_KEY to verify that
 # the Direct AI transport and one structured gameplay call still work end to end.
-# Makes 2 provider requests per run. Never runs for pull requests from forks.
+# The smoke step makes 2 provider requests; the playtest step plays ~9 real turns. Never runs for pull requests from forks.
 
 on:
   pull_request:
@@ -14,7 +14,15 @@ on:
       - 'src/locale-runtime.js'
       - 'src/prompt-language-contract.js'
       - 'scripts/agnes-live-smoke.mjs'
+      - 'scripts/agnes-live-playtest.mjs'
+      - 'scripts/browser-import-map*.mjs'
       - 'scripts/build-test-world.mjs'
+      - 'src/game-engine.js'
+      - 'src/v06*-ai-client-hotfix.js'
+      - 'src/v06*-game-engine-hotfix.js'
+      - 'src/state-sync.js'
+      - 'src/traditional-chinese-guard.js'
+      - 'index.html'
       - '.github/workflows/agnes-live-smoke.yml'
   push:
     branches: [main]
@@ -22,6 +30,8 @@ on:
       - 'src/ai-*.js'
       - 'src/v06028-ai-settings-hotfix.js'
       - 'scripts/agnes-live-smoke.mjs'
+      - 'scripts/agnes-live-playtest.mjs'
+      - 'index.html'
       - '.github/workflows/agnes-live-smoke.yml'
   workflow_dispatch:
     inputs:
@@ -41,7 +51,7 @@ jobs:
   agnes:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -59,3 +69,8 @@ jobs:
           else
             node scripts/agnes-live-smoke.mjs
           fi
+
+      - name: Live Agnes playtest (zh-Hant, zh-Hans, en, ja)
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: node scripts/agnes-live-playtest.mjs

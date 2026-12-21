@@ -11,6 +11,7 @@
 // The API key is never printed, written to disk, or included in thrown errors.
 // Only 2 provider requests are made, well inside the 15 RPM Agnes free-tier pacing policy.
 import {pathToFileURL} from "node:url";
+import {appImport} from "./browser-import-map.mjs";
 
 const ACTION_PROBE="試著攀上廣場鐘樓的屋頂，看看鎮外的道路";
 
@@ -48,10 +49,11 @@ export async function runAgnesLiveSmoke({apiKey=process.env.AGNES_API_KEY,endpoi
  globalThis.localStorage=memoryStorage();
  const checks=[];
  try{
-  const settings=await import("../src/ai-settings.js");
-  const client=await import("../src/ai-client.js");
+  // Load the same module graph the browser runs (import map → current hotfix wrappers).
+  const settings=await appImport("ai-settings");
+  const client=await appImport("ai-client");
   const {buildTestWorld}=await import("./build-test-world.mjs");
-  const telemetry=await import("../src/debug-telemetry.js");
+  const telemetry=await appImport("debug-telemetry");
   // Honor the browser's Agnes free-tier pacing for real provider calls (Node skips pacing by default).
   if(!endpoint)globalThis.__ELYNDRA_FORCE_PROVIDER_PACING__=true;
   settings.saveAISettings({provider:"agnes",apiKey:key,...(endpoint?{endpoint:String(endpoint)}:{})});
