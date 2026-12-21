@@ -161,7 +161,7 @@ test("adaptive reasoning-capable providers reserve visible completion budget",()
  assert.equal(providerTokenBudget("openai","adaptive","identity",500),500);
  assert.equal(providerTokenBudget("agnes","adaptive","identity",500),900);
  assert.equal(providerTokenBudget("agnes","standard","geography",800),900);
- assert.equal(providerTokenBudget("agnes","adaptive","scene",760),1100);
+ assert.equal(providerTokenBudget("agnes","adaptive","scene",760),1600);
  assert.equal(providerTokenBudget("agnes","adaptive","turn_state_fast",650),800);
  assert.equal(providerTokenBudget("agnes","adaptive","core_rules",900),6000);
  assert.equal(providerTokenBudget("agnes","adaptive","core_anchor",1000),1200);
@@ -236,7 +236,7 @@ test("Agnes structured JSON requests keep completion budget instead of reasoning
  try{
   clearAISettings();saveAISettings({provider:"agnes",apiKey:"a",endpoint:PROVIDERS.agnes.endpoint,optimization:"adaptive"});
   globalThis.fetch=async(url,init)=>{body=JSON.parse(init.body);return {ok:true,json:async()=>({choices:[{finish_reason:"stop",message:{content:'{"ok":true}'}}]})}};
-  for(const [task,requested,expected] of [["identity",500,900],["scene",760,1100],["turn_state_fast",650,800],["core_rules",900,6000],["core_anchor",1000,1200],["future",1200,4096],["cast",950,1800],["runtime_expansion",900,1600]]){
+  for(const [task,requested,expected] of [["identity",500,900],["scene",760,1600],["turn_state_fast",650,800],["core_rules",900,6000],["core_anchor",1000,1200],["future",1200,4096],["cast",950,1800],["runtime_expansion",900,1600]]){
    assert.equal(await directChat({system:"s",user:"u",aiTask:task,maxOutputTokens:requested,timeoutMs:5000,retryOnTimeout:false}),'{"ok":true}');
    assert.equal("reasoning_effort" in body,false,task);
    assert.equal(body.max_tokens,expected,task)

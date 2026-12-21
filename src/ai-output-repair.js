@@ -1,7 +1,7 @@
 import {recordDebug} from "./debug-telemetry.js?v=59012";
 import {createPipelineTrace,REPAIR_DISPOSITION,REPAIR_SEVERITY} from "./runtime-observability.js?v=59013";
 import {traditionalizeChineseText} from "./traditional-chinese-guard.js?v=59014";
-import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61015";
+import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61016";
 
 // Deterministic repair gate. It may normalize, bind to existing Engine-owned data,
 // or remove unsupported claims. It MUST NOT invent Canon.

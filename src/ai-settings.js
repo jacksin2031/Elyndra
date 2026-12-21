@@ -19,7 +19,7 @@ export function clearAISettings(provider){if(!provider){localStorage.removeItem(
 export function hasDirectAI(){const s=loadAISettings();return Boolean(s.endpoint&&s.model&&s.apiKey)}
 const AI_TASK_TIER={action:"FAST",autotest_decision:"FAST",narration:"FAST",translation:"FAST",helper:"FAST",npc:"FAST",scene:"FAST",turn_state_fast:"FAST",identity:"FAST",geography:"FAST",society:"FAST",cast:"FAST",origin_opening_compliance:"FAST",core_anchor:"BALANCED",turn_state:"BALANCED",turn_deferred:"BALANCED",runtime_expansion:"BALANCED",turn_state_deep:"IMPORTANT",core_rules:"IMPORTANT",history:"IMPORTANT",future:"BALANCED",quality:"CRITICAL",quality_repair:"CRITICAL",recovery:"CRITICAL",runtime_quality:"CRITICAL",runtime_repair:"CRITICAL"};
 export function optimizationTier(aiTask="general"){return AI_TASK_TIER[String(aiTask||"").toLowerCase()]||"BALANCED"}
-const AGNES_STRUCTURED_OUTPUT_FLOORS={action:800,autotest_decision:800,scene:1100,turn_state_fast:800,identity:900,geography:900,society:2600,cast:1800,origin_opening_compliance:900,core_anchor:1200,core_rules:6000,future:4096,runtime_expansion:1600,runtime_quality:2400};
+const AGNES_STRUCTURED_OUTPUT_FLOORS={action:800,autotest_decision:800,scene:1600,turn_state_fast:800,identity:900,geography:900,society:2600,cast:1800,origin_opening_compliance:900,core_anchor:1200,core_rules:6000,future:4096,runtime_expansion:1600,runtime_quality:2400};
 const AI_TASK_TIMEOUT_FLOORS={future:70000,origin_opening_compliance:35000};
 const PLAYER_TASK_TIMEOUT_CEILINGS={action:7000,scene:8000,turn_state_fast:7000,turn_state_deep:9000};
 const agnesStructuredOutputFloor=aiTask=>AGNES_STRUCTURED_OUTPUT_FLOORS[String(aiTask||"").toLowerCase()]||0;
