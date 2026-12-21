@@ -21,6 +21,7 @@ on:
       - 'src/v06*-ai-client-hotfix.js'
       - 'src/v06*-game-engine-hotfix.js'
       - 'src/state-sync.js'
+      - 'src/model-json.js'
       - 'src/traditional-chinese-guard.js'
       - 'index.html'
       - '.github/workflows/agnes-live-smoke.yml'
@@ -31,6 +32,7 @@ on:
       - 'src/v06028-ai-settings-hotfix.js'
       - 'scripts/agnes-live-smoke.mjs'
       - 'scripts/agnes-live-playtest.mjs'
+      - 'src/model-json.js'
       - 'index.html'
       - '.github/workflows/agnes-live-smoke.yml'
   workflow_dispatch:
