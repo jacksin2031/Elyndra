@@ -10,7 +10,7 @@ import {tickMainQuest,evaluateQuestState} from "./quest-engine.js?v=60005";
 import {exploreDungeon} from "./dungeon-engine.js?v=57025";
 import {resolveTalentAction} from "./talent-engine.js?v=60004";
 import {buildResolutionOutcome} from "./resolution-engine.js?v=60000";
-import {commitResolutionConsequences,primeStallBreaker,noteTurnQuietness} from "./consequence-engine.js?v=61011";
+import {commitResolutionConsequences,primeStallBreaker,noteTurnQuietness} from "./consequence-engine.js?v=61012";
 import {mitigateTravelFailureWithTalent,useImprovisedToolTalent} from "./talent-rules.js?v=60004";
 import {resolveItemAction,ensureItemRuntime,needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {findTravelPlan,locationAccessStatus,travelTo} from "./travel-engine.js?v=57025";
@@ -20,7 +20,7 @@ import {playerVisibleLocationName} from "./player-location-visibility.js?v=57025
 import {playerVisibleNpcName} from "./player-entity-visibility.js?v=57029";
 import {resolveSocialAction} from "./social-conflict-engine.js?v=60002";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
-import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61011";
+import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61012";
 import {inviteCompanion,acceptCompanionOffer,dismissCompanion} from "./npc-engine.js?v=57028";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const clean=(v,max=180)=>typeof v==="string"?v.trim().slice(0,max):"";

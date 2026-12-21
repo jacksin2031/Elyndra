@@ -100,17 +100,26 @@ export function openInventoryUI(state,openModal,persist,runAction,{category="ALL
 }
 
 export function saveManagerCapabilities(state){const loaded=Boolean(state&&typeof state==="object"&&state.world&&state.player);return {canSave:loaded,canExport:loaded}}
+export function saveManagerModalHtml({capabilities={canSave:false,canExport:false},errorMessage="",auto=null,slots=[null,null,null]}={}){
+ const disabled=allowed=>allowed?"":' disabled aria-disabled="true"';
+ let rows="";
+ slots.forEach((s,index)=>{
+  const n=index+1;
+  rows+='<div class="lore-item"><small>SLOT '+n+'</small><h3>'+(s?esc(s.saveLabel||("手動存檔 "+n)):"空存檔槽")+'</h3><p>'+(s?(esc(s.worldName)+" · Day "+s.day+" · "+esc(s.location)+"<br><small>"+esc(s.savedAt)+"</small>"):"尚未保存")+'</p><div class="settings-actions"><button class="primary" data-save-slot="'+n+'"'+disabled(capabilities.canSave)+'>保存</button>'+(s?'<button class="secondary" data-load-slot="'+n+'">讀取</button><button class="ghost danger-ghost" data-delete-slot="'+n+'">刪除</button>':"")+'</div></div>';
+ });
+ return '<div class="eyebrow">SAVE SYSTEM · LOCAL FIRST</div><h2>存檔管理</h2><p class="muted">遊戲仍會自動存檔；另外提供 3 個手動存檔槽。每個存檔包含角色狀態、任務、筆記、背包、配方、世界地圖與世界設定。</p>'
+  +(capabilities.canSave?"":'<p class="muted">目前未載入世界；仍可讀取或匯入存檔，但不能保存或匯出。</p>')
+  +(errorMessage?'<p role="alert">'+esc(errorMessage)+'</p>':"")
+  +'<div class="lore-list"><div class="lore-item"><small>AUTOSAVE</small><h3>'+(auto?esc(auto.worldName):"尚無自動存檔")+'</h3><p>'+(auto?("Day "+auto.day+" · "+esc(auto.location)+"<br><small>"+esc(auto.savedAt)+"</small>"):"—")+'</p></div>'
+  +rows
+  +'<div class="lore-item"><div class="settings-actions"><button id="exportBtn" class="secondary"'+disabled(capabilities.canExport)+'>匯出 .elyndra</button><button id="importBtn" class="secondary">匯入 .elyndra</button></div></div></div>'
+}
 export async function openSaveManagerUI(state,openModal,{onLoad,onImport,errorMessage=""}={}){
  const capabilities=saveManagerCapabilities(state);
  const saves=await listWorldSaves().catch(()=>[]);
  const byId=new Map(saves.map(x=>[x.id,x]));
- let rows="";
- for(let n=1;n<=3;n++){
-  const id="slot-"+n,s=byId.get(id);
-  rows+='<div class="lore-item"><small>SLOT '+n+'</small><h3>'+(s?esc(s.saveLabel||("手動存檔 "+n)):"空存檔槽")+'</h3><p>'+(s?(esc(s.worldName)+" · Day "+s.day+" · "+esc(s.location)+"<br><small>"+esc(s.savedAt)+"</small>"):"尚未保存")+'</p><div class="settings-actions"><button class="primary" data-save-slot="'+n+'">保存</button>'+(s?'<button class="secondary" data-load-slot="'+n+'">讀取</button><button class="ghost danger-ghost" data-delete-slot="'+n+'">刪除</button>':"")+'</div></div>';
- }
  const auto=byId.get("autosave");
- openModal('<div class="eyebrow">SAVE SYSTEM · LOCAL FIRST</div><h2>存檔管理</h2><p class="muted">遊戲仍會自動存檔；另外提供 3 個手動存檔槽。每個存檔包含角色狀態、任務、筆記、背包、配方、世界地圖與世界設定。</p>${capabilities.canSave?"":"<p class=\"muted\">目前未載入世界；仍可讀取或匯入存檔，但不能保存或匯出。</p>"}${errorMessage?`<p role="alert">${esc(errorMessage)}</p>`:""}<div class="lore-list"><div class="lore-item"><small>AUTOSAVE</small><h3>'+(auto?esc(auto.worldName):"尚無自動存檔")+'</h3><p>'+(auto?("Day "+auto.day+" · "+esc(auto.location)+"<br><small>"+esc(auto.savedAt)+"</small>"):"—")+'</p></div>'+rows+'<div class="lore-item"><div class="settings-actions"><button id="exportBtn" class="secondary" ${capabilities.canExport?"":"disabled aria-disabled=\"true\""}>匯出 .elyndra</button><button id="importBtn" class="secondary">匯入 .elyndra</button></div></div></div>');
+ openModal(saveManagerModalHtml({capabilities,errorMessage,auto,slots:[1,2,3].map(n=>byId.get("slot-"+n)||null)}));
  qsa("#modalContent [data-save-slot]").forEach(b=>b.onclick=async()=>{if(!capabilities.canSave)return;const n=Number(b.dataset.saveSlot),label=prompt("存檔名稱","手動存檔 "+n);if(label==null)return;try{await saveWorldSlot(state,n,label);await openSaveManagerUI(state,openModal,{onLoad,onImport})}catch(e){await openSaveManagerUI(state,openModal,{onLoad,onImport,errorMessage:"保存失敗："+(e?.message||String(e))})}});
  qsa("#modalContent [data-load-slot]").forEach(b=>b.onclick=async()=>{const loaded=await loadWorldSlot(Number(b.dataset.loadSlot));if(loaded&&onLoad)await onLoad(loaded)});
  qsa("#modalContent [data-delete-slot]").forEach(b=>b.onclick=async()=>{if(!confirm("確定刪除這個手動存檔？"))return;await deleteWorldSlot(Number(b.dataset.deleteSlot));await openSaveManagerUI(state,openModal,{onLoad,onImport})});
