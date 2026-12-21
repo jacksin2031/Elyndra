@@ -7,9 +7,9 @@ import {initCreatorConsole,setCreatorConsoleStep,syncCreatorConsolePreview} from
 import {initWorldStyleLibrary} from "./src/world-style-library.js?v=61002";
 import {initWorldAmbience} from "./src/world-ambience.js?v=61002";
 import {SUPPORTED_LOCALES,loadLocale,saveLocale,normalizeLocale,uiText,uiFormat,applyDocumentLocale,ensureWorldLocale,translatedText,sessionTranslatedText,hasLocaleLeak,missingVisibleTranslations,applyTranslationBundle,applyWorldLocaleToDocument,applySessionTranslationBundle,applySessionLocaleToDocument,documentTranslationCandidates} from "./src/locale-runtime.js?v=60010";
-import {localizedStaticText} from "./src/v0594-static-i18n.js?v=61010";
-import {localizeEngineActionLabel} from "./src/action-label-templates.js?v=61010";
-import {rollGradeText,rollSkillText,skillKindText} from "./src/roll-text.js?v=61010";
+import {localizedStaticText} from "./src/v0594-static-i18n.js?v=61011";
+import {localizeEngineActionLabel} from "./src/action-label-templates.js?v=61011";
+import {rollGradeText,rollSkillText,skillKindText} from "./src/roll-text.js?v=61011";
 import {loadAISettings,saveAISettings,selectAIProvider,clearAISettings,testDirectAI,setDirectAIRuntimeControl,clearDirectAIRuntimeControl,providerRateLimitSnapshot,PROVIDERS} from "./src/ai-settings.js?v=60010";
 import {newGame,validateWorld,applyWorldCandidate,WORLD_CONSTITUTION} from "./src/world-engine.js?v=59014";
 import {aiHealth,generateWorldCandidate,talkToDynamicNpc,startTurnAIJobs,generateStatePatch,generateRegionExpansion,runWorldQualityCritic,generateHistoryDeepening,askTravelHelper,assessPlayerAction,fastLocalActionAssessment,translateVisibleWorld} from "./src/ai-client.js?v=60010";
@@ -28,14 +28,14 @@ import {ensureNpcRuntime,findNpc,inviteCompanion,acceptCompanionOffer,dismissCom
 import {applyNpcConversationTurn} from "./src/npc-conversation.js?v=60005";
 import {planNpcConversationAction} from "./src/npc-agency-engine.js?v=60004";
 import {ensureFactionRuntime} from "./src/faction-engine.js?v=57025";
-import {ensureCharacter,combatAction,combatSnapshot,recoverFromDefeat,xpNeeded} from "./src/combat-engine.js?v=60006";import {combatHudModel,renderCombatHud} from "./src/combat-hud.js?v=61010";
+import {ensureCharacter,combatAction,combatSnapshot,recoverFromDefeat,xpNeeded} from "./src/combat-engine.js?v=60006";import {combatHudModel,renderCombatHud} from "./src/combat-hud.js?v=61011";
 import {ensureQuestProgress,ensureMainQuest,questSnapshot,evaluateQuestState} from "./src/quest-engine.js?v=60005";
 import {ensureCrisis} from "./src/crisis-engine.js?v=57025";
 import {visibleLore,resolveLocalLoreAction} from "./src/lore-engine.js?v=57025";
 import {playerVisibleEvents} from "./src/event-visibility.js?v=57025";
 import {loadJevSettings,saveJevSettings,clearJevSettings,testJev,routeAction} from "./src/jev-router.js?v=57025";
-import {loadBrowserDecisionSettings,saveBrowserDecisionSettings,BROWSER_DECISION_MODEL} from "./src/browser-decision-settings.js?v=61010";
-import {browserDecisionStatus,runBrowserDecisionBenchmark,runBrowserDecisionTaskBenchmark,classifyBrowserActionShadow,recordBrowserDecisionAssessmentComparison,evaluateActionLegalityShadow,recordBrowserDecisionLegalityComparison,evaluateNarrativeConsistencyShadow,recordBrowserDecisionNarrativeComparison,disposeBrowserDecisionRuntime} from "./src/browser-decision-runtime.js?v=61010";
+import {loadBrowserDecisionSettings,saveBrowserDecisionSettings,BROWSER_DECISION_MODEL} from "./src/browser-decision-settings.js?v=61011";
+import {browserDecisionStatus,runBrowserDecisionBenchmark,runBrowserDecisionTaskBenchmark,classifyBrowserActionShadow,recordBrowserDecisionAssessmentComparison,evaluateActionLegalityShadow,recordBrowserDecisionLegalityComparison,evaluateNarrativeConsistencyShadow,recordBrowserDecisionNarrativeComparison,disposeBrowserDecisionRuntime} from "./src/browser-decision-runtime.js?v=61011";
 import {getWorldStylePreset} from "./src/world-style-presets.js?v=57025";
 import {randomWorldSettings} from "./src/world-randomizer.js?v=57025";
 import {createWorldCreationDraft,compileWorldCreation,validateWorldCreationCandidate,applyWorldCreationState,buildWorldContract,worldContractHtml,DIFFICULTY_PRESETS} from "./src/world-creation.js?v=60010";
@@ -49,7 +49,7 @@ import {initializeWeather,weatherUiSnapshot} from "./src/weather-engine.js?v=570
 import {ensureSurvival,survivalSnapshot} from "./src/survival-engine.js?v=57025";
 import {ensureMagicRuntime} from "./src/magic-engine.js?v=57025";
 import {ensureTravelNetwork,travelSnapshot} from "./src/travel-engine.js?v=57025";
-import {ensureDungeonSites,dungeonSnapshot,currentDungeon} from "./src/dungeon-engine.js?v=57025";import {dungeonMapModel,renderDungeonMap,dungeonRoomAction,dungeonStepTarget} from "./src/dungeon-map.js?v=61010";
+import {ensureDungeonSites,dungeonSnapshot,currentDungeon} from "./src/dungeon-engine.js?v=57025";import {dungeonMapModel,renderDungeonMap,dungeonRoomAction,dungeonStepTarget} from "./src/dungeon-map.js?v=61011";
 import {ensureTalents,talentSnapshot,learnTalent} from "./src/talent-engine.js?v=60004";
 import {marketSnapshot} from "./src/economy-engine.js?v=57025";
 import {cultureSnapshot} from "./src/culture-engine.js?v=57025";
@@ -1411,7 +1411,7 @@ async function openDeveloperAutotestDownload(kind){
   // Bind HTTP delivery to the selected retained run, including localStorage
   // recovery, without replacing the last completed run or other archives.
   const archive=await archiveAutotestExportSnapshot(developerAutotest.exportSnapshot).catch(error=>({archived:false,reason:error?.message||String(error)}));
-  const bridge=await ensureAutotestDownloadBridge({scriptUrl:"./autotest-export-sw.js?v=61010",scope:"./",timeoutMs:8000});
+  const bridge=await ensureAutotestDownloadBridge({scriptUrl:"./autotest-export-sw.js?v=61011",scope:"./",timeoutMs:8000});
   const lease=createAutotestDownloadLease(payload,{snapshotSlot:archive.slot||"",preferHttp:archive.archived===true&&bridge.controlled});developerAutotestDownload.kind=kind;developerAutotestDownload.payload=payload;developerAutotestDownload.lease=lease;developerAutotestDownload.request=null;developerAutotestDownload.verification=null;recordDebug("AUTOTEST_DOWNLOAD_READY",{kind,filename:payload.filename,bytes:payload.bytes,chars:payload.chars,sha256:payload.sha256,immediateRequested:false,bridgeStatus:bridge.status,bridgeControlled:bridge.controlled,leaseMethod:lease.method});openModal(developerAutotestDownloadHtml());bindDeveloperAutotestDownload()}
  catch(error){appendDeveloperAutotestLog(`標準下載資料建立失敗：${error?.message||error}`);recordDebug("AUTOTEST_DOWNLOAD_PREPARE_FAILED",{kind,error:error?.message||String(error)});openDeveloperAutotestPanel()}
 }
