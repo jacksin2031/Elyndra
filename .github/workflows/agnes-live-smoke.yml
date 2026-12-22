@@ -50,9 +50,11 @@ on:
 permissions:
   contents: read
 
+# One live Agnes run at a time across all branches: runs for two PRs at once share the provider's
+# rate limit and fail each other's turns with AI_RATE_LIMIT_BACKPRESSURE.
 concurrency:
-  group: agnes-live-smoke-${{ github.ref }}
-  cancel-in-progress: true
+  group: agnes-live
+  cancel-in-progress: false
 
 jobs:
   agnes:
