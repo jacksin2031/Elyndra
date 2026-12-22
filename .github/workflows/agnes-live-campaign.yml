@@ -1,0 +1,76 @@
+name: Agnes live campaign
+
+# Plays one complete game with the real Agnes API: opens the game in headless Chrome, runs the
+# in-game Developer AutoTest on a new short world, and stops when the main quest is completed
+# (the campaign ending) or the turn / time budget runs out. Uses the repository secret
+# AGNES_API_KEY. Run it by hand; it also runs when the playthrough script itself changes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      turns:
+        description: 'Turn budget'
+        default: '150'
+      minutes:
+        description: 'Time budget in minutes'
+        default: '80'
+      play_hours:
+        description: 'Planned play length of the test world (2 or 5; empty for random)'
+        default: '2'
+      locale:
+        description: 'Game language (zh-Hant, zh-Hans, en, ja)'
+        default: 'zh-Hant'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/agnes-live-campaign.mjs'
+      - '.github/workflows/agnes-live-campaign.yml'
+      - 'scripts/agnes-campaign-report.mjs'
+
+permissions:
+  contents: read
+
+# Shares the live Agnes lane with the other live tests so runs do not use up each other's rate limit.
+concurrency:
+  group: agnes-live
+  cancel-in-progress: false
+
+jobs:
+  campaign:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: '24'
+
+      - name: Live Agnes campaign playthrough
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          TURNS: ${{ github.event_name == 'workflow_dispatch' && inputs.turns || '60' }}
+          MINUTES: ${{ github.event_name == 'workflow_dispatch' && inputs.minutes || '30' }}
+          PLAY_HOURS: ${{ github.event_name == 'workflow_dispatch' && inputs.play_hours || '2' }}
+          GAME_LOCALE: ${{ github.event_name == 'workflow_dispatch' && inputs.locale || 'zh-Hant' }}
+        run: node scripts/agnes-live-campaign.mjs --turns "$TURNS" --minutes "$MINUTES" --play-hours "$PLAY_HOURS" --locale "$GAME_LOCALE" --out campaign
+
+      - name: Report (world and turns 1)
+        if: always()
+        run: node scripts/agnes-campaign-report.mjs --part 1
+      - name: Report (turns 2)
+        if: always()
+        run: node scripts/agnes-campaign-report.mjs --part 2
+      - name: Report (turns 3)
+        if: always()
+        run: node scripts/agnes-campaign-report.mjs --part 3
+
+      - name: Keep the playthrough record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: campaign-record
+          path: campaign-*.json
+          retention-days: 7
+          if-no-files-found: ignore
