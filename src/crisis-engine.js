@@ -16,7 +16,7 @@ export function addCrisisPressure(state,amount,reason){
   c.stage=next;c.lastStageDay=state.world.state.day;
   const ev={id:id(),type:"CRISIS_STAGE_CHANGED",visibility:"PLAYER_KNOWN",stage:next,summary:CRISIS_STAGE_SUMMARY[next]||"世界的危機出現了新的變化。",day:state.world.state.day,at:Date.now()};
   c.history.push({stage:next,pressure:c.pressure,reason:String(reason||"world").slice(0,180),day:state.world.state.day});c.history=c.history.slice(-12);state.events.push(ev);
-  if(next==="ENDGAME"&&state.quests?.main){state.quests.main.status="CLIMAX";state.quests.main.title="世界的真相與最後選擇";state.quests.main.objectives=["追查危機核心","理解世界真相","決定你要守護或改變甚麼"]}
+  if(next==="ENDGAME"&&state.quests?.main&&state.campaign?.status!=="ENDED"){state.quests.main.status="CLIMAX";state.quests.main.title="世界的真相與最後選擇";state.quests.main.objectives=["追查危機核心","理解世界真相","決定你要守護或改變甚麼"]}
  }
  return {changed:before!==c.stage,stage:c.stage,pressure:c.pressure,endgameReady:readiness.ready}
 }

@@ -3,7 +3,7 @@ import {recordCausalEvent} from "./knowledge-graph.js?v=57025";
 import {localCurrencyReward} from "./world-locality.js?v=57025";
 import {adjustNpcRelationship,recordNpcMemory,resolveNpcCommitment} from "./npc-cognition.js?v=57025";
 import {abandonPlayerDrive,createPlayerDrive,driveSnapshot,ensurePlayerDrives,fulfillPlayerDrive,setFocusedDrive,syncPlayerDrivesFromEvents} from "./drive-engine.js?v=60005";
-import {normalizeQuestConditions,normalizeQuestContinuity,pendingQuestContinuity,QUEST_TERMINAL_STATUSES} from "./quest-contracts.js?v=61022";
+import {normalizeQuestConditions,normalizeQuestContinuity,pendingQuestContinuity,QUEST_TERMINAL_STATUSES} from "./quest-contracts.js?v=61023";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const TRUSTED_EVIDENCE=new Set(["CANON_EVIDENCE","ITEM","NPC_TESTIMONY","ENGINE_EVENT","WORLD_STATE"]);
@@ -27,7 +27,7 @@ function mainPresentation(state,stage){
  if(stage===5&&worldName)return {title:`面對「${worldName}」累積至今的選擇`,objective:"根據已確認的證據、關係與後果，決定你願意承擔甚麼代價。"};
  return base
 }
-export function ensureMainQuest(state){state.quests??={};state.quests.main??={id:"Q-main",stage:0,status:"ACTIVE",objectives:[]};const q=state.quests.main;q.id??="Q-main";q.stage=clamp(Math.round(Number(q.stage)||0),0,MAIN.length-1);q.stageKey=MAIN[q.stage].key;const visible=mainPresentation(state,q.stage);q.title=visible.title;q.objectives=[visible.objective];q.status=q.stage===MAIN.length-1?"CLIMAX":"ACTIVE";q.role="WORLD_CAMPAIGN_SCAFFOLD";q.playerMainQuest=false;return q}
+export function ensureMainQuest(state){state.quests??={};state.quests.main??={id:"Q-main",stage:0,status:"ACTIVE",objectives:[]};const q=state.quests.main;q.id??="Q-main";q.stage=clamp(Math.round(Number(q.stage)||0),0,MAIN.length-1);q.stageKey=MAIN[q.stage].key;const visible=mainPresentation(state,q.stage);q.title=visible.title;q.objectives=[visible.objective];q.status=q.stage===MAIN.length-1?"CLIMAX":"ACTIVE";if(state.campaign?.status==="ENDED"){q.status="COMPLETED";q.title=String(state.campaign.title||q.title);q.objectives=["結局已達成，你可以繼續探索這個世界。"]}q.role="WORLD_CAMPAIGN_SCAFFOLD";q.playerMainQuest=false;return q}
 function verifiedKnowledgeCount(state,{excludeOrigin=false}={}){const canon=new Set((state.world?.canon?.facts||[]).map(f=>f.id)),history=new Set((state.world?.history||[]).map(h=>h.id));return (state.knowledge||[]).filter(k=>(!excludeOrigin||String(k?.sourceRef?.kind||"").toUpperCase()!=="ORIGIN")&&((k.factId&&canon.has(k.factId))||(k.historyId&&history.has(k.historyId)))).length}
 export function tickMainQuest(state){
  const q=ensureMainQuest(state),r=ensureWorldRegistry(state),loc=r.locations.find(x=>x.name===state.player?.location),contact=r.npcs.some(n=>n.encountered===true),verified=verifiedKnowledgeCount(state),investigatedVerified=verifiedKnowledgeCount(state,{excludeOrigin:true}),crisis=state.world?.state?.crisis?.stage||"DORMANT";let candidate=0;

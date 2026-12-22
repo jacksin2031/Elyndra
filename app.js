@@ -7,12 +7,13 @@ import {initCreatorConsole,setCreatorConsoleStep,syncCreatorConsolePreview} from
 import {initWorldStyleLibrary} from "./src/world-style-library.js?v=61002";
 import {initWorldAmbience} from "./src/world-ambience.js?v=61002";
 import {SUPPORTED_LOCALES,loadLocale,saveLocale,normalizeLocale,uiText,uiFormat,applyDocumentLocale,ensureWorldLocale,translatedText,sessionTranslatedText,hasLocaleLeak,missingVisibleTranslations,applyTranslationBundle,applyWorldLocaleToDocument,applySessionTranslationBundle,applySessionLocaleToDocument,documentTranslationCandidates} from "./src/locale-runtime.js?v=60010";
-import {localizedStaticText} from "./src/v0594-static-i18n.js?v=61022";
-import {localizeEngineActionLabel} from "./src/action-label-templates.js?v=61022";
-import {rollGradeText,rollSkillText,skillKindText} from "./src/roll-text.js?v=61022";
+import {localizedStaticText} from "./src/v0594-static-i18n.js?v=61023";
+import {localizeEngineActionLabel} from "./src/action-label-templates.js?v=61023";
+import {rollGradeText,rollSkillText,skillKindText} from "./src/roll-text.js?v=61023";
 import {loadAISettings,saveAISettings,selectAIProvider,clearAISettings,testDirectAI,setDirectAIRuntimeControl,clearDirectAIRuntimeControl,providerRateLimitSnapshot,PROVIDERS} from "./src/ai-settings.js?v=60010";
 import {newGame,validateWorld,applyWorldCandidate,WORLD_CONSTITUTION} from "./src/world-engine.js?v=59014";
-import {aiHealth,generateWorldCandidate,talkToDynamicNpc,startTurnAIJobs,generateStatePatch,generateRegionExpansion,runWorldQualityCritic,generateHistoryDeepening,askTravelHelper,assessPlayerAction,fastLocalActionAssessment,translateVisibleWorld} from "./src/ai-client.js?v=60010";
+import {aiHealth,generateWorldCandidate,talkToDynamicNpc,startTurnAIJobs,generateStatePatch,generateRegionExpansion,runWorldQualityCritic,generateHistoryDeepening,askTravelHelper,assessPlayerAction,fastLocalActionAssessment,translateVisibleWorld,judgeCampaignEnding} from "./src/ai-client.js?v=60010";
+import {endingJudgeEligible,acceptEndingVerdict,applyCampaignEnding,campaignSummary} from "./src/campaign-ending.js?v=61023";
 import {sceneTurnPreview,recoverPriorAiSuggestions} from "./src/turn-compiler.js?v=57029";
 import {buildSnapshot,applyTurnCandidate} from "./src/adventure-engine.js?v=60010";
 import {maintainSession} from "./src/session-maintenance.js?v=60006";
@@ -28,14 +29,14 @@ import {ensureNpcRuntime,findNpc,inviteCompanion,acceptCompanionOffer,dismissCom
 import {applyNpcConversationTurn} from "./src/npc-conversation.js?v=60005";
 import {planNpcConversationAction} from "./src/npc-agency-engine.js?v=60004";
 import {ensureFactionRuntime} from "./src/faction-engine.js?v=57025";
-import {ensureCharacter,combatAction,combatSnapshot,recoverFromDefeat,xpNeeded} from "./src/combat-engine.js?v=60006";import {combatHudModel,renderCombatHud} from "./src/combat-hud.js?v=61022";
+import {ensureCharacter,combatAction,combatSnapshot,recoverFromDefeat,xpNeeded} from "./src/combat-engine.js?v=60006";import {combatHudModel,renderCombatHud} from "./src/combat-hud.js?v=61023";
 import {ensureQuestProgress,ensureMainQuest,questSnapshot,evaluateQuestState} from "./src/quest-engine.js?v=60005";
 import {ensureCrisis} from "./src/crisis-engine.js?v=57025";
 import {visibleLore,resolveLocalLoreAction} from "./src/lore-engine.js?v=57025";
 import {playerVisibleEvents} from "./src/event-visibility.js?v=57025";
 import {loadJevSettings,saveJevSettings,clearJevSettings,testJev,routeAction} from "./src/jev-router.js?v=57025";
-import {loadBrowserDecisionSettings,saveBrowserDecisionSettings,BROWSER_DECISION_MODEL} from "./src/browser-decision-settings.js?v=61022";
-import {browserDecisionStatus,runBrowserDecisionBenchmark,runBrowserDecisionTaskBenchmark,classifyBrowserActionShadow,recordBrowserDecisionAssessmentComparison,evaluateActionLegalityShadow,recordBrowserDecisionLegalityComparison,evaluateNarrativeConsistencyShadow,recordBrowserDecisionNarrativeComparison,disposeBrowserDecisionRuntime} from "./src/browser-decision-runtime.js?v=61022";
+import {loadBrowserDecisionSettings,saveBrowserDecisionSettings,BROWSER_DECISION_MODEL} from "./src/browser-decision-settings.js?v=61023";
+import {browserDecisionStatus,runBrowserDecisionBenchmark,runBrowserDecisionTaskBenchmark,classifyBrowserActionShadow,recordBrowserDecisionAssessmentComparison,evaluateActionLegalityShadow,recordBrowserDecisionLegalityComparison,evaluateNarrativeConsistencyShadow,recordBrowserDecisionNarrativeComparison,disposeBrowserDecisionRuntime} from "./src/browser-decision-runtime.js?v=61023";
 import {getWorldStylePreset} from "./src/world-style-presets.js?v=57025";
 import {randomWorldSettings} from "./src/world-randomizer.js?v=57025";
 import {createWorldCreationDraft,compileWorldCreation,validateWorldCreationCandidate,applyWorldCreationState,buildWorldContract,worldContractHtml,DIFFICULTY_PRESETS} from "./src/world-creation.js?v=60010";
@@ -49,7 +50,7 @@ import {initializeWeather,weatherUiSnapshot} from "./src/weather-engine.js?v=570
 import {ensureSurvival,survivalSnapshot} from "./src/survival-engine.js?v=57025";
 import {ensureMagicRuntime} from "./src/magic-engine.js?v=57025";
 import {ensureTravelNetwork,travelSnapshot} from "./src/travel-engine.js?v=57025";
-import {ensureDungeonSites,dungeonSnapshot,currentDungeon} from "./src/dungeon-engine.js?v=57025";import {dungeonMapModel,renderDungeonMap,dungeonRoomAction,dungeonStepTarget} from "./src/dungeon-map.js?v=61022";
+import {ensureDungeonSites,dungeonSnapshot,currentDungeon} from "./src/dungeon-engine.js?v=57025";import {dungeonMapModel,renderDungeonMap,dungeonRoomAction,dungeonStepTarget} from "./src/dungeon-map.js?v=61023";
 import {ensureTalents,talentSnapshot,learnTalent} from "./src/talent-engine.js?v=60004";
 import {marketSnapshot} from "./src/economy-engine.js?v=57025";
 import {cultureSnapshot} from "./src/culture-engine.js?v=57025";
@@ -725,6 +726,25 @@ function signed(n){const x=Number(n)||0;return x>0?`+${x}`:String(x)}
 let lastRenderedRoll=null;
 function rerenderLastRoll(){if(lastRenderedRoll)renderRoll(lastRenderedRoll.roll,lastRenderedRoll.relationshipOutcome,{silent:true})}
 function renderRoll(roll,relationshipOutcome=null,{silent=false}={}){lastRenderedRoll={roll,relationshipOutcome};$("#d20").textContent=roll.natural;const m=roll.modifiers||{},parts=[[uiText("能力",activeLocale),m.attribute],[uiText("技能",activeLocale),m.skill],[uiText("裝備",activeLocale),m.equipment],[uiText("夥伴",activeLocale),m.companion],[uiText("關係修正",activeLocale),m.relationship],[uiText("情境",activeLocale),m.situation],[uiText("天氣",activeLocale),m.weather]].filter(([,v])=>Number(v));const detail=parts.map(([k,v])=>`${k} ${signed(v)}`).join(" · ");$("#rollLabel").textContent=`D20 ${roll.natural} ${roll.bonus>=0?"+":"-"} ${Math.abs(roll.bonus)} = ${roll.total} / DC ${roll.dc}`;const relationChanges=relationshipOutcome?.changes||{},relationDetail=[[uiText("信任",activeLocale),relationChanges.trust],[uiText("尊重",activeLocale),relationChanges.respect],[uiText("畏懼",activeLocale),relationChanges.fear],[uiText("義務",activeLocale),relationChanges.obligation]].filter(([,v])=>Number(v)).map(([k,v])=>`${k} ${signed(v)}`).join(" · ");$("#rollResult").textContent=`${rollGradeText(roll.grade,activeLocale)}${roll.profile?.skillLabel?` · ${rollSkillText(roll.profile,activeLocale)}`:""}${detail?` · ${detail}`:""}${Number(roll.difficulty)?` · ${uiText("難度",activeLocale)} ${signed(roll.difficulty)}`:""}${relationDetail?` · ${uiText("互動後",activeLocale)}：${relationDetail}`:""}${roll.skillUp?` · ${uiText("技能提升至",activeLocale)} ${roll.skillUp.after}`:""}`;if(!silent)diceFeedback.play(roll)}
+// v0.61.23: at the main quest's last stage the AI judges each successful action; when it resolves the
+// world's crisis, the campaign ends with an epilogue and the player can keep exploring afterwards.
+async function resolveCampaignEndingAfterTurn(state,session,{action="",roll=null,narrative=""}={}){
+ if(!endingJudgeEligible(state,roll))return false;
+ try{
+  const verdict=await judgeCampaignEnding(state,{action,roll,narrative,locale:activeLocale});
+  const accepted=acceptEndingVerdict(verdict);
+  recordDebug("CAMPAIGN_ENDING_JUDGED",{action:String(action||"").slice(0,180),resolved:verdict?.resolved===true,confidence:verdict?.confidence??null,outcome:verdict?.outcome||null,accepted,reason:verdict?.reason||""});
+  if(!accepted||!isCurrentStateSession(session))return false;
+  if(!applyCampaignEnding(state,verdict,{action}))return false;
+  bumpStateRevision(state,"CAMPAIGN_ENDED");await persist(state,session);await refresh();openCampaignEndingModal(state);return true
+ }catch(error){recordDebug("CAMPAIGN_ENDING_JUDGE_FAILED",{status:"ERROR",action:String(action||"").slice(0,180),error:error?.message||String(error)});return false}
+}
+function openCampaignEndingModal(state){
+ const c=state?.campaign;if(!c||c.status!=="ENDED")return;const sum=campaignSummary(state);
+ const rows=[["經過天數",sum.days],["確認的知識",sum.knowledge],["去過的地方",sum.places],["結識的人",sum.people],["完成的支線",sum.quests]].map(([label,value])=>`<div class="lore-item"><small>${esc(uiText(label,activeLocale))}</small><h3>${esc(String(value))}</h3></div>`).join("");
+ openModal(`<div class="eyebrow">${esc(uiText("旅程的結局",activeLocale))}</div><h2 id="campaignEndingTitle">${esc(c.title)}</h2><p id="campaignEndingEpilogue" class="campaign-epilogue">${esc(c.epilogue).replace(/\n/g,"<br>")}</p><div class="lore-list">${rows}</div><div class="settings-actions"><button id="campaignContinue" class="primary">${esc(uiText("繼續探索這個世界",activeLocale))}</button></div>`);
+ $("#campaignContinue")?.addEventListener("click",()=>{c.acknowledged=true;closeModal();void persist(state)});
+}
 async function runAction(action,customText="",options={}){
  if(!gameState)return;const actionState=gameState,actionSession=captureStateSession();markForegroundActivity();preemptBackgroundAI();suggestionRefresh.exclude=[];suggestionRefresh.message="";suggestionRefresh.error=false;clearActionRecoveryNotice();
  if(turnSyncBusy){recordDebug("PLAYER_ACTION_BLOCKED_STATE_SYNC",{action:String(customText||action||"").slice(0,180)});return}
@@ -856,6 +876,7 @@ async function runAction(action,customText="",options={}){
     const sceneAudit=sceneTurnPreview(playerResult.value,roll,{action:effective,priorSuggestions:previousSuggestions,priorSuggestionIntents:previousSuggestionIntents});recordDebug(applied?(sceneAudit.narrativeSource==="AI"?"PLAYER_ACTION_AI_COMPLETED":"PLAYER_ACTION_SCENE_ENGINE_FALLBACK"):"PLAYER_ACTION_AI_STALE_DISCARDED",{action:effective,mode:syncPlan.mode,baseRevision,expectedRevision,currentRevision:currentStateRevision(actionState),elapsedMs:Date.now()-debugTurnStarted,transport,narrativeSource:sceneAudit.narrativeSource,reason:sceneAudit.narrativeRejectReason});
     if(applied){const observableText=String(playerResult.value?.narrative||actionState.narrative||"");const evidence=commitSceneGroundedEvidence(actionState,pendingEvidenceOperations,syncPlan,{action:effective,roll,observableText,evidencePhase:"SCENE"});const pickup=commitGroundedPickupFallback(actionState,{...syncPlan,baseRevision:currentStateRevision(actionState)},{action:effective,roll,observableText});if(pendingEvidenceOperations.length&&!evidence.applied)reportPendingEvidenceFailure("SCENE_DID_NOT_GROUND_PENDING_EVIDENCE");else if(pendingEvidenceOperations.length&&evidence.applied)recordDebug("STATE_SYNC_AI_COMPLETED",{status:"PASS",action:effective,mode:syncPlan.mode,reason:"SCENE_GROUNDED_EVIDENCE",operations:evidence.operations||0});recordDebug("SCENE_GROUNDED_ACQUISITIONS",{action:effective,evidenceApplied:evidence.applied===true,evidenceOperations:evidence.operations||0,evidenceRejected:evidence.rejected||0,pickupApplied:pickup.applied===true});await persist(actionState,actionSession);await refresh()}
     else if(pendingEvidenceOperations.length)reportPendingEvidenceFailure("SCENE_PROVENANCE_OR_STALE_REJECTED");
+    if(applied)void resolveCampaignEndingAfterTurn(actionState,actionSession,{action:effective,roll,narrative:String(playerResult.value?.narrative||actionState.narrative||"")});
    }else{const recovered=restorePriorAiSuggestions(actionState,previousSuggestionIntents,effective);reportPendingEvidenceFailure("SCENE_AI_FAILED");recordDebug("PLAYER_ACTION_AI_FAILED",{action:effective,mode:syncPlan.mode,error:playerResult.reason?.message||String(playerResult.reason),elapsedMs:Date.now()-debugTurnStarted});recordDebug("PLAYER_ACTION_FALLBACK_REBUILT",{action:effective,reason:"SCENE_AI_FAILED",suggestions:actionState.suggestionIntents.length,recoveredAi:recovered});showActionRecoveryNotice("AI 場景敘述未完成；已保留已確定的結果與仍適用的行動。");await persist(actionState,actionSession);await refresh()}
   }).finally(()=>{clearTimeout(sceneDeadline);if(nonblockingScene.controller===ctrl){nonblockingScene.controller=null;nonblockingScene.worldId=null;nonblockingScene.revision=null}finishPlayerActionFlight(effective,ctrl.signal.aborted?"scene_aborted":"scene_settled");updateAIStatusBadge();if(actionState)void refresh()})
  }else{reportPendingEvidenceFailure(rateLimitFastFallback?"SCENE_RATE_LIMIT_FAST_FALLBACK":"SCENE_UNAVAILABLE");if(nonblockingScene.controller===foregroundSceneCtrl)preemptNonblockingScene();finishPlayerActionFlight(effective,rateLimitFastFallback?"rate_limit_fallback":"scene_unavailable");await refresh()}
@@ -1204,6 +1225,7 @@ function developerAutotestPanelHtml(){
  <label>測試模式<select id="autotestMode" ${running?"disabled":""}><option value="play">AI 遊玩測試</option><option value="worlds">隨機世界生成測試</option></select></label>
  <label>隨機世界數量<input id="autotestWorldCount" type="number" min="1" max="20" value="${Math.max(1,Number(c.worldsPerDifficulty||c.worldCount)||1)}" ${running?"disabled":""}></label>
  <label>遊玩難度<select id="autotestDifficultyMode" ${running?"disabled":""}><option value="CURRENT">維持目前難度</option><option value="easy">簡單</option><option value="normal">普通</option><option value="hard">困難</option><option value="realistic">現實</option><option value="ALL">難度矩陣：全部逐一測試</option></select></label>
+ <label>遊玩時長<select id="autotestPlayHours" ${running?"disabled":""}><option value="">隨機（4–40 小時）</option><option value="2" ${Number(c.playHours)===2?"selected":""}>最短（2 小時）</option><option value="5" ${Number(c.playHours)===5?"selected":""}>短篇（5 小時）</option></select></label>
  <label>每個世界最多回合<input id="autotestMaxTurns" type="number" min="1" max="500" value="${Math.max(1,Number(c.maxTurns)||30)}" ${running?"disabled":""}></label>
  <label>停止條件<select id="autotestStopCondition" ${running?"disabled":""}><option value="TURN_LIMIT">只按回合上限</option><option value="PLAYER_DOWNED">玩家倒下</option><option value="MAIN_QUEST_COMPLETE">主線完成</option><option value="KNOWLEDGE_SCORE">知識分數達標</option><option value="PLAYER_LEVEL">玩家等級達標</option><option value="DISCOVERIES">發現數達標</option><option value="ERROR_COUNT">錯誤數達標</option><option value="CUSTOM_AI">自訂可觀察條件</option></select></label>
  <label>條件目標值<input id="autotestConditionTarget" type="number" min="1" max="9999" value="${Math.max(1,Number(c.conditionTarget)||10)}" ${running?"disabled":""}></label>
@@ -1223,6 +1245,7 @@ function readDeveloperAutotestConfig(){
   worldCount:Math.max(1,Math.min(20,Math.round(Number($("#autotestWorldCount")?.value)||1))),
   maxTurns:Math.max(1,Math.min(500,Math.round(Number($("#autotestMaxTurns")?.value)||30))),
   stopCondition:String($("#autotestStopCondition")?.value||"TURN_LIMIT"),
+  playHours:[2,5].includes(Number($("#autotestPlayHours")?.value))?Number($("#autotestPlayHours").value):0,
   conditionTarget:Math.max(1,Math.round(Number($("#autotestConditionTarget")?.value)||10)),
   customCondition:String($("#autotestCustomCondition")?.value||"").trim().slice(0,500),
   exportMode:["debug","world"].includes($("#autotestExportMode")?.value)?$("#autotestExportMode").value:"both",
@@ -1411,7 +1434,7 @@ async function openDeveloperAutotestDownload(kind){
   // Bind HTTP delivery to the selected retained run, including localStorage
   // recovery, without replacing the last completed run or other archives.
   const archive=await archiveAutotestExportSnapshot(developerAutotest.exportSnapshot).catch(error=>({archived:false,reason:error?.message||String(error)}));
-  const bridge=await ensureAutotestDownloadBridge({scriptUrl:"./autotest-export-sw.js?v=61022",scope:"./",timeoutMs:8000});
+  const bridge=await ensureAutotestDownloadBridge({scriptUrl:"./autotest-export-sw.js?v=61023",scope:"./",timeoutMs:8000});
   const lease=createAutotestDownloadLease(payload,{snapshotSlot:archive.slot||"",preferHttp:archive.archived===true&&bridge.controlled});developerAutotestDownload.kind=kind;developerAutotestDownload.payload=payload;developerAutotestDownload.lease=lease;developerAutotestDownload.request=null;developerAutotestDownload.verification=null;recordDebug("AUTOTEST_DOWNLOAD_READY",{kind,filename:payload.filename,bytes:payload.bytes,chars:payload.chars,sha256:payload.sha256,immediateRequested:false,bridgeStatus:bridge.status,bridgeControlled:bridge.controlled,leaseMethod:lease.method});openModal(developerAutotestDownloadHtml());bindDeveloperAutotestDownload()}
  catch(error){appendDeveloperAutotestLog(`標準下載資料建立失敗：${error?.message||error}`);recordDebug("AUTOTEST_DOWNLOAD_PREPARE_FAILED",{kind,error:error?.message||String(error)});openDeveloperAutotestPanel()}
 }
@@ -1485,7 +1508,7 @@ async function startDeveloperAutotest(config){
    const worldStartedAt=Date.now(),result={index:i,difficulty,status:"RUNNING",phase:"GENERATION",turns:0,stopReason:"",error:"",actions:[],generation:null,summary:null,world:null};
    try{
     appendDeveloperAutotestLog(`世界 ${i}/${config.totalWorldCount} · ${DIFFICULTY_PRESETS[difficulty]?.label||difficulty}：隨機設定並開始生成。`);
-    const raw=randomAutotestWorldRaw(Math.random,i);raw.difficulty=difficulty;const generated=await createDeveloperAutotestWorld(raw,i);
+    const raw=randomAutotestWorldRaw(Math.random,i);raw.difficulty=difficulty;if(Number(developerAutotest.config?.playHours)>0)raw.targetPlayHours=Number(developerAutotest.config.playHours);const generated=await createDeveloperAutotestWorld(raw,i);
     result.generation={durationMs:Date.now()-worldStartedAt,seed:generated.seed,validation:generated.validation,diagnostics:generated.generationDiagnostics};
     replaceGameState(generated.state,"AUTOTEST_WORLD_READY");recordDebug("AUTOTEST_WORLD_SCOPE_READY",{index:i,worldId:gameState?.world?.id||null,eventCount:gameState?.events?.length||0,suggestionCount:gameState?.suggestions?.length||0,location:gameState?.player?.location||null});const firstButtonFast=config.playStrategy==="FIRST_BUTTON";if(config.mode!=="worlds"&&!firstButtonFast&&needsExpansion(gameState))await expandDeveloperAutotestWorld("WORLD_EDGE_UNDERDEFINED");else if(config.mode!=="worlds"&&firstButtonFast&&needsExpansion(gameState))recordDebug("AUTOTEST_RUNTIME_EXPANSION_SKIPPED",{reason:"FIRST_BUTTON_FAST_PATH",phase:"INITIAL"});await refresh();show("game");if(firstButtonFast)await waitForAutotestActionReady(3000);else await waitForAutotestIdle(3000);
     if(config.mode==="worlds"){
