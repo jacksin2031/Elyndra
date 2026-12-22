@@ -40,3 +40,18 @@ test("Simplified Chinese world converts fallback text without an AI call, Tradit
  const hant=draft();
  assert.deepEqual(client.worldLanguageLeaks(hant,"zh-Hant"),[]);
 });
+
+test("an English or Japanese opening gets no Chinese sentence or Chinese suggestions appended",async()=>{
+ const pe=await appImport("player-experience");
+ const state=lang=>({localization:{sourceLocale:lang},world:{state:{day:1},bible:{weatherSystem:{phenomena:[{id:"W1",observableName:lang==="ja"?"灰色の雨が上へ落ちる":"ash falling upward"}]}}},events:[]});
+ const en=pe.applyOpeningExperience(state("en"),"Some signs of daily life around you feel vaguely familiar, but the details will not join into a full memory.",["Look at the stalled facility"]);
+ assert.doesNotMatch(en.narrative,/[\u3400-\u9fff]/u);
+ for(const s of en.suggestions)assert.doesNotMatch(s,/[\u3400-\u9fff]/u,s);
+ const ja=pe.applyOpeningExperience(state("ja"),"目を覚ますと、周りの生活の跡にぼんやりと見覚えがある。",[]);
+ assert.equal(ja.narrative,"目を覚ますと、周りの生活の跡にぼんやりと見覚えがある。");
+ for(const s of ja.suggestions)assert.match(s,/[\u3040-\u309f]/u,s);
+ const hans=pe.applyOpeningExperience(state("zh-Hans"),"你醒来了。",[]);
+ assert.doesNotMatch(hans.narrative+hans.suggestions.join(""),/[聲確認視線檢]/u);
+ const hant=pe.applyOpeningExperience(state("zh-Hant"),"你醒來了。",[]);
+ assert.match(hant.narrative,/你能確認聲音來自目前視線之外/);
+});

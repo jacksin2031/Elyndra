@@ -288,7 +288,7 @@ function castFallback(anchor,history,region,society){
 // v0.61.18: fallback stages are written in Traditional Chinese. When the player plays in another
 // language, translate only the player-facing text that still leaks before the world is shown.
 // Names and ids stay as they are, because other parts of the world refer to them.
-const LANGUAGE_REPAIR_KEYS=new Set(["summary","openingHook","description","story","title","objective","goal","personality","role","observableEffect","centralConflict","magicCost","currentCrisis","tone","era","stage","infrastructure","literacy","mobility","medium","constraints","legacies","publicFacts","label","action","identity"]);
+const LANGUAGE_REPAIR_KEYS=new Set(["summary","openingHook","description","story","title","objective","goal","personality","role","observableEffect","centralConflict","magicCost","currentCrisis","tone","era","stage","infrastructure","literacy","mobility","medium","constraints","legacies","publicFacts","label","action","identity","observableName","sensoryCue"]);
 const LANGUAGE_REPAIR_SKIP=new Set(["hiddenFacts","directorTruth","ancientTruth","seedCompliance","generationDiagnostics","worldQuality","originOpening","originOpeningCompliance","worldGenesisPlan","worldGenesisEvaluation"]);
 export function worldLanguageLeaks(draft,locale,leak=hasLocaleLeak){
  const id=normalizeLocale(locale),rows=[];if(id==="zh-Hant")return rows;
