@@ -493,7 +493,7 @@ async function generateWorldCandidateStages(seed,constitution,onProgress){
 
   report(84,"整合世界","三個 2-way Wave 完成；Engine 正在驗證跨階段引用");
   const draft={...core,originOpening,originOpeningCompliance:geography.originComplianceReport,worldHistory:history,worldCalendar:future.worldCalendar,worldTimeline:future.worldTimeline,openingHook:region.openingHook,suggestions:cast.suggestions,generation:{locations:region.locations.slice(0,1),npcs:cast.npcs.slice(0,1),factions:region.factions.slice(0,1),sideQuests:cast.sideQuests.slice(0,1)}};
-  if(Object.values(finalizeGenerationDiagnostics(diagnostics).stages||{}).some(row=>row?.source==="FALLBACK")){report(85,"整合世界","部分內容使用備援文字；正在把它們轉成玩家的語言");await repairWorldLanguage(draft,loadLocale())}
+  if(worldLanguageLeaks(draft,loadLocale()).length){report(85,"整合世界","部分內容不是玩家的語言；正在轉換");await repairWorldLanguage(draft,loadLocale())}
   draft.generationDiagnostics=finalizeGenerationDiagnostics(diagnostics);
   draft.worldQuality={...fallbackWorldEvaluation(draft,diagnostics,"BACKGROUND_AI_CRITIC_PENDING"),backgroundPending:true,repairHistory:[]};
   const evaluated=attachWorldGenesis(draft,{blueprint:seed.creationV2?.blueprint||directive.blueprintProfile||{},originProfile:seed.creationV2?.originProfile||null});
