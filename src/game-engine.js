@@ -10,17 +10,18 @@ import {tickMainQuest,evaluateQuestState} from "./quest-engine.js?v=60005";
 import {exploreDungeon} from "./dungeon-engine.js?v=57025";
 import {resolveTalentAction} from "./talent-engine.js?v=60004";
 import {buildResolutionOutcome} from "./resolution-engine.js?v=60000";
-import {commitResolutionConsequences,primeStallBreaker,noteTurnQuietness} from "./consequence-engine.js?v=61023";
+import {commitResolutionConsequences,primeStallBreaker,noteTurnQuietness} from "./consequence-engine.js?v=61024";
 import {mitigateTravelFailureWithTalent,useImprovisedToolTalent} from "./talent-rules.js?v=60004";
 import {resolveItemAction,ensureItemRuntime,needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {findTravelPlan,locationAccessStatus,travelTo} from "./travel-engine.js?v=57025";
+import {groundedTravelDestination,UNNAMED_MOVE} from "./contextual-actions.js?v=60010";
 import {isNpcPresent} from "./world-registry.js?v=57025";
 import {markEntityObserved} from "./visibility-lock.js?v=57025";
 import {playerVisibleLocationName} from "./player-location-visibility.js?v=57025";
 import {playerVisibleNpcName} from "./player-entity-visibility.js?v=57029";
 import {resolveSocialAction} from "./social-conflict-engine.js?v=60002";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
-import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61023";
+import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61024";
 import {inviteCompanion,acceptCompanionOffer,dismissCompanion} from "./npc-engine.js?v=57028";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const clean=(v,max=180)=>typeof v==="string"?v.trim().slice(0,max):"";
@@ -67,7 +68,14 @@ function localNpcActionTarget(state,label,assessment=null){
  const socialIntent=["TALK","PERSUADE","THREATEN","GIVE_ITEM","SHOW_ITEM"].includes(intent)||/詢問|請教|交談|對話|攀談|告訴|回答|打聽|打听|稱讚|称赞|讚美|誇獎|道歉|賠罪|威脅|威胁|恐嚇|說服|talk|ask|speak|tell|inquire|compliment|praise|apolog|threaten|persuade/i.test(label);
  if(!socialIntent)return null;
  const npc=rows.find(x=>x?.id===targetId||x?.name===targetId)||rows.find(x=>x?.name&&label.includes(x.name));
- return npc&&isNpcPresent(state,npc)?npc:null
+ if(npc)return isNpcPresent(state,npc)?npc:null;
+ // The player usually addresses a stranger by what they see ("the worker on shift"), not by a name
+ // they have not learned. When nobody is named, talk to the one local person, or the one whose
+ // visible alias or role the action mentions.
+ const local=rows.filter(x=>x?.companion?.status!=="ACTIVE"&&isNpcPresent(state,x));
+ const byAlias=local.filter(x=>{const alias=clean(playerVisibleNpcName(state,x),80),role=clean(x?.observableRole||x?.playerRole,60);return alias.length>=2&&label.includes(alias)||role.length>=2&&label.includes(role)});
+ if(byAlias.length===1)return byAlias[0];
+ return local.length===1?local[0]:null
 }
 function markLocalNpcInteraction(state,label,assessment=null){
  const npc=localNpcActionTarget(state,label,assessment);if(!npc)return null;
@@ -164,6 +172,16 @@ function deterministicKnownTravel(state,label){
  const moved=travelTo(state,target,{roll:{success:true,profile:{kind:"TRAVEL"}},actionKind:"TRAVEL",baseMinutes:0});if(!moved.ok)return {handled:true,blocked:true,text:"目前無法前往 "+target.name+"。",reason:moved.reason};
  const worldEvent=tickWorld(state);const questProgress=evaluateQuestState(state);tickMainQuest(state);return {handled:true,minutes:plan.minutes,worldEvent,questProgress,text:"你沿著已知且可安全通行的路線抵達 "+target.name+"。",travel:moved}
 }
+// "Take the other passage out" names no place the player knows yet. When the roll succeeds, the
+// player walks the open route to the next place they have not been to, so a stranger in an unknown
+// spot can always leave it and find people.
+function unnamedOnwardTravel(state,label,roll,profile,minutes){
+ if(roll?.success!==true||!UNNAMED_MOVE.test(String(label||"")))return null;
+ const target=groundedTravelDestination(state,label,roll,{kind:profile?.kind});if(!target)return null;
+ const from=clean(state.player?.location,120),moved=travelTo(state,target,{roll:{...roll,profile:{...(roll.profile||{}),kind:"TRAVEL"}},actionKind:"TRAVEL",baseMinutes:minutes});
+ if(!moved.ok)return null;
+ return {target:moved.target,text:`你循著路走了出去，離開${from||"原處"}，來到${clean(moved.target?.name,80)}。`}
+}
 export function performAction(state,action="free",customText="",assessment=null){
  ensure(state);
  const originalLabel=canonicalItemLabel(state,clean(customText||action)||"觀察目前環境"),proposedLabel=canonicalItemLabel(state,clean(assessment?.normalizedAction,180)||originalLabel),engineFeasibility=resolveEngineFeasibility(state,proposedLabel,assessment);
@@ -206,11 +224,12 @@ export function performAction(state,action="free",customText="",assessment=null)
  const survival=tickSurvival(state,effectiveMinutes,{kind:profile.kind,rest:restGranted});if(restGranted)recoverMagic(state,Math.max(8,Math.round(effectiveMinutes/20)));
  const consequence=commitResolutionConsequences(state,resolution,{kind:profile.kind});
  const culture=applyCultureAction(state,label,roll),magic=resolveMagicAction(state,label,roll),talent=resolveTalentAction(state,label),dungeon=exploreDungeon(state,label,roll);
- const baseText=localNarrative(state,label,roll,profile,{npcRelationship}),text=[dungeon?.text?dungeonLead(state,label,roll,profile):baseText,dungeon?.text||"",magic?.event?.summary||"",improvised.applied?improvised.summary:"",travelMitigation.applied?travelMitigation.summary:""].filter(Boolean).join("\n");
+ const onward=dungeon?.text?null:unnamedOnwardTravel(state,label,roll,profile,effectiveMinutes);
+ const baseText=onward?.text||localNarrative(state,label,roll,profile,{npcRelationship}),text=[dungeon?.text?dungeonLead(state,label,roll,profile):baseText,dungeon?.text||"",magic?.event?.summary||"",improvised.applied?improvised.summary:"",travelMitigation.applied?travelMitigation.summary:""].filter(Boolean).join("\n");
  state.narrative=text;
  state.events.push({id:id(),type:"PLAYER_ACTION",visibility:"PLAYER_KNOWN",action:"free",customText:label,originalAction:originalLabel,actionAssessment:assessment?{verdict:assessment.verdict,kind:assessment.kind,reason:assessment.reason,confidence:assessment.confidence}:null,actionKind:profile.kind,roll,resolutionTier:resolution.tier,...(consequence.summary?{summary:consequence.summary,consequenceSummary:consequence.promptSummary,consequences:consequence.changes}:{}),day:state.world.state.day,time:`${String(state.world.state.clock.hour).padStart(2,"0")}:${String(state.world.state.clock.minute).padStart(2,"0")}`,minutes:effectiveMinutes,at:Date.now()});
  primeStallBreaker(state);
  const worldEvent=tickWorld(state);const questProgress=evaluateQuestState(state);tickMainQuest(state);
  noteTurnQuietness(state,{changed:Boolean(consequence.changes.length||worldEvent)});
- return {roll,resolution,text,minutes:effectiveMinutes,worldEvent,actionKind:profile.kind,check,training,ruleEffects:{consequence,survival,culture,economy,magic,talent,talentRule:{improvised,travelMitigation},dungeon,questProgress,npcInteraction,npcRelationship,engineFeasibility}}
+ return {roll,resolution,text,minutes:effectiveMinutes,worldEvent,actionKind:profile.kind,check,training,ruleEffects:{consequence,survival,culture,economy,magic,talent,talentRule:{improvised,travelMitigation},dungeon,onwardTravel:onward?{toId:onward.target?.id||null,to:clean(onward.target?.name,80)}:null,questProgress,npcInteraction,npcRelationship,engineFeasibility}}
 }

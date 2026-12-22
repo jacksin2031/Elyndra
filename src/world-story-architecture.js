@@ -1,7 +1,7 @@
 const obj=value=>value&&typeof value==="object"&&!Array.isArray(value);
 const list=value=>Array.isArray(value)?value:[];
 const clean=(value,max=500)=>typeof value==="string"?value.trim().slice(0,max):"";
-// v0.61.23: "at least 6 characters" was meant to rule out filler, but a Chinese or Japanese institution
+// v0.61.24: "at least 6 characters" was meant to rule out filler, but a Chinese or Japanese institution
 // such as 「神殿」 or 「巡守隊」 is a full answer in 2-3 characters. The design-logic validator accepted such
 // chains, then this gate failed the finished world with WG-004 (seen in a live Agnes zh-Hant world).
 // Count each CJK character as three Latin characters.
