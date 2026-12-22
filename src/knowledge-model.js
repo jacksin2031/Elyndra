@@ -44,7 +44,9 @@ function evidenceSourceKey(row){const ref=row?.sourceRef;if(ref&&typeof ref==="o
 export function recomputeCorroboration(state,claimKey){
  const rows=ensureKnowledgeMetadata(state).filter(x=>x.claimKey===claimKey),independent=rows.filter(x=>x.sourceIndependence>=0.5),types=new Set(independent.map(x=>x.evidenceType)),sources=new Set(independent.map(evidenceSourceKey));
  const disputed=rows.some(x=>x.disputes===true),verified=rows.some(x=>x.status==="VERIFIED"&&canonicalRefExists(state,x));
- const belief=verified?"VERIFIED":disputed?"DISPUTED":independent.length>=2&&types.size>=2&&sources.size>=2?"CORROBORATED":independent.length>=1?"SUPPORTED":"UNCONFIRMED";
+ let belief=verified?"VERIFIED":disputed?"DISPUTED":independent.length>=2&&types.size>=2&&sources.size>=2?"CORROBORATED":independent.length>=1?"SUPPORTED":"UNCONFIRMED";
+ // Two independent sources of different kinds that agree on a claim about the real world confirm it.
+ if(belief==="CORROBORATED"){const anchor=rows.find(x=>canonicalRefExists(state,x));if(anchor){anchor.status="VERIFIED";anchor.beliefState="VERIFIED";anchor.score=Math.max(2,Number(anchor.score)||0);state.player??={};state.player.knowledgeScore=Math.min(100,(Number(state.player.knowledgeScore)||0)+anchor.score);belief="VERIFIED"}}
  for(const row of rows)if(row.status!=="VERIFIED")row.beliefState=belief;
  return {claimKey,beliefState:belief,independentSources:independent.length,evidenceTypes:[...types]}
 }

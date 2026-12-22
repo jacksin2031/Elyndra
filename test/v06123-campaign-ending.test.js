@@ -49,8 +49,8 @@ test("an English ending still in Chinese is translated before it is shown",async
  assert.equal(out.title,"The Echo Falls Silent");assert.doesNotMatch(out.epilogue,/[\u3400-\u9fff]/u);
 });
 
-test("the app judges the ending after each applied scene and shows the ending screen",async()=>{
+test("the app judges the ending after each settled turn and shows the ending screen",async()=>{
  const app=await readFile(new URL("../app.js",import.meta.url),"utf8");
- assert.match(app,/if\(applied\)void resolveCampaignEndingAfterTurn\(/);
+ assert.match(app,/void resolveCampaignEndingAfterTurn\(actionState,actionSession,/);
  assert.match(app,/id="campaignContinue"/);
 });
