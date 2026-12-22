@@ -125,6 +125,7 @@ const ROWS=Object.freeze({
  "遮斷":Object.freeze({en:"Blocked",ja:"遮断"}),
  "世界狀態":Object.freeze({en:"World State",ja:"世界の状態"}),
  "在陌生世界活下來":Object.freeze({en:"Survive in an unfamiliar world",ja:"見知らぬ世界で生き延びる"}),
+ "結局已達成，你可以繼續探索這個世界。":Object.freeze({en:"You reached the ending. You can keep exploring this world.",ja:"結末にたどり着いた。このまま世界の探索を続けられる。"}),
  "起源決定你一開始能知道甚麼；長期選擇則會形成你自己的做事方式。":Object.freeze({en:"Your origin determines what you know at the start; your long-term choices shape how you act.",ja:"起源は開始時に何を知っているかを決め、長期的な選択があなた自身の行動様式を形作ります。"}),
  "身體狀況":Object.freeze({en:"Physical condition",ja:"身体状態"}),
  "起源記憶":Object.freeze({en:"Origin memories",ja:"起源の記憶"}),
