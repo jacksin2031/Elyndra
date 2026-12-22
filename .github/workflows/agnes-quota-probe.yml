@@ -1,0 +1,43 @@
+name: Agnes quota probe
+
+# Sends a few tiny, spaced-out Agnes requests and reports each status, the rate-limit headers and the
+# response body as annotations, to tell a per-minute rate limit from a daily quota.
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Number of requests (1-6)'
+        default: '3'
+      gap:
+        description: 'Seconds between requests'
+        default: '75'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/agnes-quota-probe.mjs'
+      - '.github/workflows/agnes-quota-probe.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agnes-live
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: '24'
+      - name: Probe Agnes
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          COUNT: ${{ github.event_name == 'workflow_dispatch' && inputs.count || '3' }}
+          GAP: ${{ github.event_name == 'workflow_dispatch' && inputs.gap || '75' }}
+        run: node scripts/agnes-quota-probe.mjs --count "$COUNT" --gap "$GAP"
