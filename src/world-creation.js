@@ -280,7 +280,9 @@ function positiveRequiredMention(source,term){
  if(variants.some(v=>positiveMention(source,v)))return true;
  return normalizeRequirementText(term)==="人工智慧"&&/(?:^|[^a-z0-9])a\.?i\.?(?:[^a-z0-9]|$)/i.test(String(source||""))&&!/(?:沒有|不存在|禁止|不得|without|no)\s*.{0,12}a\.?i\.?/i.test(String(source||""))
 }
-const WORLD_TEMPLATE_PLACEHOLDER=/^\s*(?:\d+\s*-\s*\d+\s*字|地點類型|簡短|可空或穩定ID)(?:\s*[:：]|$)|\bnearby\b/i;
+// v0.61.22: "nearby" was added to catch an English schema word left inside Chinese text (「敲響 nearby 殘破鈴鐺」).
+// On its own it flagged every English world that used the ordinary word "nearby", so it now counts only next to CJK text.
+const WORLD_TEMPLATE_PLACEHOLDER={test:value=>{const text=String(value??"");return /^\s*(?:\d+\s*-\s*\d+\s*字|地點類型|簡短|可空或穩定ID)(?:\s*[:：]|$)/i.test(text)||(/\bnearby\b/i.test(text)&&/[\u3040-\u30ff\u3400-\u9fff]/u.test(text))}};
 function semanticCandidateErrors(candidate){
  const errors=[],locations=Array.isArray(candidate?.generation?.locations)?candidate.generation.locations:[];
  for(const loc of locations){const p=loc?.weatherProfile||{},a=new Set((Array.isArray(p.affinities)?p.affinities:[]).map(String)),s=new Set((Array.isArray(p.suppressions)?p.suppressions:[]).map(String));if([...a].some(id=>s.has(id)))errors.push("WC2_WEATHER_PROFILE_CONFLICT:"+(String(loc?.name||loc?.id||"location").slice(0,80)))}
