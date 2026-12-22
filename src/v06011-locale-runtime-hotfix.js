@@ -1,7 +1,7 @@
 import * as base from "./locale-runtime.js?v=60010&base=1";
-import { translateEngineSentences } from "./engine-sentences.js?v=61025";
-import { localizeWorldNames } from "./world-name-aliases.js?v=61025";
-import { toSimplifiedChinese } from "./v0594-static-i18n.js?v=61025";
+import { translateEngineSentences } from "./engine-sentences.js?v=61026";
+import { localizeWorldNames } from "./world-name-aliases.js?v=61026";
+import { toSimplifiedChinese } from "./v0594-static-i18n.js?v=61026";
 export * from "./locale-runtime.js?v=60010&base=1";
 
 const JA_EXACT=new Map([

@@ -31,7 +31,7 @@ import {playerOriginSnapshot} from "./player-origin.js?v=57025";
 import {originRuntimeSnapshot} from "./origin-runtime.js?v=57025";
 import {normalizeSuggestionIntents} from "./turn-compiler.js?v=57029";
 import {buildKnowledgeLayers} from "./knowledge-layers.js?v=57025";
-import {narrativeDirectorSnapshot} from "./narrative-director.js?v=61025";
+import {narrativeDirectorSnapshot} from "./narrative-director.js?v=61026";
 import {buildContextualActionSet} from "./contextual-actions.js?v=60010";
 import {addInventoryItem,learnRecipe,craftingSnapshot} from "./item-engine.js?v=60005";
 import {currentStateRevision} from "./state-sync.js?v=57025";
@@ -88,7 +88,7 @@ function registerDiscovery(state,d,context={}){
  const title=sanitizePlayerText(d?.title,100,""),body=sanitizePlayerText(d?.text,500,"");if(!title||!body||unownedPossessionClaim(state,body)||state.knowledge.some(k=>k.title===title))return null;
  const factId=typeof d?.factId==="string"?d.factId:"",fact=(state.world?.canon?.facts||[]).find(f=>f.id===factId),evidenceType=String(d?.evidenceType||"").toUpperCase();
  const verified=Boolean(fact&&String(fact.visibility||"").toLowerCase()==="public"&&EVIDENCE_TYPES.has(evidenceType)&&context.roll?.success!==false);
- const sourceKind=String(d?.sourceKind||"").toUpperCase(),sourceId=sanitizePlayerText(d?.sourceId,120,""),sourceRef=sourceKind&&sourceId?{kind:sourceKind,id:sourceId}:null,confirmed=!verified&&!factId&&groundedDiscoverySource(state,sourceKind,sourceId,evidenceType,context),knowledgeEvidence=KNOWLEDGE_EVIDENCE[evidenceType]||"OBSERVATION";
+ const sourceKind=String(d?.sourceKind||"").toUpperCase(),sourceId=typeof d?.sourceId==="string"?d.sourceId.trim().slice(0,120):"",sourceRef=sourceKind&&sourceId?{kind:sourceKind,id:sourceId}:null,confirmed=!verified&&!factId&&groundedDiscoverySource(state,sourceKind,sourceId,evidenceType,context),knowledgeEvidence=KNOWLEDGE_EVIDENCE[evidenceType]||"OBSERVATION";
  const matched=confirmed&&context.roll?.success!==false?matchPublicCanonFact(state,title+" "+body):null;
  if(matched){const entry={id:id(),title,status:"VERIFIED",beliefState:"VERIFIED",text:body,factId:matched.id,evidenceType:knowledgeEvidence,evidenceTypeHint:evidenceType||null,sourceRef,sources:["CANON_MATCH",sourceRef?`ENGINE_GROUNDED_${sourceKind}`:"DIRECT_OBSERVATION"],score:2};state.knowledge.push(entry);state.discoveries=Math.max(0,Number(state.discoveries)||0)+1;state.player.knowledgeScore=Math.min(100,(Number(state.player.knowledgeScore)||0)+entry.score);return entry}
  const trusted=verified||confirmed,entry={id:id(),title,status:verified?"VERIFIED":confirmed?"CONFIRMED":"UNCONFIRMED",beliefState:verified?"VERIFIED":confirmed?"SOURCE_CONFIRMED":"UNCONFIRMED",text:verified?fact.text:body,factId:verified?fact.id:null,evidenceType:knowledgeEvidence,evidenceTypeHint:evidenceType||null,sourceRef,sources:[verified?"CANON_EVIDENCE":confirmed?(sourceRef?`ENGINE_GROUNDED_${sourceKind}`:"DIRECT_OBSERVATION"):sourceRef?`ENGINE_GROUNDED_${sourceKind}`:"AI_OBSERVATION"],score:verified?2:confirmed?1:0};
