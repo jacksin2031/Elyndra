@@ -104,12 +104,20 @@ export async function runAgnesLiveCampaign({apiKey=process.env.AGNES_API_KEY,tur
   const ready=await waitFor(cdp,"!!window.__ELYNDRA_AUTOTEST_CODEX__",{timeoutMs:30000});
   const world=ready?await cdp.eval(`window.__ELYNDRA_AUTOTEST_CODEX__.readAll("world").then(x=>x.text).catch(e=>"ERR:"+e.message)`):"ERR:NO_BRIDGE";
   const debug=ready?await cdp.eval(`window.__ELYNDRA_AUTOTEST_CODEX__.readAll("debug").then(x=>x.text).catch(e=>"ERR:"+e.message)`):"ERR:NO_BRIDGE";
+  const telemetry=await cdp.eval(`(()=>{try{return localStorage.getItem("elyndra:debug-telemetry:v1")||""}catch(e){return "ERR:"+e.message}})()`).catch(e=>"ERR:"+e.message);
   const summary=String(world).startsWith("ERR:")?{parsed:false,error:String(world).slice(0,200)}:summarizeCampaignWorld(world);
   const debugSummary=String(debug).startsWith("ERR:")?{parsed:false,error:String(debug).slice(0,200)}:summarizeCampaignDebug(debug),report=debugSummary.summary||null;
-  return {status:summary.campaign?.status==="ENDED"?"ENDED":"NOT_ENDED",stoppedForTime,minutes:Math.round((Date.now()-started)/60000),summary,report,debugSummary,exceptions:cdp.exceptions.slice(-10),world:String(world).startsWith("ERR:")?"":world,debug:String(debug).startsWith("ERR:")?"":debug}
+  return {status:summary.campaign?.status==="ENDED"?"ENDED":"NOT_ENDED",stoppedForTime,minutes:Math.round((Date.now()-started)/60000),summary,report,debugSummary,exceptions:cdp.exceptions.slice(-10),world:String(world).startsWith("ERR:")?"":world,telemetry:String(telemetry).startsWith("ERR:")?"":telemetry,debug:String(debug).startsWith("ERR:")?"":debug}
  }finally{cdp?.close();await chrome.close();server.close()}
 }
 
+export function telemetryDigest(text){
+ let entries=[];try{entries=JSON.parse(text||"{}").entries||[]}catch{return []}
+ const counts={};for(const e of entries)counts[e.type]=(counts[e.type]||0)+1;
+ const top=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,25).map(([k,v])=>`${k}:${v}`).join(" ");
+ const rejected=entries.filter(e=>e.type==="SCENE_PROVENANCE_REJECTED").slice(0,6).map(e=>`[${JSON.stringify(e.data?.issues||[]).slice(0,300)}] at ${e.data?.currentLocation} · ${String(e.data?.action||"").slice(0,80)}`);
+ return [`TELEMETRY ${entries.length} entries · ${top}`,...rejected.map(x=>"SCENE REJECTED "+x)]
+}
 function annotate(kind,message){if(process.env.GITHUB_ACTIONS==="true")console.log(`::${kind} title=Agnes live campaign::${String(message).replace(/\r?\n/g," ")}`);else console.log(`[${kind}] ${message}`)}
 
 if(import.meta.url===pathToFileURL(process.argv[1]||"").href){
@@ -128,7 +136,8 @@ if(import.meta.url===pathToFileURL(process.argv[1]||"").href){
   annotate("notice",`ISSUES ${JSON.stringify(ds.issueCounts||{})} · debug keys ${JSON.stringify(ds.keys||[])} · actions ${ds.actionCount??"?"}`);
   for(const e of ds.errors||[])annotate("warning",redact(e,key));
   annotate("notice",redact(`LAST TURNS ${(ds.lastTurns||[]).map(t=>`#${t.turn} ${t.progressed?"+":"="} ${t.mode}:${t.action}${t.error?" !"+t.error:""}`).join(" | ")}`,key).slice(0,3800));
-  if(arg("--out")){await writeFile(arg("--out")+"-world.json",result.world||"");await writeFile(arg("--out")+"-debug.json",redact(result.debug||"",key))}
+  if(arg("--out")){await writeFile(arg("--out")+"-world.json",result.world||"");await writeFile(arg("--out")+"-debug.json",redact(result.debug||"",key));await writeFile(arg("--out")+"-telemetry.json",redact(result.telemetry||"",key))}
+  for(const line of telemetryDigest(result.telemetry))annotate("notice",redact(line,key).slice(0,3800));
   process.exit(0)
  }catch(error){annotate("error",`CRASHED: ${redact(error?.message||String(error),key)}`);process.exit(1)}
 }

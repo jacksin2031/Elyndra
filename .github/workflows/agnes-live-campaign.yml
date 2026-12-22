@@ -53,4 +53,13 @@ jobs:
           MINUTES: ${{ github.event_name == 'workflow_dispatch' && inputs.minutes || '30' }}
           PLAY_HOURS: ${{ github.event_name == 'workflow_dispatch' && inputs.play_hours || '2' }}
           GAME_LOCALE: ${{ github.event_name == 'workflow_dispatch' && inputs.locale || 'zh-Hant' }}
-        run: node scripts/agnes-live-campaign.mjs --turns "$TURNS" --minutes "$MINUTES" --play-hours "$PLAY_HOURS" --locale "$GAME_LOCALE"
+        run: node scripts/agnes-live-campaign.mjs --turns "$TURNS" --minutes "$MINUTES" --play-hours "$PLAY_HOURS" --locale "$GAME_LOCALE" --out campaign
+
+      - name: Keep the playthrough record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: campaign-record
+          path: campaign-*.json
+          retention-days: 7
+          if-no-files-found: ignore
