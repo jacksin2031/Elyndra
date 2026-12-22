@@ -1225,6 +1225,7 @@ function developerAutotestPanelHtml(){
  <label>測試模式<select id="autotestMode" ${running?"disabled":""}><option value="play">AI 遊玩測試</option><option value="worlds">隨機世界生成測試</option></select></label>
  <label>隨機世界數量<input id="autotestWorldCount" type="number" min="1" max="20" value="${Math.max(1,Number(c.worldsPerDifficulty||c.worldCount)||1)}" ${running?"disabled":""}></label>
  <label>遊玩難度<select id="autotestDifficultyMode" ${running?"disabled":""}><option value="CURRENT">維持目前難度</option><option value="easy">簡單</option><option value="normal">普通</option><option value="hard">困難</option><option value="realistic">現實</option><option value="ALL">難度矩陣：全部逐一測試</option></select></label>
+ <label>遊玩時長<select id="autotestPlayHours" ${running?"disabled":""}><option value="">隨機（4–40 小時）</option><option value="2" ${Number(c.playHours)===2?"selected":""}>最短（2 小時）</option><option value="5" ${Number(c.playHours)===5?"selected":""}>短篇（5 小時）</option></select></label>
  <label>每個世界最多回合<input id="autotestMaxTurns" type="number" min="1" max="500" value="${Math.max(1,Number(c.maxTurns)||30)}" ${running?"disabled":""}></label>
  <label>停止條件<select id="autotestStopCondition" ${running?"disabled":""}><option value="TURN_LIMIT">只按回合上限</option><option value="PLAYER_DOWNED">玩家倒下</option><option value="MAIN_QUEST_COMPLETE">主線完成</option><option value="KNOWLEDGE_SCORE">知識分數達標</option><option value="PLAYER_LEVEL">玩家等級達標</option><option value="DISCOVERIES">發現數達標</option><option value="ERROR_COUNT">錯誤數達標</option><option value="CUSTOM_AI">自訂可觀察條件</option></select></label>
  <label>條件目標值<input id="autotestConditionTarget" type="number" min="1" max="9999" value="${Math.max(1,Number(c.conditionTarget)||10)}" ${running?"disabled":""}></label>
@@ -1244,6 +1245,7 @@ function readDeveloperAutotestConfig(){
   worldCount:Math.max(1,Math.min(20,Math.round(Number($("#autotestWorldCount")?.value)||1))),
   maxTurns:Math.max(1,Math.min(500,Math.round(Number($("#autotestMaxTurns")?.value)||30))),
   stopCondition:String($("#autotestStopCondition")?.value||"TURN_LIMIT"),
+  playHours:[2,5].includes(Number($("#autotestPlayHours")?.value))?Number($("#autotestPlayHours").value):0,
   conditionTarget:Math.max(1,Math.round(Number($("#autotestConditionTarget")?.value)||10)),
   customCondition:String($("#autotestCustomCondition")?.value||"").trim().slice(0,500),
   exportMode:["debug","world"].includes($("#autotestExportMode")?.value)?$("#autotestExportMode").value:"both",
@@ -1506,7 +1508,7 @@ async function startDeveloperAutotest(config){
    const worldStartedAt=Date.now(),result={index:i,difficulty,status:"RUNNING",phase:"GENERATION",turns:0,stopReason:"",error:"",actions:[],generation:null,summary:null,world:null};
    try{
     appendDeveloperAutotestLog(`世界 ${i}/${config.totalWorldCount} · ${DIFFICULTY_PRESETS[difficulty]?.label||difficulty}：隨機設定並開始生成。`);
-    const raw=randomAutotestWorldRaw(Math.random,i);raw.difficulty=difficulty;const generated=await createDeveloperAutotestWorld(raw,i);
+    const raw=randomAutotestWorldRaw(Math.random,i);raw.difficulty=difficulty;if(Number(developerAutotest.config?.playHours)>0)raw.targetPlayHours=Number(developerAutotest.config.playHours);const generated=await createDeveloperAutotestWorld(raw,i);
     result.generation={durationMs:Date.now()-worldStartedAt,seed:generated.seed,validation:generated.validation,diagnostics:generated.generationDiagnostics};
     replaceGameState(generated.state,"AUTOTEST_WORLD_READY");recordDebug("AUTOTEST_WORLD_SCOPE_READY",{index:i,worldId:gameState?.world?.id||null,eventCount:gameState?.events?.length||0,suggestionCount:gameState?.suggestions?.length||0,location:gameState?.player?.location||null});const firstButtonFast=config.playStrategy==="FIRST_BUTTON";if(config.mode!=="worlds"&&!firstButtonFast&&needsExpansion(gameState))await expandDeveloperAutotestWorld("WORLD_EDGE_UNDERDEFINED");else if(config.mode!=="worlds"&&firstButtonFast&&needsExpansion(gameState))recordDebug("AUTOTEST_RUNTIME_EXPANSION_SKIPPED",{reason:"FIRST_BUTTON_FAST_PATH",phase:"INITIAL"});await refresh();show("game");if(firstButtonFast)await waitForAutotestActionReady(3000);else await waitForAutotestIdle(3000);
     if(config.mode==="worlds"){
