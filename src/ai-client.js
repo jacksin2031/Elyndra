@@ -9,7 +9,7 @@ import {directorHistorySnapshot,validateWorldHistory} from "./world-history.js?v
 import {timelineAuthoringSlots,bindTimelineAuthoringSlots,validateWorldTimeline} from "./world-timeline.js?v=57025";
 import {playerWeatherSnapshot} from "./weather-engine.js?v=57025";
 import {createGenerationDiagnostics,recordGenerationStage,finalizeGenerationDiagnostics,normalizeWorldEvaluation,fallbackWorldEvaluation,applyWorldRepairPatch,applyFallbackRecoveryPatch,validateExpansionProvenance,backgroundQualitySnapshot} from "./world-quality.js?v=57025";
-import {WORLD_ARCHITECT_SKILL_DIRECTIVE,buildWorldArchitectBrief,worldArchitectRequiredSchema,worldDesignLogicIssues,fallbackWorldDesignLogic,repairWorldDesignLogic} from "./world-architect-skill.js?v=61016";
+import {WORLD_ARCHITECT_SKILL_DIRECTIVE,buildWorldArchitectBrief,worldArchitectRequiredSchema,worldDesignLogicIssues,fallbackWorldDesignLogic,repairWorldDesignLogic} from "./world-architect-skill.js?v=61017";
 import {parseModelJSON as parseJSON} from "./model-json.js?v=57025";
 import {npcBehaviorSnapshot} from "./player-experience.js?v=57028";
 import {normalizeActionIntent} from "./action-intent.js?v=57025";
@@ -17,8 +17,9 @@ import {buildTurnOutcomeKernel,turnDirectorMode as sharedTurnDirectorMode} from 
 import {ACTION_ASSESS_SYSTEM as SHARED_ACTION_ASSESS_SYSTEM,DEFERRED_TURN_SCHEMA as SHARED_DEFERRED_TURN_SCHEMA,sceneNarratorSystem,stateDirectorSystem,statePatchDirectorSystem} from "./ai-runtime-contracts.js?v=59000";
 import {planStateSync,validateStatePatch} from "./state-sync.js?v=57025";
 import {originNpcContext,originOpeningContract} from "./origin-runtime.js?v=57025";
-import {questContinuitySnapshot} from "./quest-engine.js?v=61016";
+import {questContinuitySnapshot} from "./quest-engine.js?v=61017";
 import {originComplianceSchema,fallbackOriginCompliance,evaluateOriginOpeningCompliance} from "./origin-opening-compliance.js?v=61002";
+import {originFallbackOpeningText,originFallbackLocationText} from "./origin-opening-fallback.js?v=61017";
 import {historyDepthSnapshot} from "./history-depth.js?v=57025";
 import {knowledgeCanRevealCanon} from "./knowledge-model.js?v=57025";
 import {validateLazyGenerationCandidate} from "./lazy-generation.js?v=59014";
@@ -28,13 +29,13 @@ import {WORLD_TRADITIONAL_CHINESE_CONTRACT,simplifiedChineseLeak} from "./tradit
 import {loadLocale,normalizeLocale,languageContract,registerLocalizedOutput,hasLocaleLeak} from "./locale-runtime.js?v=60010";
 import {repairAiOutput,isLocationTypeInstruction} from "./ai-output-repair.js?v=59014";
 import {recordDebug} from "./debug-telemetry.js?v=59012";
-import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61016";
-import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61016";
+import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61017";
+import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61017";
 import {needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
 import {isNpcPresent as npcHere} from "./world-registry.js?v=57025";
-import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61016";
-import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61016";
+import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61017";
+import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61017";
 const API_BASE=(globalThis.ELYNDRA_API_BASE||"").replace(/\/$/,"");
 const apiPath=path=>API_BASE?API_BASE+path:path;
 async function post(path,body,options={}){const serverToken=String(globalThis.ELYNDRA_API_TOKEN||"").trim(),r=await fetch(apiPath(path),{method:"POST",signal:options?.signal,headers:{"Content-Type":"application/json",...(serverToken?{Authorization:`Bearer ${serverToken}`}:{})},body:JSON.stringify({...body,locale:normalizeLocale(body?.locale||loadLocale())})});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||`AI_HTTP_${r.status}`);const data=await r.json();registerLocalizedOutput(data,normalizeLocale(body?.locale||loadLocale()));return data}
@@ -70,7 +71,7 @@ async function withWorldAiSlot(task){
  finally{worldAiActive--;worldAiWaiters.shift()?.()}
 }
 function worldStageTask(stage){
- return ({IDENTITY:"identity",CORE_RULES:"core_rules",CORE_ANCHOR:"core_anchor",HISTORY:"history",GEOGRAPHY:"geography",FUTURE:"future",SOCIETY:"society",CAST:"cast",ORIGIN_OPENING_COMPLIANCE:"origin_opening_compliance",QUALITY_CRITIC:"quality",QUALITY_REPAIR:"quality_repair",WORLD_RECOVERY:"recovery",RUNTIME_EXPANSION:"runtime_expansion",RUNTIME_QUALITY_CRITIC:"runtime_quality",RUNTIME_REPAIR:"runtime_repair",HISTORY_DEEPENING:"history_deepening"})[stage]||"turn_state"
+ return ({IDENTITY:"identity",CORE_RULES:"core_rules",CORE_ANCHOR:"core_anchor",HISTORY:"history",GEOGRAPHY:"geography",FUTURE:"future",SOCIETY:"society",CAST:"cast",ORIGIN_OPENING_COMPLIANCE:"origin_opening_compliance",ORIGIN_OPENING_REPAIR:"geography",QUALITY_CRITIC:"quality",QUALITY_REPAIR:"quality_repair",WORLD_RECOVERY:"recovery",RUNTIME_EXPANSION:"runtime_expansion",RUNTIME_QUALITY_CRITIC:"runtime_quality",RUNTIME_REPAIR:"runtime_repair",HISTORY_DEEPENING:"history_deepening"})[stage]||"turn_state"
 }
 const TEMPLATE_PLACEHOLDER=/^\s*(?:\d+\s*-\s*\d+\s*字|地點類型|簡短|可空或穩定ID)(?:\s*[:：]|$)|\bnearby\b/i;
 const CORE_RULE_FIELDS=["era","centralConflict","magicCost","ancientTruth","currentCrisis","tone"];
@@ -221,19 +222,45 @@ function historyFallback(anchor){
   {id:"HIST-3",order:3,era:anchor.era||"今紀",title:"當前危機的前兆",category:"災難",summary:fallbackClause(anchor.currentCrisis||anchor.centralConflict,"當前危機")+"並非突然發生，而是過去矛盾累積到今天的結果。",causes:[anchor.centralConflict],legacies:[anchor.currentCrisis||"危機仍在發展"],discoverKeywords:["危機前兆"]}
  ]
 }
-function originAwareFallbackOpening(anchor,originOpening={}){
- const cue=anchor.weatherPhenomena?.[0]?.observableName||"空氣中的流動方向忽然變得不自然",t=String(originOpening?.narrativeIdentity?.coreTension||"");
- if(t==="DEPENDENCY_AND_AGENDA")return `你腳邊殘留著尚未冷卻的環形刻痕，幾處材料像剛被抽走力量般焦黑；${cue}。刻痕外側有一道半掩的出口，但附近還留著急促移動過的痕跡，顯示召喚並非無人負責。`;
- if(t==="IDENTITY_ASYMMETRY")return `你醒來時先注意到身上的衣物、手上的舊繭與一枚隨身小物都帶著明顯使用痕跡，卻沒有任何熟悉感；遠處${cue}，一道可離開此處的出口半開著。`;
- if(t==="NORMALCY_DISRUPTED")return `原本應該平常通行的路線被臨時封住，熟悉的設施停在不正常的位置；${cue}。附近的人流與聲音都朝同一個異常方向集中，顯示日常秩序剛被打斷。`;
- if(t==="SELF_UNCERTAINTY")return `你身旁有一件明顯屬於自己的舊物，上面留下使用多年的磨痕，但你想不起它的來歷；${cue}。附近出口與地面痕跡都能檢查，卻沒有任何線索能立即解答你是誰。`;
- if(t==="CONTINUITY_WITH_LIMITS")return `你對周圍一些生活痕跡有模糊熟悉感，知道哪些地方像是日常會經過的區域，卻無法把所有細節連成完整記憶；${cue}，一處平常用途明確的設施此刻停止運作。`;
- if(t==="DISPLACEMENT")return `冰冷地面貼著背脊，周圍沒有任何能證明你屬於這裡的物件；${cue}。一段老舊管路忽然震動，附近照明隨即熄滅，而你只能先從眼前出口、聲音與痕跡判斷發生了甚麼。`;
- return `你一醒來便發現起源留下的具體痕跡與眼前環境不完全吻合；${cue}。附近有可以立即檢查的出口、物件與新痕跡，但沒有任何事物直接替你解答世界真相。`
+function originAwareFallbackOpening(anchor,originOpening={}){return originFallbackOpeningText(anchor,originOpening,normalizeLocale(loadLocale()))}
+// v0.61.17: world creation only accepts an Origin opening that the evaluator marks PASS.
+// A PARTIAL verdict used to fail the whole world after minutes of generation, so give it one
+// second chance first: ask the evaluator again when it was unavailable, then let the AI rewrite
+// the opening once with the evaluator's notes. The PASS-only gate itself is unchanged.
+export function originRepairNotes(report={}){
+ const rows=[],core=report?.coreTension;if(core&&core.status!=="PASS")rows.push({part:"coreTension",name:core.type,status:core.status,evidence:String(core.evidence||"").slice(0,240)});
+ for(const row of report?.requiredSignals?.rows||[])if(row.status!=="PASS")rows.push({part:"requiredSignal",name:row.signal,status:row.status,evidence:String(row.evidence||"").slice(0,240)});
+ for(const row of report?.forbiddenSignals?.rows||[])if(row.violation||["PARTIAL","UNKNOWN"].includes(row.status))rows.push({part:"forbiddenSignal",name:row.signal,status:row.status,evidence:String(row.evidence||"").slice(0,240)});
+ return rows.slice(0,12)
+}
+function originRepairArgs({openingHook,report,anchor,originOpening,playerOrigin}){
+ return {timeoutMs:40000,retryOnTimeout:false,maxOutputTokens:900,temperature:.4,aiTask:"geography",
+  system:"你是 Elyndra Origin Opening Repairer。只改寫 openingHook，使它完整符合 originOpening.narrativeIdentity：coreTension 必須成為第一幕張力；每個 requiredSignal 都要透過玩家可感知的限制、痕跡、要求、封鎖、角色反應或互動後果具體呈現；forbiddenSignals 一個都不能出現。保留原開場的地點、天候與異常，不新增 Canon、勢力、NPC 名字或隱藏真相；originOpening.worldNameKnown 不是 true 時不得寫出世界名稱。80-160 字，必須有立即可行動的具體異常，並暗示至少三種可採取的反應。只輸出 JSON：{\"openingHook\":\"...\"}。",
+  user:JSON.stringify({openingHook,reviewerNotes:originRepairNotes(report),originOpening,playerOrigin,anchor:{startingLocation:anchor?.startingLocation,startingRegion:anchor?.startingRegion,worldTheme:anchor?.worldTheme,currentCrisis:anchor?.currentCrisis,weatherPhenomena:(anchor?.weatherPhenomena||[]).slice(0,2)}})}
+}
+export async function settleOriginOpening({geography,originCompliance,evaluate,rewrite}){
+ if(originCompliance?.status!=="PARTIAL")return {geography,originCompliance};
+ let report=originCompliance;
+ if(report.semanticSource==="FALLBACK"||report.semanticError){
+  const again=await evaluate(geography.openingHook,"ORIGIN_SEMANTIC_EVALUATOR_UNAVAILABLE");
+  recordDebug("ORIGIN_OPENING_REEVALUATED",{before:report.status,after:again?.status});
+  if(again?.status==="PASS")return {geography,originCompliance:again};
+  if(again?.status==="PARTIAL")report=again;
+ }
+ if(report.semanticSource==="FALLBACK"||report.semanticError)return {geography,originCompliance:report};
+ let rewritten=null;try{rewritten=await rewrite(geography.openingHook,report)}catch{rewritten=null}
+ const hook=String(rewritten?.openingHook||"").trim();
+ if(hook.length<30||hook===String(geography.openingHook||"").trim()||generatedTemplateLeak(hook)){recordDebug("ORIGIN_OPENING_REPAIR_SKIPPED",{reason:hook?"UNUSABLE_REWRITE":"NO_REWRITE"});return {geography,originCompliance:report}}
+ const repaired=await evaluate(hook,"ORIGIN_REPAIR_SEMANTIC_EVALUATOR_UNAVAILABLE");
+ recordDebug("ORIGIN_OPENING_REPAIRED",{before:report.status,after:repaired?.status});
+ if(repaired?.status!=="PASS")return {geography,originCompliance:report};
+ markWorldRepair("GEOGRAPHY","ORIGIN_OPENING_REPAIR");
+ return {geography:{...geography,openingHook:hook},originCompliance:repaired}
 }
 function geographyFallback(anchor,originOpening={}){
  const firstWeather=anchor.weatherPhenomena?.[0]?.id||"",openingHook=originAwareFallbackOpening(anchor,originOpening);
- return {openingHook,originCompliance:fallbackOriginCompliance(originOpening),location:{name:anchor.startingLocation,type:"開局地點",region:anchor.startingRegion,description:`位於${anchor.startingRegion}的開局地點，其地貌與${anchor.worldTheme}直接相關。`,known:false,historyRefs:[],weatherProfile:{zone:anchor.startingRegion,affinities:firstWeather?[firstWeather]:[],suppressions:[]},lore:{story:`這個地方留下了與${anchor.centralConflict}有關的痕跡。`,unlockKeywords:["舊痕跡"],minMatches:1}}}
+ const place=originFallbackLocationText(anchor,normalizeLocale(loadLocale()));
+ return {openingHook,originCompliance:fallbackOriginCompliance(originOpening),location:{name:anchor.startingLocation,type:place.type,region:anchor.startingRegion,description:place.description,known:false,historyRefs:[],weatherProfile:{zone:anchor.startingRegion,affinities:firstWeather?[firstWeather]:[],suppressions:[]},lore:{story:place.story,unlockKeywords:[place.keyword],minMatches:1}}}
 }
 function societyFallback(anchor,history,geography){
  const href=history?.[0]?.id||"HIST-1",location=geography?.location?.name||anchor.startingLocation;
@@ -388,6 +415,8 @@ async function generateWorldCandidateStages(seed,constitution,onProgress){
   const originSemantic=await resilientWorldStage("ORIGIN_OPENING_COMPLIANCE",originEvaluatorArgs(geography.openingHook),()=>fallbackOriginCompliance(originOpening,"ORIGIN_SEMANTIC_EVALUATOR_UNAVAILABLE"));
   let originCompliance=evaluateOriginOpeningCompliance({openingHook:geography.openingHook,originOpening,playerOrigin:seed.creationV2?.originProfile||{},anchor,reported:originSemantic,semanticSource:originSemantic?.semanticSource||"AI",semanticError:originSemantic?.semanticError||""});
   if(!originCompliance.valid){markWorldFallback("GEOGRAPHY","ORIGIN_OPENING_COMPLIANCE:"+originCompliance.errors.join("|"));geography=geographyFallback(anchor,originOpening);const fallbackSemantic=await resilientWorldStage("ORIGIN_OPENING_COMPLIANCE",originEvaluatorArgs(geography.openingHook),()=>fallbackOriginCompliance(originOpening,"ORIGIN_FALLBACK_SEMANTIC_EVALUATOR_UNAVAILABLE"));originCompliance=evaluateOriginOpeningCompliance({openingHook:geography.openingHook,originOpening,playerOrigin:seed.creationV2?.originProfile||{},anchor,reported:fallbackSemantic,semanticSource:fallbackSemantic?.semanticSource||"AI",semanticError:fallbackSemantic?.semanticError||""})}
+  const originEvaluate=async(openingHook,label)=>{const semantic=await resilientWorldStage("ORIGIN_OPENING_COMPLIANCE",originEvaluatorArgs(openingHook),()=>fallbackOriginCompliance(originOpening,label));return evaluateOriginOpeningCompliance({openingHook,originOpening,playerOrigin:seed.creationV2?.originProfile||{},anchor,reported:semantic,semanticSource:semantic?.semanticSource||"AI",semanticError:semantic?.semanticError||""})};
+  ({geography,originCompliance}=await settleOriginOpening({geography,originCompliance,evaluate:originEvaluate,rewrite:(openingHook,report)=>resilientWorldStage("ORIGIN_OPENING_REPAIR",originRepairArgs({openingHook,report,anchor,originOpening,playerOrigin:seed.creationV2?.originProfile||null}),()=>null)}));
   geography.originComplianceReport=originCompliance;void evaluateOriginComplianceShadow({openingHook:geography.openingHook,originOpening,anchor}).then(result=>recordBrowserDecisionOriginComparison(result,originCompliance));
   report(64,"雙 AI 編譯 Wave 2","歷史與地理已鎖定；最多兩個 AI 同時生成未來 Timeline 與地方社會，兩者必須引用 Wave 1");
 
