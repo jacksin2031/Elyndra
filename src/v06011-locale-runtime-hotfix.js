@@ -57,7 +57,7 @@ const chineseRatioLeak=text=>{
  const chars=[...String(text||"")],han=chars.filter(ch=>/[\u3400-\u9fff]/u.test(ch)).length,kana=chars.filter(ch=>/[\u3040-\u30ff]/u.test(ch)).length;
  return chars.length>=12&&han>=6&&kana===0&&/[，；：]|(?:你|這|这|目前|已|未|沒有|没有|可以|需要|世界|場景|场景)/u.test(text)
 };
-function jaLeak(value){const text=String(value??"").trim();return Boolean(text)&&(base.hasLocaleLeak(text,"ja")||EXTRA_JA_LEAK.test(text)||CHINESE_FRAME.test(text)||chineseRatioLeak(text))}
+function jaLeak(value){const text=String(value??"").trim(),probe=base.japaneseNativeProbe(text);return Boolean(text)&&(base.hasLocaleLeak(text,"ja")||EXTRA_JA_LEAK.test(probe)||CHINESE_FRAME.test(probe)||chineseRatioLeak(text))}
 const after=(text,prefix)=>String(text||"").startsWith(prefix)?String(text).slice(prefix.length):String(text||"");
 
 function jaDynamic(text){

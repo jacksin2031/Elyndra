@@ -70,3 +70,10 @@ test("world creation still refuses any Origin opening that is not PASS",async()=
  const app=await readFile(new URL("../app.js",import.meta.url),"utf8");
  assert.match(app,/originOpeningCompliance\?\.status!=="PASS"\)throw new Error\("ORIGIN_OPENING_NOT_VERIFIED/);
 });
+
+test("ordinary Japanese words are not mistaken for Chinese (live Agnes narration used 這う)",async()=>{
+ const locale=await appImport("locale-runtime");
+ const live="霧の向こうから近づく足音は方向も距離もつかめず、石畳を這う黒い筋も継ぎ目からの煙の匂いも確定できないまま、ただ空気を揺らして去っていった。";
+ for(const text of [live,"商人はあなたに古い地図を与えた。","その行為は衛兵の注意を引いた。","暫く待つと、扉の向こうで足音が止んだ。","彼は無事に生還した。","目前に崩れた橋がある。","気配を感知した。","剛健な門番が道を塞いでいる。"])assert.equal(locale.hasLocaleLeak(text,"ja"),false,text);
+ for(const text of ["你在廣場完成了「調查」。","這個商人說他從北方來。","他们还没有离开。","因為霧太濃，目前沒有路。"])assert.equal(locale.hasLocaleLeak(text,"ja"),true,text);
+});
