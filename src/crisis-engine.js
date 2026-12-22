@@ -7,7 +7,21 @@ export function endgameReadiness(state){
  const knowledge=Array.isArray(state.knowledge)?state.knowledge:[],canonIds=new Set((state.world?.canon?.facts||[]).map(f=>f.id)),historyIds=new Set((state.world?.history||[]).map(h=>h.id));
  const verified=knowledge.filter(k=>k?.status==="VERIFIED"&&typeof k?.text==="string"&&k.text.trim().length>=8&&((typeof k.factId==="string"&&canonIds.has(k.factId))||(typeof k.historyId==="string"&&historyIds.has(k.historyId))));
  const rawScore=Math.max(0,Number(state.player?.knowledgeScore)||0),score=Math.min(rawScore,verified.reduce((n,k)=>n+Math.max(1,Number(k.score)||4),0)),substantial=verified.length;
- const pacingReady=endgameWindowOpen(state);return {ready:score>=10&&substantial>=3&&pacingReady,knowledgeReady:score>=10&&substantial>=3,pacingReady,knowledgeScore:score,rawKnowledgeScore:rawScore,substantialKnowledge:substantial,requiredScore:10,requiredKnowledge:3}
+ const need=endgameKnowledgeRequirement(state,verified),pacingReady=endgameWindowOpen(state),knowledgeReady=score>=need.score&&substantial>=need.knowledge;
+ return {ready:knowledgeReady&&pacingReady,knowledgeReady,pacingReady,knowledgeScore:score,rawKnowledgeScore:rawScore,substantialKnowledge:substantial,requiredScore:need.score,requiredKnowledge:need.knowledge}
+}
+// The endgame asks for most of what this world lets a player confirm, up to the full bar of 10 points
+// and 3 facts. A world with few public facts and no ruins to search could otherwise never reach it.
+export function endgameKnowledgeRequirement(state,verified=[]){
+ const verifiedScore=new Map(verified.map(k=>[String(k.factId||k.historyId||""),Math.max(1,Number(k.score)||4)]));
+ const publicFacts=(state.world?.canon?.facts||[]).filter(f=>String(f?.visibility||"").toLowerCase()==="public");
+ const ruinHistory=new Set((state.world?.dungeons?.sites||[]).flatMap(site=>(site?.rooms||[]).map(r=>r?.historyId).filter(Boolean)).map(String));
+ let attainable=0,sources=0;
+ for(const f of publicFacts){attainable+=verifiedScore.get(String(f.id))??2;sources++}
+ for(const h of state.world?.history||[])if(ruinHistory.has(String(h.id))||verifiedScore.has(String(h.id))){attainable+=verifiedScore.get(String(h.id))??3;sources++}
+ // Hidden facts the player has already confirmed count too.
+ for(const [ref,value] of verifiedScore)if(ref&&!publicFacts.some(f=>String(f.id)===ref)&&!(state.world?.history||[]).some(h=>String(h.id)===ref)){attainable+=value;sources++}
+ return {score:Math.max(2,Math.min(10,Math.ceil(attainable*.75))),knowledge:Math.max(1,Math.min(3,sources))}
 }
 export function addCrisisPressure(state,amount,reason){
  const c=ensureCrisis(state),before=c.stage;c.pressure=Math.max(0,Math.min(100,c.pressure+Math.max(0,Number(amount)||0)));
