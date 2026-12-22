@@ -324,10 +324,12 @@ export function suggestionPresentation(state,row){
  return {label:x.label,meta:parts.join(" · "),approach:labels.approach[x.approach]||""}
 }
 
+// A move that names no place: walking out along a passage, an exit or another way out.
+export const UNNAMED_MOVE=/(?:改走|移動到|移動一小段|往.{0,10}(?:走去|前進)|走出(?:這|此)|穿過.{0,12}(?:通道|出口|走廊|門)|沿.{0,24}(?:通道|出口|道路|路徑|小路|走廊).{0,8}(?:移動|前進|走)|walk (?:out|through|along)|leave (?:through|by)|follow the (?:passage|path|corridor))/iu;
 export function groundedTravelDestination(state,action="",roll={},intent={}){
  if(roll?.success!==true)return null;
- const inferred=inferActionKind(action),kind=String(intent?.kind||inferred).toUpperCase(),semantic=String(intent?.intent||"").toUpperCase();
- if(kind!=="TRAVEL"&&semantic!=="TRAVEL"&&inferred!=="TRAVEL")return null;
+ const inferred=inferActionKind(action),kind=String(intent?.kind||inferred).toUpperCase(),semantic=String(intent?.intent||"").toUpperCase(),unnamedMove=UNNAMED_MOVE.test(String(action||""));
+ if(kind!=="TRAVEL"&&semantic!=="TRAVEL"&&inferred!=="TRAVEL"&&!unnamedMove)return null;
  const locations=Array.isArray(state?.world?.registry?.locations)?state.world.registry.locations:[],currentName=String(state?.player?.location||state?.world?.state?.location||""),current=locations.find(x=>x?.name===currentName||x?.id===currentName);
  if(!current)return null;
  const byId=new Map(locations.filter(Boolean).map(x=>[String(x.id||""),x])),routes=Array.isArray(state?.world?.travel?.routes)?state.world.travel.routes:[],adjacent=[];
@@ -339,7 +341,11 @@ export function groundedTravelDestination(state,action="",roll={},intent={}){
  }
  const q=String(action||"");
  const explicit=adjacent.find(x=>x?.name&&q.includes(String(x.name)));if(explicit)return explicit;
- return adjacent.length===1?adjacent[0]:null
+ if(adjacent.length===1)return adjacent[0];
+ // Several ways lead on and the player named none: follow the first one they have not been to yet.
+ if(!unnamedMove)return null;
+ const fresh=adjacent.filter(x=>x?.known!==true).sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+ return fresh[0]||null
 }
 
 export function groundedSuggestionFailForward(state,row,roll={}){
