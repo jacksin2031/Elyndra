@@ -1,7 +1,7 @@
 import {recordDebug} from "./debug-telemetry.js?v=59012";
 import {createPipelineTrace,REPAIR_DISPOSITION,REPAIR_SEVERITY} from "./runtime-observability.js?v=59013";
 import {traditionalizeChineseText} from "./traditional-chinese-guard.js?v=59014";
-import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61019";
+import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61020";
 
 // Deterministic repair gate. It may normalize, bind to existing Engine-owned data,
 // or remove unsupported claims. It MUST NOT invent Canon.
@@ -31,7 +31,7 @@ function canonicalFact(snapshot,value){const raw=text(value,140);if(!raw)return 
 function capabilitySet(plan={}){return new Set(list(plan?.capabilities).map(x=>String(x||"").toUpperCase()).filter(Boolean))}
 function finalize(value,raw,issues=[],dropped=[]){const reasons=[...new Set(issues.map(x=>x.code))];return {value,changed:value==null||issues.length>0||dropped.length>0||!same(value,raw),issues,reasons,dropped}}
 
-// v0.61.19 live Agnes runs: the model often labels a plain observation as sourceKind CANON with an
+// v0.61.20 live Agnes runs: the model often labels a plain observation as sourceKind CANON with an
 // invented fact id and a place name (or the action text) as sourceId, so the whole patch was dropped.
 // Treat it as what it is: something seen at the player's current place, or heard from a canonical NPC.
 // The grounding step still has to find the claim in what the player actually saw or heard.

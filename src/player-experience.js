@@ -1,5 +1,5 @@
 import {loadLocale,normalizeLocale} from "./locale-runtime.js?v=60010";
-import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61019";
+import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61020";
 const clean=(v,max=320)=>typeof v==="string"?v.normalize("NFC").replace(/[\u0000-\u0009\u000B-\u001f\u007f]/g,"").trim().slice(0,max):"";
 const uniq=(xs,max=8)=>[...new Set((Array.isArray(xs)?xs:[]).map(x=>clean(String(x||""),180)).filter(Boolean))].slice(0,max);
 const uid=p=>p+"-"+(globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2));
@@ -16,7 +16,7 @@ export function ensureNpcBehaviorProfile(npc){if(!npc||typeof npc!=="object")ret
 export function npcBehaviorSnapshot(npc){const p=ensureNpcBehaviorProfile(npc)||{};return {mannerisms:(p.mannerisms||[]).slice(0,3),speechPatterns:(p.speechPatterns||[]).slice(0,3),habits:(p.habits||[]).slice(0,3),values:(p.values||[]).slice(0,3),fears:(p.fears||[]).slice(0,2),contradictions:(p.contradictions||[]).slice(0,2),promises:(p.promises||[]).slice(-4),grudges:(p.grudges||[]).slice(-4)}}
 export function openingHookQuality(value=""){const s=clean(value,1200),sensory=/突然|忽然|聲|鐘|血|煙|火|撞|倒|跑|追|封|關|喊|叫|求救|武器|碎|震|異常|停止|中斷/.test(s),actor=/有人|陌生人|守衛|居民|孩子|男人|女人|人群|商隊|傷者|身影/.test(s),urgent=/逃|追|求救|受傷|封閉|關閉|倒下|衝|躲|抓|失蹤|危險|威脅|中斷|停止/.test(s);const score=(s.length>=80?1:0)+(sensory?1:0)+(actor?1:0)+(urgent?1:0);return {score,strong:score>=3,sensory,actor,urgent}}
 function currentWeatherCue(state){const sys=state.world?.bible?.weatherSystem?.phenomena||[],current=state.world?.weather?.currentId,weather=sys.find(x=>x.id===current)||sys[0];return clean(weather?.sensoryCue||weather?.observableName,160)}
-// v0.61.19: the opening helpers below were written for Chinese text only. An English or Japanese
+// v0.61.20: the opening helpers below were written for Chinese text only. An English or Japanese
 // opening never matched their Chinese keywords, so a Chinese sentence and Chinese suggestions were
 // appended to it. Other languages now get their own wording, and Simplified Chinese is converted.
 function openingLocale(state){return normalizeLocale(state?.localization?.sourceLocale||state?.world?.language||loadLocale())}

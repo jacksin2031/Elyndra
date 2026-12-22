@@ -9,7 +9,7 @@ import {directorHistorySnapshot,validateWorldHistory} from "./world-history.js?v
 import {timelineAuthoringSlots,bindTimelineAuthoringSlots,validateWorldTimeline} from "./world-timeline.js?v=57025";
 import {playerWeatherSnapshot} from "./weather-engine.js?v=57025";
 import {createGenerationDiagnostics,recordGenerationStage,finalizeGenerationDiagnostics,normalizeWorldEvaluation,fallbackWorldEvaluation,applyWorldRepairPatch,applyFallbackRecoveryPatch,validateExpansionProvenance,backgroundQualitySnapshot} from "./world-quality.js?v=57025";
-import {WORLD_ARCHITECT_SKILL_DIRECTIVE,buildWorldArchitectBrief,worldArchitectRequiredSchema,worldDesignLogicIssues,fallbackWorldDesignLogic,repairWorldDesignLogic} from "./world-architect-skill.js?v=61019";
+import {WORLD_ARCHITECT_SKILL_DIRECTIVE,buildWorldArchitectBrief,worldArchitectRequiredSchema,worldDesignLogicIssues,fallbackWorldDesignLogic,repairWorldDesignLogic} from "./world-architect-skill.js?v=61020";
 import {parseModelJSON as parseJSON} from "./model-json.js?v=57025";
 import {npcBehaviorSnapshot} from "./player-experience.js?v=57028";
 import {normalizeActionIntent} from "./action-intent.js?v=57025";
@@ -17,10 +17,10 @@ import {buildTurnOutcomeKernel,turnDirectorMode as sharedTurnDirectorMode} from 
 import {ACTION_ASSESS_SYSTEM as SHARED_ACTION_ASSESS_SYSTEM,DEFERRED_TURN_SCHEMA as SHARED_DEFERRED_TURN_SCHEMA,sceneNarratorSystem,stateDirectorSystem,statePatchDirectorSystem} from "./ai-runtime-contracts.js?v=59000";
 import {planStateSync,validateStatePatch} from "./state-sync.js?v=57025";
 import {originNpcContext,originOpeningContract} from "./origin-runtime.js?v=57025";
-import {questContinuitySnapshot} from "./quest-engine.js?v=61019";
+import {questContinuitySnapshot} from "./quest-engine.js?v=61020";
 import {originComplianceSchema,fallbackOriginCompliance,evaluateOriginOpeningCompliance} from "./origin-opening-compliance.js?v=61002";
-import {originFallbackOpeningText,originFallbackLocationText} from "./origin-opening-fallback.js?v=61019";
-import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61019";
+import {originFallbackOpeningText,originFallbackLocationText} from "./origin-opening-fallback.js?v=61020";
+import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61020";
 import {historyDepthSnapshot} from "./history-depth.js?v=57025";
 import {knowledgeCanRevealCanon} from "./knowledge-model.js?v=57025";
 import {validateLazyGenerationCandidate} from "./lazy-generation.js?v=59014";
@@ -30,13 +30,13 @@ import {WORLD_TRADITIONAL_CHINESE_CONTRACT,simplifiedChineseLeak} from "./tradit
 import {loadLocale,normalizeLocale,languageContract,registerLocalizedOutput,hasLocaleLeak} from "./locale-runtime.js?v=60010";
 import {repairAiOutput,isLocationTypeInstruction} from "./ai-output-repair.js?v=59014";
 import {recordDebug} from "./debug-telemetry.js?v=59012";
-import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61019";
-import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61019";
+import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61020";
+import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61020";
 import {needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
 import {isNpcPresent as npcHere} from "./world-registry.js?v=57025";
-import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61019";
-import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61019";
+import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61020";
+import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61020";
 const API_BASE=(globalThis.ELYNDRA_API_BASE||"").replace(/\/$/,"");
 const apiPath=path=>API_BASE?API_BASE+path:path;
 async function post(path,body,options={}){const serverToken=String(globalThis.ELYNDRA_API_TOKEN||"").trim(),r=await fetch(apiPath(path),{method:"POST",signal:options?.signal,headers:{"Content-Type":"application/json",...(serverToken?{Authorization:`Bearer ${serverToken}`}:{})},body:JSON.stringify({...body,locale:normalizeLocale(body?.locale||loadLocale())})});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||`AI_HTTP_${r.status}`);const data=await r.json();registerLocalizedOutput(data,normalizeLocale(body?.locale||loadLocale()));return data}
@@ -224,7 +224,7 @@ function historyFallback(anchor){
  ]
 }
 function originAwareFallbackOpening(anchor,originOpening={}){return originFallbackOpeningText(anchor,originOpening,normalizeLocale(loadLocale()))}
-// v0.61.19: world creation only accepts an Origin opening that the evaluator marks PASS.
+// v0.61.20: world creation only accepts an Origin opening that the evaluator marks PASS.
 // A PARTIAL verdict used to fail the whole world after minutes of generation, so give it one
 // second chance first: ask the evaluator again when it was unavailable, then let the AI rewrite
 // the opening once with the evaluator's notes. The PASS-only gate itself is unchanged.
@@ -285,7 +285,7 @@ function castFallback(anchor,history,region,society){
  return {npcs:[{name:"當地引路人",role:"居民",behaviorProfile:{mannerisms:["緊張時會先看向出入口"],speechPatterns:["回答前先說自己能確認到哪一步"],habits:["會記住附近人流與出口"],values:["保護自己的生活圈"],fears:["錯誤判斷令身邊的人受害"],contradictions:["對陌生人謹慎，卻又不願放著求助者不管"],promises:[],grudges:[]},description:`生活在${location}、熟悉最基本地方規矩的人。`,personality:"對陌生人謹慎但願意回答眼前問題",goal:"確保自己與聚落安全",agency:{want:"確保自己與聚落安全，同時保住日常生活",fear:"錯誤判斷令身邊的人受害",secret:"知道一個尚未證實、因此不會主動當作真相宣稱的地方異常傳聞",boundary:"不會為剛認識的陌生人無條件冒險或交出敏感資源",currentPlan:"先確認附近異常是否威脅聚落，再決定是否通知其他居民",lifeWithoutPlayer:"即使沒有玩家出現，也會照常工作、觀察風險並按自身判斷保護生活圈"},locationName:location,factionName:faction,knowledgeScope:(anchor.publicFacts||[]).slice(0,2),historyRefs:[history?.[0]?.id||"HIST-1"],known:false,companionProfile:{joinThreshold:45,leaveThreshold:10,motives:["保護自己的生活圈"],boundaries:["不會為陌生人無條件冒險"]},lore:{story:`家族記憶與「${history?.[0]?.title||"舊歷史"}」有關。`,unlockKeywords:[history?.[0]?.title||"舊歷史"],minMatches:1}}],sideQuests:[],suggestions:["循著剛才的異常聲音找出來源","檢查附近地面或管路有沒有新留下的痕跡","確認哪一個出入口仍然可以安全通行"]}
 }
 
-// v0.61.19: fallback stages are written in Traditional Chinese. When the player plays in another
+// v0.61.20: fallback stages are written in Traditional Chinese. When the player plays in another
 // language, translate only the player-facing text that still leaks before the world is shown.
 // Names and ids stay as they are, because other parts of the world refer to them.
 const LANGUAGE_REPAIR_KEYS=new Set(["summary","openingHook","description","story","title","objective","goal","personality","role","observableEffect","centralConflict","magicCost","currentCrisis","tone","era","stage","infrastructure","literacy","mobility","medium","constraints","legacies","publicFacts","label","action","identity","observableName","sensoryCue"]);
@@ -652,6 +652,20 @@ export function sceneLanguageLeak(scene,locale){
  const texts=[scene?.narrative,scene?.sceneTitle,...(Array.isArray(scene?.suggestions)?scene.suggestions.map(x=>typeof x==="string"?x:x?.label):[])];
  return texts.some(t=>t&&hasLocaleLeak(String(t),id))
 }
+// v0.61.20: when the stricter retry still answers in Chinese, translate the scene's player-facing
+// text with the runtime translator rather than showing an English or Japanese player Chinese prose.
+export async function translateLeakedScene(scene,locale,{translate=translateVisibleWorld}={}){
+ const id=normalizeLocale(locale);if(!sceneLanguageLeak(scene,id))return scene;
+ const out=structuredClone(scene),slots=[];const add=(holder,key)=>{const value=holder?.[key];if(typeof value==="string"&&value.trim()&&hasLocaleLeak(value,id))slots.push({holder,key,text:value})};
+ add(out,"narrative");add(out,"sceneTitle");
+ if(Array.isArray(out.suggestions))out.suggestions.forEach((row,i)=>{if(typeof row==="string")add(out.suggestions,i);else{add(row,"label");add(row,"action")}});
+ if(!slots.length)return scene;
+ let bundle;try{bundle=await translate({sourceLocale:"zh-Hant",strings:[...new Set(slots.map(x=>x.text))]},id)}catch(error){recordDebug("SCENE_LANGUAGE_TRANSLATION_FAILED",{locale:id,error:String(error?.message||error).slice(0,160)});return scene}
+ const map=new Map((bundle?.translations||[]).map(x=>[String(x?.source||"").trim(),String(x?.translated||"").trim()]));let changed=0;
+ for(const slot of slots){const value=map.get(slot.text.trim());if(value&&!hasLocaleLeak(value,id)){slot.holder[slot.key]=value;changed++}}
+ recordDebug("SCENE_LANGUAGE_TRANSLATED",{locale:id,changed,total:slots.length});
+ return changed?out:scene
+}
 export function sceneLanguageReminder(locale){
  const id=normalizeLocale(locale),name=id==="ja"?"natural Japanese (日本語)":"natural English";
  return `OUTPUT LANGUAGE CHECK: The previous answer used the wrong language. Write sceneTitle, narrative and every suggestion label/action ONLY in ${name}. The snapshot may contain Chinese source text; translate its meaning instead of copying it. Keep JSON keys, IDs and enums unchanged.`
@@ -677,7 +691,7 @@ export function startTurnAIJobs(action,roll,snapshot,options={}){
   const playerAction=requestScene().then(scene=>{
    if(!sceneLanguageLeak(scene,repairLocale))return scene;
    recordDebug("SCENE_LANGUAGE_RETRY",{locale:repairLocale,action:String(action||"").slice(0,180)});
-   return requestScene(sceneLanguageReminder(repairLocale)).then(retry=>sceneLanguageLeak(retry,repairLocale)?scene:retry,()=>scene)
+   return requestScene(sceneLanguageReminder(repairLocale)).then(retry=>sceneLanguageLeak(retry,repairLocale)?translateLeakedScene(retry,repairLocale):retry,()=>translateLeakedScene(scene,repairLocale))
   },error=>{
    if(options?.signal?.aborted||!SCENE_SHAPE_RETRYABLE.test(String(error?.message||"")))throw error;
    recordDebug("SCENE_SHAPE_RETRY",{locale:repairLocale,action:String(action||"").slice(0,180),error:String(error?.message||"").slice(0,160)});
