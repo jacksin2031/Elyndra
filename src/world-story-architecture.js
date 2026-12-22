@@ -1,7 +1,12 @@
 const obj=value=>value&&typeof value==="object"&&!Array.isArray(value);
 const list=value=>Array.isArray(value)?value:[];
 const clean=(value,max=500)=>typeof value==="string"?value.trim().slice(0,max):"";
-const nonEmpty=value=>clean(value,500).length>=6;
+// v0.61.21: "at least 6 characters" was meant to rule out filler, but a Chinese or Japanese institution
+// such as 「神殿」 or 「巡守隊」 is a full answer in 2-3 characters. The design-logic validator accepted such
+// chains, then this gate failed the finished world with WG-004 (seen in a live Agnes zh-Hant world).
+// Count each CJK character as three Latin characters.
+const textWeight=value=>[...value].reduce((n,ch)=>n+(/[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uac00-\ud7af]/u.test(ch)?3:1),0);
+const nonEmpty=value=>textWeight(clean(value,500))>=6;
 const named=value=>clean(value,180).length>=1;
 
 export const WORLD_STORY_HARD_GATES=Object.freeze([
