@@ -61,7 +61,19 @@ export function summarizeCampaignWorld(text){
  const isState=x=>Boolean(x&&typeof x==="object"&&x.quests&&x.world),state=[parsed,parsed?.state,parsed?.save,parsed?.save?.state,parsed?.data,parsed?.payload?.state,parsed?.game].find(isState)||parsed;
  const main=state?.quests?.main||{},crisis=state?.world?.state?.crisis||{};
  const stageEvents=(state?.events||[]).filter(e=>e?.type==="MAIN_QUEST_STAGE_CHANGED").map(e=>({to:e.toStage??e.stage,day:e.day}));
- return {parsed:true,mainStage:Number(main.stage)||0,mainStatus:String(main.status||""),mainTitle:String(main.title||""),campaign:state?.campaign?{status:state.campaign.status,title:state.campaign.title,outcome:state.campaign.outcome,endedDay:state.campaign.endedDay,epilogue:String(state.campaign.epilogue||"").slice(0,400)}:null,day:Number(state?.world?.state?.day)||0,crisis:{stage:crisis.stage||"",pressure:Number(crisis.pressure)||0},knowledge:(state?.knowledge||[]).filter(k=>["VERIFIED","CONFIRMED"].includes(String(k?.status||"").toUpperCase())).length,stageEvents,hp:Number(state?.player?.hp)||0,playerStatus:String(state?.player?.status||"")}
+ const reg=state?.world?.registry||{},kStatus={};for(const k of state?.knowledge||[]){const st=String(k?.status||"?").toUpperCase();kStatus[st]=(kStatus[st]||0)+1}
+ return {parsed:true,npcsEncountered:(reg.npcs||[]).filter(n=>n?.encountered===true).length,npcsKnown:(reg.npcs||[]).filter(n=>n?.known===true).length,npcsTotal:(reg.npcs||[]).length,locationsKnown:(reg.locations||[]).filter(l=>l?.known===true).length,locationsTotal:(reg.locations||[]).length,location:String(state?.player?.location||""),discoveries:Number(state?.discoveries)||0,knowledgeByStatus:kStatus,timelineTriggered:(state?.world?.timeline||[]).filter(x=>x?.status==="TRIGGERED").length,timelineTotal:(state?.world?.timeline||[]).length,mainStage:Number(main.stage)||0,mainStatus:String(main.status||""),mainTitle:String(main.title||""),campaign:state?.campaign?{status:state.campaign.status,title:state.campaign.title,outcome:state.campaign.outcome,endedDay:state.campaign.endedDay,epilogue:String(state.campaign.epilogue||"").slice(0,400)}:null,day:Number(state?.world?.state?.day)||0,crisis:{stage:crisis.stage||"",pressure:Number(crisis.pressure)||0},knowledge:(state?.knowledge||[]).filter(k=>["VERIFIED","CONFIRMED"].includes(String(k?.status||"").toUpperCase())).length,stageEvents,hp:Number(state?.player?.hp)||0,playerStatus:String(state?.player?.status||"")}
+}
+
+
+// Reads the AutoTest debug export: issue counts and the last turns the AI player took.
+export function summarizeCampaignDebug(text){
+ let d;try{d=JSON.parse(text)}catch{return {parsed:false}}
+ const report=d?.report||d?.autotestReport||d,issues=Array.isArray(report?.issues)?report.issues:[],worlds=Array.isArray(d?.worlds)?d.worlds:Array.isArray(report?.worlds)?report.worlds:[],actions=Array.isArray(worlds[0]?.actions)?worlds[0].actions:[];
+ const counts={};for(const i of issues){const t=String(i?.type||"?");counts[t]=(counts[t]||0)+1}
+ const turns=actions.slice(-15).map(a=>({turn:a.turn,mode:a?.decision?.mode||"",action:String(a?.decision?.action||a?.decision?.combatAction||"").slice(0,70),progressed:Boolean((a.beforeProgressFingerprint||a.beforeFingerprint)&&(a.afterProgressFingerprint||a.afterFingerprint)&&(a.beforeProgressFingerprint||a.beforeFingerprint)!==(a.afterProgressFingerprint||a.afterFingerprint)),error:String(a?.error||"").slice(0,120)}));
+ const errors=issues.filter(i=>i?.severity==="ERROR").slice(0,6).map(i=>`${i.type}${i.turn!=null?"@"+i.turn:""}: ${String(i.message||"").slice(0,140)}`);
+ return {parsed:true,keys:Object.keys(d||{}).slice(0,12),summary:report?.summary||null,issueCounts:counts,errors,lastTurns:turns,actionCount:actions.length}
 }
 
 export async function runAgnesLiveCampaign({apiKey=process.env.AGNES_API_KEY,turns=150,minutes=80,playHours=2,locale="zh-Hant",log=console.log}={}){
@@ -93,8 +105,8 @@ export async function runAgnesLiveCampaign({apiKey=process.env.AGNES_API_KEY,tur
   const world=ready?await cdp.eval(`window.__ELYNDRA_AUTOTEST_CODEX__.readAll("world").then(x=>x.text).catch(e=>"ERR:"+e.message)`):"ERR:NO_BRIDGE";
   const debug=ready?await cdp.eval(`window.__ELYNDRA_AUTOTEST_CODEX__.readAll("debug").then(x=>x.text).catch(e=>"ERR:"+e.message)`):"ERR:NO_BRIDGE";
   const summary=String(world).startsWith("ERR:")?{parsed:false,error:String(world).slice(0,200)}:summarizeCampaignWorld(world);
-  let report=null;try{const d=JSON.parse(debug);report=d?.report?.summary||d?.summary||null}catch{}
-  return {status:summary.campaign?.status==="ENDED"?"ENDED":"NOT_ENDED",stoppedForTime,minutes:Math.round((Date.now()-started)/60000),summary,report,exceptions:cdp.exceptions.slice(-10),world:String(world).startsWith("ERR:")?"":world,debug:String(debug).startsWith("ERR:")?"":debug}
+  const debugSummary=String(debug).startsWith("ERR:")?{parsed:false,error:String(debug).slice(0,200)}:summarizeCampaignDebug(debug),report=debugSummary.summary||null;
+  return {status:summary.campaign?.status==="ENDED"?"ENDED":"NOT_ENDED",stoppedForTime,minutes:Math.round((Date.now()-started)/60000),summary,report,debugSummary,exceptions:cdp.exceptions.slice(-10),world:String(world).startsWith("ERR:")?"":world,debug:String(debug).startsWith("ERR:")?"":debug}
  }finally{cdp?.close();await chrome.close();server.close()}
 }
 
@@ -111,6 +123,11 @@ if(import.meta.url===pathToFileURL(process.argv[1]||"").href){
   if(s.campaign)annotate("notice",redact(`ENDING «${s.campaign.title}» ${s.campaign.outcome} day ${s.campaign.endedDay}: ${s.campaign.epilogue}`,key));
   annotate("notice",`STAGES ${JSON.stringify(s.stageEvents||[])} · HP ${s.hp} ${s.playerStatus} · issues ${r.issues??"?"} · AI requests ${r.aiRequests??"?"}`);
   for(const e of result.exceptions||[])annotate("warning",`PAGE_EXCEPTION ${redact(e,key)}`);
+  annotate("notice",`WORLD npcs met ${s.npcsEncountered}/${s.npcsKnown} known/${s.npcsTotal} · places ${s.locationsKnown}/${s.locationsTotal} · at ${s.location} · discoveries ${s.discoveries} · knowledge ${JSON.stringify(s.knowledgeByStatus||{})} · timeline ${s.timelineTriggered}/${s.timelineTotal}`);
+  const ds=result.debugSummary||{};
+  annotate("notice",`ISSUES ${JSON.stringify(ds.issueCounts||{})} · debug keys ${JSON.stringify(ds.keys||[])} · actions ${ds.actionCount??"?"}`);
+  for(const e of ds.errors||[])annotate("warning",redact(e,key));
+  annotate("notice",redact(`LAST TURNS ${(ds.lastTurns||[]).map(t=>`#${t.turn} ${t.progressed?"+":"="} ${t.mode}:${t.action}${t.error?" !"+t.error:""}`).join(" | ")}`,key).slice(0,3800));
   if(arg("--out")){await writeFile(arg("--out")+"-world.json",result.world||"");await writeFile(arg("--out")+"-debug.json",redact(result.debug||"",key))}
   process.exit(0)
  }catch(error){annotate("error",`CRASHED: ${redact(error?.message||String(error),key)}`);process.exit(1)}
