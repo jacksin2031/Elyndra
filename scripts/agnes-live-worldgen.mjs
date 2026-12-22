@@ -10,6 +10,7 @@ import {pathToFileURL} from "node:url";
 import {appImport} from "./browser-import-map.mjs";
 import {redact} from "./agnes-live-smoke.mjs";
 import {languageIssue} from "./agnes-live-playtest.mjs";
+import {localizedStaticText} from "../src/v0594-static-i18n.js";
 
 function memoryStorage(){const d=new Map();return {get length(){return d.size},key:i=>[...d.keys()][i]??null,getItem:k=>d.has(k)?d.get(k):null,setItem:(k,v)=>d.set(k,String(v)),removeItem:k=>d.delete(k),clear:()=>d.clear()}}
 function seeded(seed){let s=(Number(seed)>>>0)||1;return ()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
@@ -50,7 +51,8 @@ export async function runAgnesLiveWorldgen({apiKey=process.env.AGNES_API_KEY,end
     const migrated=storage.migrateSave(state),valid=engine.validateWorld(migrated.world);
     if(!valid.valid)issues.push({locale:id,code:"WORLD_INVALID",detail:valid.errors.slice(0,6).join(",")});
     row.name=migrated.world?.name;row.locations=(migrated.world?.registry?.locations||[]).length;row.npcs=(migrated.world?.registry?.npcs||[]).length;
-    for(const {label,text} of visibleWorldTexts(migrated)){const lang=languageIssue(text,id,{simplifiedLeak:simplifiedChineseLeak,hasLocaleLeak:locale.hasLocaleLeak});if(lang){issues.push({locale:id,code:"TEXT_"+lang.split(":")[0],detail:label,sample:text.slice(0,140)});break}}
+    // Fixed engine strings (e.g. the starting main quest title) go through the static dictionary on screen, as the app shows them.
+    for(const {label,text:raw} of visibleWorldTexts(migrated)){const text=localizedStaticText(raw,id);const lang=languageIssue(text,id,{simplifiedLeak:simplifiedChineseLeak,hasLocaleLeak:locale.hasLocaleLeak});if(lang){issues.push({locale:id,code:"TEXT_"+lang.split(":")[0],detail:label,sample:text.slice(0,140)});break}}
     row.ok=!issues.some(x=>x.locale===id)
    }catch(error){issues.push({locale:id,code:"WORLDGEN_THREW",detail:redact(error?.message||String(error),key).slice(0,300)})}
    row.ms=Date.now()-started;
