@@ -18,3 +18,10 @@ test("the playthrough serves the repo locally and never prints the key",async()=
  const wf=await readFile(new URL("../.github/workflows/agnes-live-campaign.yml",import.meta.url),"utf8");
  assert.match(wf,/group: agnes-live/);assert.match(wf,/secrets\.AGNES_API_KEY/);
 });
+
+test("campaign report lists the world around the player and each turn", async()=>{
+ const {reportParts}=await import("../scripts/agnes-campaign-report.mjs");
+ const state={player:{locationId:"L1"},world:{registry:{locations:[{id:"L1",name:"甲",known:false},{id:"L2",name:"乙",known:true}],npcs:[{name:"丙",locationId:"L2"}]},travel:{routes:[{fromId:"L1",toId:"L2"}]}}};
+ const text=reportParts(state,[{type:"PLAYER_ACTION_START",data:{action:"走向通道"}},{type:"ACTION_ASSESSMENT",data:{action:"走向通道",kind:"TRAVEL"}},{type:"ENGINE_ACTION_RESULT",data:{roll:{success:false,total:5,dc:12}}},{type:"SCENE_PROVENANCE_REJECTED",data:{issues:[{type:"SCENE_CONTAINER_UNGROUNDED",value:"通道"}]}}]).join("\n");
+ assert.match(text,/ROUTES 甲→乙/);assert.match(text,/NPCS 丙@乙/);assert.match(text,/#1 TRAVEL\/\? FAIL5\/12 走向通道 \[sceneX:SCENE_CONTAINER_UNGROUNDED=通道\]/);
+});

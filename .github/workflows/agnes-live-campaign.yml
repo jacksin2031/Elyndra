@@ -25,6 +25,7 @@ on:
     paths:
       - 'scripts/agnes-live-campaign.mjs'
       - '.github/workflows/agnes-live-campaign.yml'
+      - 'scripts/agnes-campaign-report.mjs'
 
 permissions:
   contents: read
@@ -54,6 +55,16 @@ jobs:
           PLAY_HOURS: ${{ github.event_name == 'workflow_dispatch' && inputs.play_hours || '2' }}
           GAME_LOCALE: ${{ github.event_name == 'workflow_dispatch' && inputs.locale || 'zh-Hant' }}
         run: node scripts/agnes-live-campaign.mjs --turns "$TURNS" --minutes "$MINUTES" --play-hours "$PLAY_HOURS" --locale "$GAME_LOCALE" --out campaign
+
+      - name: Report (world and turns 1)
+        if: always()
+        run: node scripts/agnes-campaign-report.mjs --part 1
+      - name: Report (turns 2)
+        if: always()
+        run: node scripts/agnes-campaign-report.mjs --part 2
+      - name: Report (turns 3)
+        if: always()
+        run: node scripts/agnes-campaign-report.mjs --part 3
 
       - name: Keep the playthrough record
         if: always()
