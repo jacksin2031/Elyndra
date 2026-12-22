@@ -1,7 +1,7 @@
 import {recordDebug} from "./debug-telemetry.js?v=59012";
 import {createPipelineTrace,REPAIR_DISPOSITION,REPAIR_SEVERITY} from "./runtime-observability.js?v=59013";
 import {traditionalizeChineseText} from "./traditional-chinese-guard.js?v=59014";
-import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61018";
+import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61019";
 
 // Deterministic repair gate. It may normalize, bind to existing Engine-owned data,
 // or remove unsupported claims. It MUST NOT invent Canon.
@@ -31,6 +31,16 @@ function canonicalFact(snapshot,value){const raw=text(value,140);if(!raw)return 
 function capabilitySet(plan={}){return new Set(list(plan?.capabilities).map(x=>String(x||"").toUpperCase()).filter(Boolean))}
 function finalize(value,raw,issues=[],dropped=[]){const reasons=[...new Set(issues.map(x=>x.code))];return {value,changed:value==null||issues.length>0||dropped.length>0||!same(value,raw),issues,reasons,dropped}}
 
+// v0.61.19 live Agnes runs: the model often labels a plain observation as sourceKind CANON with an
+// invented fact id and a place name (or the action text) as sourceId, so the whole patch was dropped.
+// Treat it as what it is: something seen at the player's current place, or heard from a canonical NPC.
+// The grounding step still has to find the claim in what the player actually saw or heard.
+function reboundDiscoverySource(snapshot={},row={}){
+ const evidence=String(row.evidenceType||"OBSERVED").toUpperCase(),npc=canonicalEntity(snapshot,"npc",row.sourceId),place=text(snapshot?.player?.location||snapshot?.playerLocation?.name||snapshot?.location?.name,140);
+ if(npc?.id&&evidence==="HEARD")return {...row,sourceKind:"NPC",sourceId:String(npc.id),factId:""};
+ if(place&&["OBSERVED","EXAMINED"].includes(evidence))return {...row,sourceKind:"LOCATION",sourceId:place,factId:""};
+ return null
+}
 export function repairStatePatchCandidate(raw,{plan={},snapshot={}}={}){
  const issues=[],dropped=[];if(!plain(raw))return finalize(null,raw,[issue("PATCH_NOT_OBJECT",REPAIR_DISPOSITION.REJECTED,REPAIR_SEVERITY.HARD_REJECT)]);
  const allowed=capabilitySet(plan),operations=[];
@@ -43,7 +53,7 @@ export function repairStatePatchCandidate(raw,{plan={},snapshot={}}={}){
   if((op==="NPC_RELATIONSHIP_SIGNAL"||op==="COMPANION_SIGNAL")&&!bind("npc","npcId","NPC_NOT_CANONICAL"))continue;
   if(op==="FACTION_REPUTATION_SIGNAL"&&!bind("faction","factionId","FACTION_NOT_CANONICAL"))continue;
   if(op==="REVEAL_ENTITY"){const kind=String(row.kind||"").trim(),before=String(row.id||""),entity=canonicalEntity(snapshot,kind,before);if(!entity?.id){dropped.push({index,op,reason:"REVEAL_ENTITY_NOT_CANONICAL"});issues.push(issue("REVEAL_ENTITY_NOT_CANONICAL",REPAIR_DISPOSITION.REJECTED,REPAIR_SEVERITY.HARD_REJECT,{index,op,kind}));continue}row.id=String(entity.id);if(before!==row.id)issues.push(issue("CANONICAL_ID_BOUND",REPAIR_DISPOSITION.BOUND,REPAIR_SEVERITY.CONTRACT_VIOLATION,{index,op,kind}))}
-  if(op==="DISCOVER_FACT"&&String(row.sourceKind||"").toUpperCase()==="CANON"){const before=String(row.factId||row.sourceId||""),fact=canonicalFact(snapshot,before);if(!fact?.id){dropped.push({index,op,reason:"FACT_NOT_CANONICAL"});issues.push(issue("FACT_NOT_CANONICAL",REPAIR_DISPOSITION.REJECTED,REPAIR_SEVERITY.HARD_REJECT,{index,op}));continue}row.factId=String(fact.id);row.sourceId=String(fact.id);row.sourceKind="CANON";if(before!==row.factId)issues.push(issue("CANONICAL_ID_BOUND",REPAIR_DISPOSITION.BOUND,REPAIR_SEVERITY.CONTRACT_VIOLATION,{index,op,kind:"fact"}))}
+  if(op==="DISCOVER_FACT"&&String(row.sourceKind||"").toUpperCase()==="CANON"){const before=String(row.factId||row.sourceId||""),fact=canonicalFact(snapshot,before);if(!fact?.id){const rebound=reboundDiscoverySource(snapshot,row);if(!rebound){dropped.push({index,op,reason:"FACT_NOT_CANONICAL"});issues.push(issue("FACT_NOT_CANONICAL",REPAIR_DISPOSITION.REJECTED,REPAIR_SEVERITY.HARD_REJECT,{index,op}));continue}row=rebound;issues.push(issue("DISCOVERY_SOURCE_REBOUND",REPAIR_DISPOSITION.BOUND,REPAIR_SEVERITY.CONTRACT_VIOLATION,{index,op,kind:rebound.sourceKind}))}else{row.factId=String(fact.id);row.sourceId=String(fact.id);row.sourceKind="CANON";if(before!==row.factId)issues.push(issue("CANONICAL_ID_BOUND",REPAIR_DISPOSITION.BOUND,REPAIR_SEVERITY.CONTRACT_VIOLATION,{index,op,kind:"fact"}))}}
   for(const [target,key] of [["ACQUIRE_ITEM","item"],["START_ENCOUNTER","enemy"]])if(op===target&&plain(row[key])){const before=String(row[key].name||""),name=sanitizeAiEntityName(before,100);row[key]={...row[key],name};if(name!==before)issues.push(issue("ENTITY_NAME_NORMALIZED",REPAIR_DISPOSITION.NORMALIZED,REPAIR_SEVERITY.RECOVERABLE,{index,op}))}
   operations.push(row)
  }
