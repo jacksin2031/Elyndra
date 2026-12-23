@@ -1,4 +1,4 @@
-import {eventAllowedByPacing,eventDangerTier} from "./world-pacing.js?v=57025";
+import {eventAllowedByPacing,eventDangerTier,eventDangerProfile} from "./world-pacing.js?v=57025";
 const clean=(v,max=600)=>typeof v==="string"?v.trim().slice(0,max):"";
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=((h<<5)-h+s.charCodeAt(i))|0;return Math.abs(h)};
@@ -100,7 +100,11 @@ export function directorTimelineSnapshot(state,limit=6){
 export function triggerDueTimelineEvents(state){
  const day=Number(state.world?.state?.day)||1,timeline=state.world?.timeline||[];
  for(const event of timeline.filter(x=>x.status==="SCHEDULED")){const earliest=Math.max(1,Number(event.earliestDay)||1);if(day<earliest)continue;const c=timelineConditionSnapshot(state,event);if(c.cancelMet){event.status="CANCELLED";event.cancelledDay=day;event.cancelReason="CANCEL_CONDITIONS_MET"}}
- const due=timeline.filter(x=>x.status==="SCHEDULED"&&day>=effectiveTriggerDay(x)&&timelineConditionSnapshot(state,x).activationMet&&eventAllowedByPacing(state,x)).sort((a,b)=>effectiveTriggerDay(a)-effectiveTriggerDay(b)||Number(a.earliestDay)-Number(b.earliestDay)||String(a.id).localeCompare(String(b.id)))[0];
+ // The pacing gate holds a large event back while the danger curve ramps up. An event larger than this
+// world's danger can ever reach would wait forever, so it happens on its last allowed day instead
+// (its pressure is still capped by the curve).
+ const neverAllowed=x=>eventDangerTier(x)>eventDangerProfile(state).seedDanger;
+ const due=timeline.filter(x=>x.status==="SCHEDULED"&&day>=effectiveTriggerDay(x)&&timelineConditionSnapshot(state,x).activationMet&&(eventAllowedByPacing(state,x)||neverAllowed(x)&&day>=Math.max(Number(x.latestDay)||0,effectiveTriggerDay(x)))).sort((a,b)=>effectiveTriggerDay(a)-effectiveTriggerDay(b)||Number(a.earliestDay)-Number(b.earliestDay)||String(a.id).localeCompare(String(b.id)))[0];
  if(!due)return null;
  const c=timelineConditionSnapshot(state,due);due.status="TRIGGERED";due.triggeredDay=day;due.effectivePressure=clamp(effectiveTimelinePressure(due)+(c.escalationMet?2:0),0,20);due.escalated=c.escalationMet;
  return due

@@ -21,6 +21,10 @@ export function worldLines(state){
  out.push(`LOCATIONS ${locs.map(l=>`${clip(l.name,24)}(${l.id},${l.known?"K":"-"},${clip(l.type,12)}${l.accessRequirements?.length?",locked":""})`).join(" | ")}`);
  out.push(`ROUTES ${routes.map(x=>`${clip(name(x.fromId),18)}→${clip(name(x.toId),18)}${x.open===false?"(closed)":""}`).join(" | ")||"none"}`);
  out.push(`NPCS ${npcs.map(n=>`${clip(n.name,16)}@${clip(name(n.locationId),18)}${n.known?",K":""}${n.encountered?",met":""}`).join(" | ")}`);
+ const facts=state.world?.canon?.facts||[];
+ out.push(`PUBLIC FACTS ${facts.filter(f=>String(f.visibility).toLowerCase()==="public").map(f=>`${clip(f.id,24)}: ${clip(f.text,90)}`).join(" | ")||"none"}`);
+ out.push(`TIMELINE ${(state.world?.timeline||[]).map(x=>`${clip(x.title,20)} d${x.earliestDay}-${x.latestDay} ${x.status} ${x.impactScope||""}`).join(" | ")}`);
+ out.push(`KNOWLEDGE ${(state.knowledge||[]).map(k=>`[${k.status}${k.factId?"·"+clip(k.factId,18):""}] ${clip(k.title,18)}: ${clip(k.text,60)}`).join(" | ")}`);
  return out
 }
 export function turnLines(entries=[]){
