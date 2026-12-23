@@ -24,7 +24,15 @@ export const REST_COMMAND=/^(?:請|我要|我想|我)?(?:先)?(?:(?:在(?:這裡
 export const REST_COMMAND_EN=/^(?:let'?s |i )?(?:rest|sleep|camp|nap|take a nap|take a rest|go to sleep|get some sleep|make camp|set up camp|sleep (?:until|till) (?:morning|dawn)|rest (?:for )?(?:the|a) night|camp (?:for|until|till) (?:the night|dawn|morning)|sleep for the night|stay the night here|rest (?:here|a (?:while|bit|little)|awhile|for (?:a (?:while|bit|little)|awhile|(?:\d+|an?|one|two|three|four|five|six|seven|eight|nine|ten) (?:hours?|minutes?)))|take a (?:break|breather|short rest)|have a rest|sit down and rest)$/i;
 // "休む", "少し休憩する", "朝まで寝る", "ここで野営する", "一晩泊まる"…
 export const REST_COMMAND_JA=/^(?:ここで|この辺りで|その場で|宿で)?(?:少し|しばらく|ちょっと|一晩|ひと晩|朝まで|夜明けまで|[\d一二三四五六七八九十]+時間(?:ほど)?)?(?:休む|休もう|休憩する|休憩|一休みする|一休み|寝る|眠る|寝よう|仮眠する|仮眠をとる|仮眠|野営する|野営|キャンプする|夜を明かす|泊まる)$/u;
-export function isRestCommand(value){const q=String(value||"").trim().replace(END,"");return REST_COMMAND.test(q)||REST_COMMAND_EN.test(q)||REST_COMMAND_JA.test(q)}
+// "休息兩小時", "找個安全的地方休息，處理傷口": a rest with a length, a safe spot or wound care is still a rest.
+const REST_DURATION=/(?:[一二兩两三四五六七八九十半\d]+(?:個|个)?(?:小時|小时|鐘頭|钟头|分鐘|分钟)|半(?:個|个)?(?:小時|小时|鐘頭|钟头))$/u;
+const REST_WOUND_CARE=/[，,、]?(?:並|并|順便|顺便)?(?:處理|处理|包紮|包扎|治療|治疗|照料)(?:一下)?(?:傷口|伤口|傷勢|伤势)$/u;
+const REST_SAFE_PLACE=/^(請|我要|我想|我)?(先)?找(?:個|个|一個|一个)?(?:安全|隱蔽|隐蔽|安靜|安静)(?:的)?(?:地方|角落|位置)/u;
+export function isRestCommand(value){
+ const q=String(value||"").trim().replace(END,"");if(REST_COMMAND.test(q)||REST_COMMAND_EN.test(q)||REST_COMMAND_JA.test(q))return true;
+ const plain=q.replace(REST_WOUND_CARE,"").replace(REST_DURATION,"").replace(REST_SAFE_PLACE,(_,a="",b="")=>`${a}${b}找個地方`).trim();
+ return plain!==q&&REST_COMMAND.test(plain)
+}
 // Minutes a typed rest takes: a nap or camp break is short, sleeping or "until dawn" covers the night.
 export function restMinutes(value,clock={}){
  const q=String(value||"");

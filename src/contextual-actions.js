@@ -140,6 +140,15 @@ function progressionSuggestion(state){
  if(objective)return normalizeContextualSuggestion({label:"找出能推進目前目標的具體證據",action:`在${loc}尋找一項可以直接驗證、並能指出下一步去向的具體線索`,kind:"OBSERVE",risk:"LOW",skillHint:"感知 / 觀察",approach:"STEADY",progression:true,causalBasis:sameNpcAttempts>=2?"避免連續向同一 NPC 重複追問":"目前主線目標仍未完成",requirementsSatisfied:true,source:"ENGINE"});
  return normalizeContextualSuggestion({label:`在${loc}找出最值得繼續追查的新線索`,action:`在${loc}檢查最近出現的異常、痕跡或人物反應，找出一項可以實際追查的下一步線索`,kind:"OBSERVE",risk:"LOW",skillHint:"感知 / 觀察",approach:"STEADY",progression:true,causalBasis:"目前場景允許建立下一個可驗證目標",requirementsSatisfied:true,source:"ENGINE"})
 }
+export function playerNeedsRest(state){
+ const p=state?.player||{},hp=Number(p.hp),max=Math.max(1,Number(p.maxHp)||0),sv=p.survival||{};
+ if(state?.combat?.active||p.status==="DOWNED")return false;
+ return (Number.isFinite(hp)&&Number(p.maxHp)>0&&hp/max<=.25)||Number(sv.fatigue)>=80||Number(sv.injury)>=80
+}
+function recoverySuggestion(state){
+ if(!playerNeedsRest(state))return null;
+ return normalizeContextualSuggestion({label:"先找地方休息恢復",action:"找個地方休息",kind:"GENERAL",risk:"LOW",skillHint:"休息",approach:"STEADY",causalBasis:"傷勢或疲勞已影響行動",requirementsSatisfied:true,source:"ENGINE"})
+}
 function personalizedSuggestion(state){
  const spell=state.player?.magic?.knownSpells?.[0],loc=currentLocation(state);
  if(spell?.name)return normalizeContextualSuggestion({label:`用「${clean(spell.name,36)}」檢查眼前異常`,action:`在不超出「${clean(spell.name,60)}」已知效果的前提下，用它檢查${loc}最明顯的異常來源`,kind:"OBSERVE",risk:"MEDIUM",skillHint:clean(spell.school,40)||"魔法",approach:"CREATIVE",causalBasis:"玩家已學會這個法術",requirementsSatisfied:true,source:"ENGINE"});
@@ -286,6 +295,9 @@ export function buildContextualActionSet(state,input=[],options={}){
  for(const x of genericFill.sort((a,b)=>rhythmSuggestionBias(state,b)-rhythmSuggestionBias(state,a))){if(main.length>=3)break;if(x&&isFresh(x)&&!main.some(m=>m.action===x.action))main.push(x)}
  if(!main.some(x=>x.progression&&!["HIGH","EXTREME"].includes(x.risk))){const fallbackProgression=progressionSuggestion(state);if(isFresh(fallbackProgression)){if(main.length>=3)main.pop();main.unshift(fallbackProgression)}}
  main.splice(3);
+ // A badly hurt or exhausted player is offered rest first, because travel and risky actions are
+ // blocked until they recover.
+ const rest=recoverySuggestion(state);if(rest&&!main.some(x=>x.action===rest.action)){if(main.length>=3)main.pop();main.unshift(rest)}
  const high=raw.find(x=>["HIGH","EXTREME"].includes(x.risk))||(()=>{const x=fallbackByApproach(state,"BOLD");return isFresh(x)?x:null})();
  const selected=uniq([...main.slice(0,3),high],4).map(x=>seal(state,x)).filter(Boolean);
  return {primary:selected.filter(x=>!["HIGH","EXTREME"].includes(x.risk)).slice(0,3),highRisk:selected.filter(x=>["HIGH","EXTREME"].includes(x.risk)).slice(0,1),all:selected}

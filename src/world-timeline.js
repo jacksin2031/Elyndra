@@ -6,18 +6,20 @@ const conditions=v=>[...new Set((Array.isArray(v)?v:[]).map(x=>clean(x,160)).fil
 const cancelConditions=v=>conditions(v).map(x=>/^NOT:(EVENT|FLAG|FACT|LOCATION):/i.test(x)?x.slice(4):x);
 const IMPACT_SCOPES=new Set(["LOCAL","REGIONAL","NATIONAL","CONTINENTAL","WORLD"]);
 const impactDomains=v=>[...new Set((Array.isArray(v)?v:[]).map(x=>clean(x,60).toUpperCase()).filter(Boolean))].slice(0,8);
-function conditionMet(state,raw){
+function conditionMet(state,raw,unknown=false){
  const q=clean(raw,160);if(!q)return true;
- if(q.startsWith("NOT:"))return !conditionMet(state,q.slice(4));
+ if(q.startsWith("NOT:"))return !conditionMet(state,q.slice(4),!unknown);
  let m=q.match(/^DAY\s*(>=|>|<=|<|=)\s*(\d+)$/i);if(m){const day=Number(state.world?.state?.day)||1,n=Number(m[2]);return m[1]===">="?day>=n:m[1]===">"?day>n:m[1]==="<="?day<=n:m[1]==="<"?day<n:day===n}
  m=q.match(/^EVENT:(.+)$/i);if(m)return (state.events||[]).some(e=>e.type===m[1]||e.id===m[1]);
  m=q.match(/^FACT:(.+)$/i);if(m)return (state.knowledge||[]).some(k=>k.status==="VERIFIED"&&(k.factId===m[1]||k.id===m[1]));
  m=q.match(/^FLAG:(.+)$/i);if(m)return Boolean(state.world?.state?.flags?.[m[1]]);
  m=q.match(/^LOCATION:(.+)$/i);if(m)return String(state.player?.location||state.world?.state?.location||"")===m[1];
- return false
+ return unknown
 }
-function conditionsMet(state,rows=[]){return conditions(rows).every(x=>conditionMet(state,x))}
-export function timelineConditionSnapshot(state,event){return {activationMet:conditionsMet(state,event?.activationConditions),cancelMet:conditions(event?.cancelConditions).length>0&&conditionsMet(state,event?.cancelConditions),escalationMet:conditions(event?.escalationConditions).length>0&&conditionsMet(state,event?.escalationConditions)}};
+// A free-text condition the engine cannot read counts as met for activation (it cannot hold the
+// event back) and as unmet for cancellation and escalation (it cannot cancel or escalate it).
+function conditionsMet(state,rows=[],unknown=false){return conditions(rows).every(x=>conditionMet(state,x,unknown))}
+export function timelineConditionSnapshot(state,event){return {activationMet:conditionsMet(state,event?.activationConditions,true),cancelMet:conditions(event?.cancelConditions).length>0&&conditionsMet(state,event?.cancelConditions),escalationMet:conditions(event?.escalationConditions).length>0&&conditionsMet(state,event?.escalationConditions)}};
 export function createTimelinePacing(playHours=15){
  const targetPlayHours=clamp(Math.round(Number(playHours)||15),2,100);
  let majorEventCount,horizonDays;
@@ -104,7 +106,7 @@ export function triggerDueTimelineEvents(state){
 // world's danger can ever reach would wait forever, so it happens on its last allowed day instead
 // (its pressure is still capped by the curve).
  const neverAllowed=x=>eventDangerTier(x)>eventDangerProfile(state).seedDanger;
- const due=timeline.filter(x=>x.status==="SCHEDULED"&&day>=effectiveTriggerDay(x)&&timelineConditionSnapshot(state,x).activationMet&&(eventAllowedByPacing(state,x)||neverAllowed(x)&&day>=Math.max(Number(x.latestDay)||0,effectiveTriggerDay(x)))).sort((a,b)=>effectiveTriggerDay(a)-effectiveTriggerDay(b)||Number(a.earliestDay)-Number(b.earliestDay)||String(a.id).localeCompare(String(b.id)))[0];
+ const due=timeline.filter(x=>x.status==="SCHEDULED"&&day>=effectiveTriggerDay(x)&&(timelineConditionSnapshot(state,x).activationMet||day>Math.max(Number(x.latestDay)||0,effectiveTriggerDay(x)))&&(eventAllowedByPacing(state,x)||neverAllowed(x)&&day>=Math.max(Number(x.latestDay)||0,effectiveTriggerDay(x)))).sort((a,b)=>effectiveTriggerDay(a)-effectiveTriggerDay(b)||Number(a.earliestDay)-Number(b.earliestDay)||String(a.id).localeCompare(String(b.id)))[0];
  if(!due)return null;
  const c=timelineConditionSnapshot(state,due);due.status="TRIGGERED";due.triggeredDay=day;due.effectivePressure=clamp(effectiveTimelinePressure(due)+(c.escalationMet?2:0),0,20);due.escalated=c.escalationMet;
  return due

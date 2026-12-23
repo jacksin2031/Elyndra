@@ -44,3 +44,30 @@ test("in a world with only two public facts, both confirmed, the player can stil
  for(let i=0;i<5;i++){s.world.state.clock.totalMinutes+=10;tickMainQuest(s)}
  assert.equal(s.quests.main.stage,4);
 });
+
+test("resting with a length, in a safe spot or while tending wounds is a rest, not a skill check (live Agnes run: HP 1)",async()=>{
+ const {isRestCommand}=await import("../src/action-phrases.js");
+ for(const q of ["休息兩小時","找個安全的地方休息，處理傷口","先休息半小時","睡一覺"])assert.equal(isRestCommand(q),true,q);
+ for(const q of ["休息站在哪裡","詢問守衛休息的時間"])assert.equal(isRestCommand(q),false,q);
+ const {performAction}=await import("../src/game-engine.js");
+ const s=newGame({genre:"王道奇幻",theme:"失落文明",scale:"中型",danger:3,magic:3,politics:3,prompt:""});s.player.hp=1;s.player.maxHp=100;
+ const r=performAction(s,"free","休息兩小時");assert.equal(r.deterministic,true);assert.ok(s.player.hp>1);
+});
+
+test("a badly hurt player is offered rest first, and the autotest player rests",async()=>{
+ const {buildContextualActionSet}=await import("../src/contextual-actions.js");
+ const {deterministicAutotestDecision}=await import("../src/ai-autotest.js");
+ const s=newGame({genre:"王道奇幻",theme:"失落文明",scale:"中型",danger:3,magic:3,politics:3,prompt:""});s.player.hp=1;s.player.maxHp=100;
+ assert.equal(buildContextualActionSet(s,[]).primary[0]?.action,"找個地方休息");
+ assert.equal(deterministicAutotestDecision({player:{hp:1,maxHp:100},suggestions:[]},[]).action,"找個地方休息");
+ s.player.hp=90;assert.notEqual(buildContextualActionSet(s,[]).primary[0]?.action,"找個地方休息");
+});
+
+test("a timeline event with a free-text condition still happens, and an overdue event happens after its last day",async()=>{
+ const s=newGame({genre:"王道奇幻",theme:"失落文明",scale:"中型",danger:3,magic:3,politics:3,prompt:"",playHours:2}),p=createTimelinePacing(2);
+ const rows=Array.from({length:p.majorEventCount},(_,i)=>{const t=i/(p.majorEventCount-1),earliest=Math.max(2,Math.round(2+t*(p.horizonDays-2)));return {title:`事件${i+1}`,category:"WORLD_EVENT",earliestDay:earliest,latestDay:Math.min(p.horizonDays,earliest+2),directorTruth:`第${i+1}項大事件具有完整的隱藏世界因果。`,observableEffect:`時間到達後玩家會觀察到第${i+1}項事件的表面變化。`,pressure:2,impactScope:"LOCAL",activationConditions:i===0?["玩家調查第七井"]:["EVENT:NEVER_HAPPENS"],cancelConditions:["玩家離開聚落"]}});
+ const rep=validateWorldTimeline(rows,p);s.world.timelinePacing=rep.pacing;s.world.timeline=rep.timeline;
+ s.world.state.day=p.horizonDays+1;s.world.state.clock.day=p.horizonDays+1;
+ let n=0;while(triggerDueTimelineEvents(s))n++;
+ assert.equal(n,rep.timeline.length);assert.ok(rep.timeline.every(x=>x.status==="TRIGGERED"));
+});
