@@ -3,10 +3,21 @@ const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const STAGES=["DORMANT","RUMORS","ESCALATING","CRISIS","ENDGAME"];
 const CRISIS_STAGE_SUMMARY={RUMORS:"不安的傳聞開始在各地流傳，危機正在醞釀。",ESCALATING:"局勢明顯升級，危機的影響已擴散到日常生活。",CRISIS:"危機全面爆發，各方勢力都被迫做出反應。",ENDGAME:"危機走到終局，世界的命運將由接下來的選擇決定。"};
 export function ensureCrisis(state){state.world.state.crisis??={stage:"DORMANT",pressure:0,lastStageDay:state.world.state.day,history:[]};return state.world.state.crisis}
-export function endgameReadiness(state){
+function canonKnowledge(state){
  const knowledge=Array.isArray(state.knowledge)?state.knowledge:[],canonIds=new Set((state.world?.canon?.facts||[]).map(f=>f.id)),historyIds=new Set((state.world?.history||[]).map(h=>h.id));
- const verified=knowledge.filter(k=>k?.status==="VERIFIED"&&typeof k?.text==="string"&&k.text.trim().length>=8&&((typeof k.factId==="string"&&canonIds.has(k.factId))||(typeof k.historyId==="string"&&historyIds.has(k.historyId))));
- const rawScore=Math.max(0,Number(state.player?.knowledgeScore)||0),score=Math.min(rawScore,verified.reduce((n,k)=>n+Math.max(1,Number(k.score)||4),0)),substantial=verified.length;
+ return knowledge.filter(k=>k?.status==="VERIFIED"&&typeof k?.text==="string"&&k.text.trim().length>=8&&((typeof k.factId==="string"&&canonIds.has(k.factId))||(typeof k.historyId==="string"&&historyIds.has(k.historyId))));
+}
+// What the player has actually found out: confirmed canon facts and history, plus findings the engine
+// grounded at a real place or person in this world. A player who investigates the places in front of them
+// can face the crisis even when no finding matches the wording of the world's public lore.
+export function investigationKnowledge(state){
+ const canon=canonKnowledge(state),seen=new Set(canon);
+ const grounded=(Array.isArray(state.knowledge)?state.knowledge:[]).filter(k=>!seen.has(k)&&["CONFIRMED","VERIFIED"].includes(String(k?.status||"").toUpperCase())&&typeof k?.text==="string"&&k.text.trim().length>=8&&k?.sourceRef&&typeof k.sourceRef.id==="string"&&k.sourceRef.id&&String(k.sourceRef.kind||"").toUpperCase()!=="ORIGIN"&&(k.sources||[]).some(x=>String(x).startsWith("ENGINE_GROUNDED_")));
+ return [...canon,...grounded];
+}
+export function endgameReadiness(state){
+ const verified=canonKnowledge(state),findings=investigationKnowledge(state);
+ const rawScore=Math.max(0,Number(state.player?.knowledgeScore)||0),score=Math.min(rawScore,findings.reduce((n,k)=>n+(verified.includes(k)?Math.max(1,Number(k.score)||4):Math.max(1,Number(k.score)||1)),0)),substantial=findings.length;
  const need=endgameKnowledgeRequirement(state,verified),pacingReady=endgameWindowOpen(state),knowledgeReady=score>=need.score&&substantial>=need.knowledge;
  return {ready:knowledgeReady&&pacingReady,knowledgeReady,pacingReady,knowledgeScore:score,rawKnowledgeScore:rawScore,substantialKnowledge:substantial,requiredScore:need.score,requiredKnowledge:need.knowledge}
 }

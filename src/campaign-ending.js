@@ -1,4 +1,4 @@
-// v0.61.28: Elyndra's campaign ending.
+// v0.61.29: Elyndra's campaign ending.
 // Once the main quest reaches its last stage (CLIMAX), every successful player action is judged by the
 // AI: did this action actually resolve the world's crisis? When it did, the campaign ends with an
 // epilogue, the main quest is COMPLETED, and the player may keep exploring the world afterwards.
