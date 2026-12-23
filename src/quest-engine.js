@@ -1,9 +1,10 @@
 import {ensureWorldRegistry} from "./world-registry.js?v=57025";
+import {endgameKnowledgeRequirement} from "./crisis-engine.js?v=57025";
 import {recordCausalEvent} from "./knowledge-graph.js?v=57025";
 import {localCurrencyReward} from "./world-locality.js?v=57025";
 import {adjustNpcRelationship,recordNpcMemory,resolveNpcCommitment} from "./npc-cognition.js?v=57025";
 import {abandonPlayerDrive,createPlayerDrive,driveSnapshot,ensurePlayerDrives,fulfillPlayerDrive,setFocusedDrive,syncPlayerDrivesFromEvents} from "./drive-engine.js?v=60005";
-import {normalizeQuestConditions,normalizeQuestContinuity,pendingQuestContinuity,QUEST_TERMINAL_STATUSES} from "./quest-contracts.js?v=61027";
+import {normalizeQuestConditions,normalizeQuestContinuity,pendingQuestContinuity,QUEST_TERMINAL_STATUSES} from "./quest-contracts.js?v=61028";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const TRUSTED_EVIDENCE=new Set(["CANON_EVIDENCE","ITEM","NPC_TESTIMONY","ENGINE_EVENT","WORLD_STATE"]);
@@ -29,9 +30,12 @@ function mainPresentation(state,stage){
 }
 export function ensureMainQuest(state){state.quests??={};state.quests.main??={id:"Q-main",stage:0,status:"ACTIVE",objectives:[]};const q=state.quests.main;q.id??="Q-main";q.stage=clamp(Math.round(Number(q.stage)||0),0,MAIN.length-1);q.stageKey=MAIN[q.stage].key;const visible=mainPresentation(state,q.stage);q.title=visible.title;q.objectives=[visible.objective];q.status=q.stage===MAIN.length-1?"CLIMAX":"ACTIVE";if(state.campaign?.status==="ENDED"){q.status="COMPLETED";q.title=String(state.campaign.title||q.title);q.objectives=["結局已達成，你可以繼續探索這個世界。"]}q.role="WORLD_CAMPAIGN_SCAFFOLD";q.playerMainQuest=false;return q}
 function verifiedKnowledgeCount(state,{excludeOrigin=false}={}){const canon=new Set((state.world?.canon?.facts||[]).map(f=>f.id)),history=new Set((state.world?.history||[]).map(h=>h.id));return (state.knowledge||[]).filter(k=>(!excludeOrigin||String(k?.sourceRef?.kind||"").toUpperCase()!=="ORIGIN")&&((k.factId&&canon.has(k.factId))||(k.historyId&&history.has(k.historyId)))).length}
+// Facing the crisis takes the same number of confirmed facts the endgame asks for: three, or fewer
+// in a world that has fewer facts a player can confirm.
+function stageFourKnowledge(state){const verified=(state.knowledge||[]).filter(k=>k?.status==="VERIFIED"&&(k.factId||k.historyId));return Math.min(3,endgameKnowledgeRequirement(state,verified).knowledge)}
 export function tickMainQuest(state){
  const q=ensureMainQuest(state),r=ensureWorldRegistry(state),loc=r.locations.find(x=>x.name===state.player?.location),contact=r.npcs.some(n=>n.encountered===true),verified=verifiedKnowledgeCount(state),investigatedVerified=verifiedKnowledgeCount(state,{excludeOrigin:true}),crisis=state.world?.state?.crisis?.stage||"DORMANT";let candidate=0;
- if(loc?.known===true)candidate=1;if(contact)candidate=2;if(contact&&(Math.max(0,Number(state.discoveries)||0)>=3||investigatedVerified>=1))candidate=3;if(["CRISIS","ENDGAME"].includes(crisis)&&verified>=3)candidate=4;if(crisis==="ENDGAME")candidate=5;
+ if(loc?.known===true)candidate=1;if(contact)candidate=2;if(contact&&(Math.max(0,Number(state.discoveries)||0)>=3||investigatedVerified>=1))candidate=3;if(["CRISIS","ENDGAME"].includes(crisis)&&verified>=stageFourKnowledge(state))candidate=4;if(crisis==="ENDGAME")candidate=5;
  const minute=Math.max(0,Number(state.world?.state?.clock?.totalMinutes)||0),sameMinute=Number.isFinite(Number(q.lastStageMinute))&&Number(q.lastStageMinute)===minute;
  if(candidate>q.stage&&!sameMinute){const fromStage=q.stage,stage=Math.min(candidate,q.stage+1),visible=mainPresentation(state,stage);q.stage=stage;q.stageKey=MAIN[stage].key;q.title=visible.title;q.objectives=[visible.objective];q.status=stage===5?"CLIMAX":"ACTIVE";q.lastStageMinute=minute;state.events.push({id:id(),type:"MAIN_QUEST_STAGE_CHANGED",visibility:"PLAYER_KNOWN",fromStage,toStage:stage,stage:q.stage,stageKey:q.stageKey,summary:q.title+"："+q.objectives[0],day:state.world.state.day,at:Date.now()})}return ensureMainQuest(state)
 }
