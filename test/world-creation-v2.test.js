@@ -180,7 +180,7 @@ test("Blueprint Compliance rejects weather contradictions and prompt-template le
  assert.equal(report.compliance.SEMANTIC_CLEANLINESS_COMPLIANCE.status,"FAIL")
 });
 
-test("v0.61.28: the ordinary English word nearby is not a template leak, but nearby inside Chinese text still is",()=>{
+test("v0.61.29: the ordinary English word nearby is not a template leak, but nearby inside Chinese text still is",()=>{
  const seed=compileWorldCreation(createWorldCreationDraft(baseRaw()));
  const english=validateWorldCreationCandidate(seed,validCandidate(seed,{openingHook:"Cold ground presses against your back; the nearby lights go out and footsteps fade toward the gate."}));
  assert.ok(!english.errors.includes("WC2_TEMPLATE_LEAK"),english.errors.join(","));
