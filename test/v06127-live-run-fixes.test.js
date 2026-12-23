@@ -32,3 +32,15 @@ test("the state director is told how to confirm a public canon fact",async()=>{
  const src=await readFile(new URL("../src/ai-runtime-contracts.js",import.meta.url),"utf8");
  assert.match(src,/visibility 為 public 的某條事實，該 DISCOVER_FACT 使用 sourceKind "CANON"/);
 });
+
+test("in a world with only two public facts, both confirmed, the player can still face the crisis (live Agnes run)",async()=>{
+ const {tickMainQuest}=await import("../src/quest-engine.js");
+ const s=newGame({genre:"王道奇幻",theme:"失落文明",scale:"中型",danger:3,magic:3,politics:3,prompt:""});
+ s.world.canon={facts:[{id:"F-A",visibility:"public",text:"超自然統治階層與各聚落簽訂古老血契"},{id:"F-B",visibility:"public",text:"資源嚴重匱乏，平民必須接受分配"},{id:"F-H",visibility:"hidden",text:"隱藏真相"}]};
+ s.knowledge=[{id:"K1",title:"常識",status:"VERIFIED",text:"超自然統治階層與各聚落簽訂古老血契",factId:"F-A",score:1},{id:"K2",title:"常識",status:"VERIFIED",text:"資源嚴重匱乏，平民必須接受分配",factId:"F-B",score:1}];
+ s.world.registry.locations=[{id:"L1",name:"商鎮",known:true}];s.player.location="商鎮";s.world.state.location="商鎮";
+ s.world.registry.npcs=[{id:"N1",name:"守望者",locationId:"L1",encountered:true,known:true,alive:true}];s.discoveries=5;
+ s.world.state.crisis={stage:"CRISIS",pressure:70,history:[]};
+ for(let i=0;i<5;i++){s.world.state.clock.totalMinutes+=10;tickMainQuest(s)}
+ assert.equal(s.quests.main.stage,4);
+});

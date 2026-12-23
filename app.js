@@ -7,13 +7,13 @@ import {initCreatorConsole,setCreatorConsoleStep,syncCreatorConsolePreview} from
 import {initWorldStyleLibrary} from "./src/world-style-library.js?v=61002";
 import {initWorldAmbience} from "./src/world-ambience.js?v=61002";
 import {SUPPORTED_LOCALES,loadLocale,saveLocale,normalizeLocale,uiText,uiFormat,applyDocumentLocale,ensureWorldLocale,translatedText,sessionTranslatedText,hasLocaleLeak,missingVisibleTranslations,applyTranslationBundle,applyWorldLocaleToDocument,applySessionTranslationBundle,applySessionLocaleToDocument,documentTranslationCandidates} from "./src/locale-runtime.js?v=60010";
-import {localizedStaticText} from "./src/v0594-static-i18n.js?v=61027";
-import {localizeEngineActionLabel} from "./src/action-label-templates.js?v=61027";
-import {rollGradeText,rollSkillText,skillKindText} from "./src/roll-text.js?v=61027";
+import {localizedStaticText} from "./src/v0594-static-i18n.js?v=61028";
+import {localizeEngineActionLabel} from "./src/action-label-templates.js?v=61028";
+import {rollGradeText,rollSkillText,skillKindText} from "./src/roll-text.js?v=61028";
 import {loadAISettings,saveAISettings,selectAIProvider,clearAISettings,testDirectAI,setDirectAIRuntimeControl,clearDirectAIRuntimeControl,providerRateLimitSnapshot,PROVIDERS} from "./src/ai-settings.js?v=60010";
 import {newGame,validateWorld,applyWorldCandidate,WORLD_CONSTITUTION} from "./src/world-engine.js?v=59014";
 import {aiHealth,generateWorldCandidate,talkToDynamicNpc,startTurnAIJobs,generateStatePatch,generateRegionExpansion,runWorldQualityCritic,generateHistoryDeepening,askTravelHelper,assessPlayerAction,fastLocalActionAssessment,translateVisibleWorld,judgeCampaignEnding} from "./src/ai-client.js?v=60010";
-import {endingJudgeEligible,acceptEndingVerdict,applyCampaignEnding,campaignSummary} from "./src/campaign-ending.js?v=61027";
+import {endingJudgeEligible,acceptEndingVerdict,applyCampaignEnding,campaignSummary} from "./src/campaign-ending.js?v=61028";
 import {sceneTurnPreview,recoverPriorAiSuggestions} from "./src/turn-compiler.js?v=57029";
 import {buildSnapshot,applyTurnCandidate} from "./src/adventure-engine.js?v=60010";
 import {maintainSession} from "./src/session-maintenance.js?v=60006";
@@ -29,14 +29,14 @@ import {ensureNpcRuntime,findNpc,inviteCompanion,acceptCompanionOffer,dismissCom
 import {applyNpcConversationTurn} from "./src/npc-conversation.js?v=60005";
 import {planNpcConversationAction} from "./src/npc-agency-engine.js?v=60004";
 import {ensureFactionRuntime} from "./src/faction-engine.js?v=57025";
-import {ensureCharacter,combatAction,combatSnapshot,recoverFromDefeat,xpNeeded} from "./src/combat-engine.js?v=60006";import {combatHudModel,renderCombatHud} from "./src/combat-hud.js?v=61027";
+import {ensureCharacter,combatAction,combatSnapshot,recoverFromDefeat,xpNeeded} from "./src/combat-engine.js?v=60006";import {combatHudModel,renderCombatHud} from "./src/combat-hud.js?v=61028";
 import {ensureQuestProgress,ensureMainQuest,questSnapshot,evaluateQuestState} from "./src/quest-engine.js?v=60005";
 import {ensureCrisis} from "./src/crisis-engine.js?v=57025";
 import {visibleLore,resolveLocalLoreAction} from "./src/lore-engine.js?v=57025";
 import {playerVisibleEvents} from "./src/event-visibility.js?v=57025";
 import {loadJevSettings,saveJevSettings,clearJevSettings,testJev,routeAction} from "./src/jev-router.js?v=57025";
-import {loadBrowserDecisionSettings,saveBrowserDecisionSettings,BROWSER_DECISION_MODEL} from "./src/browser-decision-settings.js?v=61027";
-import {browserDecisionStatus,runBrowserDecisionBenchmark,runBrowserDecisionTaskBenchmark,classifyBrowserActionShadow,recordBrowserDecisionAssessmentComparison,evaluateActionLegalityShadow,recordBrowserDecisionLegalityComparison,evaluateNarrativeConsistencyShadow,recordBrowserDecisionNarrativeComparison,disposeBrowserDecisionRuntime} from "./src/browser-decision-runtime.js?v=61027";
+import {loadBrowserDecisionSettings,saveBrowserDecisionSettings,BROWSER_DECISION_MODEL} from "./src/browser-decision-settings.js?v=61028";
+import {browserDecisionStatus,runBrowserDecisionBenchmark,runBrowserDecisionTaskBenchmark,classifyBrowserActionShadow,recordBrowserDecisionAssessmentComparison,evaluateActionLegalityShadow,recordBrowserDecisionLegalityComparison,evaluateNarrativeConsistencyShadow,recordBrowserDecisionNarrativeComparison,disposeBrowserDecisionRuntime} from "./src/browser-decision-runtime.js?v=61028";
 import {getWorldStylePreset} from "./src/world-style-presets.js?v=57025";
 import {randomWorldSettings} from "./src/world-randomizer.js?v=57025";
 import {createWorldCreationDraft,compileWorldCreation,validateWorldCreationCandidate,applyWorldCreationState,buildWorldContract,worldContractHtml,DIFFICULTY_PRESETS} from "./src/world-creation.js?v=60010";
@@ -50,7 +50,7 @@ import {initializeWeather,weatherUiSnapshot} from "./src/weather-engine.js?v=570
 import {ensureSurvival,survivalSnapshot} from "./src/survival-engine.js?v=57025";
 import {ensureMagicRuntime} from "./src/magic-engine.js?v=57025";
 import {ensureTravelNetwork,travelSnapshot} from "./src/travel-engine.js?v=57025";
-import {ensureDungeonSites,dungeonSnapshot,currentDungeon} from "./src/dungeon-engine.js?v=57025";import {dungeonMapModel,renderDungeonMap,dungeonRoomAction,dungeonStepTarget} from "./src/dungeon-map.js?v=61027";
+import {ensureDungeonSites,dungeonSnapshot,currentDungeon} from "./src/dungeon-engine.js?v=57025";import {dungeonMapModel,renderDungeonMap,dungeonRoomAction,dungeonStepTarget} from "./src/dungeon-map.js?v=61028";
 import {ensureTalents,talentSnapshot,learnTalent} from "./src/talent-engine.js?v=60004";
 import {marketSnapshot} from "./src/economy-engine.js?v=57025";
 import {cultureSnapshot} from "./src/culture-engine.js?v=57025";
@@ -727,7 +727,7 @@ function signed(n){const x=Number(n)||0;return x>0?`+${x}`:String(x)}
 let lastRenderedRoll=null;
 function rerenderLastRoll(){if(lastRenderedRoll)renderRoll(lastRenderedRoll.roll,lastRenderedRoll.relationshipOutcome,{silent:true})}
 function renderRoll(roll,relationshipOutcome=null,{silent=false}={}){lastRenderedRoll={roll,relationshipOutcome};$("#d20").textContent=roll.natural;const m=roll.modifiers||{},parts=[[uiText("能力",activeLocale),m.attribute],[uiText("技能",activeLocale),m.skill],[uiText("裝備",activeLocale),m.equipment],[uiText("夥伴",activeLocale),m.companion],[uiText("關係修正",activeLocale),m.relationship],[uiText("情境",activeLocale),m.situation],[uiText("天氣",activeLocale),m.weather]].filter(([,v])=>Number(v));const detail=parts.map(([k,v])=>`${k} ${signed(v)}`).join(" · ");$("#rollLabel").textContent=`D20 ${roll.natural} ${roll.bonus>=0?"+":"-"} ${Math.abs(roll.bonus)} = ${roll.total} / DC ${roll.dc}`;const relationChanges=relationshipOutcome?.changes||{},relationDetail=[[uiText("信任",activeLocale),relationChanges.trust],[uiText("尊重",activeLocale),relationChanges.respect],[uiText("畏懼",activeLocale),relationChanges.fear],[uiText("義務",activeLocale),relationChanges.obligation]].filter(([,v])=>Number(v)).map(([k,v])=>`${k} ${signed(v)}`).join(" · ");$("#rollResult").textContent=`${rollGradeText(roll.grade,activeLocale)}${roll.profile?.skillLabel?` · ${rollSkillText(roll.profile,activeLocale)}`:""}${detail?` · ${detail}`:""}${Number(roll.difficulty)?` · ${uiText("難度",activeLocale)} ${signed(roll.difficulty)}`:""}${relationDetail?` · ${uiText("互動後",activeLocale)}：${relationDetail}`:""}${roll.skillUp?` · ${uiText("技能提升至",activeLocale)} ${roll.skillUp.after}`:""}`;if(!silent)diceFeedback.play(roll)}
-// v0.61.27: at the main quest's last stage the AI judges each successful action; when it resolves the
+// v0.61.28: at the main quest's last stage the AI judges each successful action; when it resolves the
 // world's crisis, the campaign ends with an epilogue and the player can keep exploring afterwards.
 let campaignEndingJudgeInFlight=false;
 async function resolveCampaignEndingAfterTurn(state,session,{action="",roll=null,narrative=""}={}){
@@ -1438,7 +1438,7 @@ async function openDeveloperAutotestDownload(kind){
   // Bind HTTP delivery to the selected retained run, including localStorage
   // recovery, without replacing the last completed run or other archives.
   const archive=await archiveAutotestExportSnapshot(developerAutotest.exportSnapshot).catch(error=>({archived:false,reason:error?.message||String(error)}));
-  const bridge=await ensureAutotestDownloadBridge({scriptUrl:"./autotest-export-sw.js?v=61027",scope:"./",timeoutMs:8000});
+  const bridge=await ensureAutotestDownloadBridge({scriptUrl:"./autotest-export-sw.js?v=61028",scope:"./",timeoutMs:8000});
   const lease=createAutotestDownloadLease(payload,{snapshotSlot:archive.slot||"",preferHttp:archive.archived===true&&bridge.controlled});developerAutotestDownload.kind=kind;developerAutotestDownload.payload=payload;developerAutotestDownload.lease=lease;developerAutotestDownload.request=null;developerAutotestDownload.verification=null;recordDebug("AUTOTEST_DOWNLOAD_READY",{kind,filename:payload.filename,bytes:payload.bytes,chars:payload.chars,sha256:payload.sha256,immediateRequested:false,bridgeStatus:bridge.status,bridgeControlled:bridge.controlled,leaseMethod:lease.method});openModal(developerAutotestDownloadHtml());bindDeveloperAutotestDownload()}
  catch(error){appendDeveloperAutotestLog(`標準下載資料建立失敗：${error?.message||error}`);recordDebug("AUTOTEST_DOWNLOAD_PREPARE_FAILED",{kind,error:error?.message||String(error)});openDeveloperAutotestPanel()}
 }
