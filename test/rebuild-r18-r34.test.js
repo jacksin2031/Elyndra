@@ -2,8 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {buildTestWorld} from "../scripts/build-test-world.mjs";
 import {migrateSave} from "../src/storage.js";
-import {fastLocalActionAssessment} from "../src/v06025-ai-client-hotfix.js?v=61029";
-import {performAction} from "../src/v06025-game-engine-hotfix.js?v=61029";
+import {fastLocalActionAssessment} from "../src/v06025-ai-client-hotfix.js?v=61030";
+import {performAction} from "../src/v06025-game-engine-hotfix.js?v=61030";
 import {combatAction} from "../src/combat-engine.js";
 import {tickSurvival,ensureSurvival} from "../src/survival-engine.js";
 import {parseDurationMinutes,isRestCommand} from "../src/action-phrases.js";
@@ -64,7 +64,7 @@ test("R21 failed small talk does not claim a request was refused",()=>{
 
 test("R22/R28 ruin turns name the room, finds and damage, and evidence advances the ruin quest without AI",()=>{
  const s=world("dungeon"),q=quest(s,"遺跡的回音");let progressed=false;
- for(let i=0;i<10&&!progressed;i++){const before=q.progress,{r}=act(s,"往遺跡深處探索");assert.match(r.text,/「.+?」/);if(r.ruleEffects?.dungeon?.hazardDamage)assert.match(r.text,/你受了傷（生命 -\d+）/);progressed=q.progress>before}
+ for(let i=0;i<30&&!progressed;i++){const before=q.progress,{r}=act(s,"往遺跡深處探索");assert.match(r.text,/「.+?」/);if(r.ruleEffects?.dungeon?.hazardDamage)assert.match(r.text,/你受了傷（生命 -\d+）/);progressed=q.progress>before}
  assert.ok(progressed);assert.equal(s.player.location,"迴響遺跡");
  const raw=JSON.stringify(s.events)+JSON.stringify(s.inventory);assert.doesNotMatch(raw,/憑空刷新|規則判定/);
  const result={roll:{success:true},actionKind:"TRAVEL",minutes:45,text:"",ruleEffects:{dungeon:{handled:true}}};

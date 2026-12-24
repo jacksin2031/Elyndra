@@ -34,12 +34,13 @@ export function turnLines(entries=[]){
   if(e.type==="PLAYER_ACTION_START"||e.type==="AUTOTEST_TURN_STARTED"&&!t){t={action:clip(d.action||d.label,70),notes:[]};turns.push(t);continue}
   if(!t)continue;
   if(e.type==="ACTION_ASSESSMENT"){t.action=clip(d.action,70)||t.action;t.kind=d.kind;t.intent=d.intent}
-  else if(e.type==="ENGINE_ACTION_RESULT"){t.roll=d.roll?`${d.roll.success?"OK":"FAIL"}${d.roll.total}/${d.roll.dc}`:d.blocked?"BLOCKED":d.deterministic?"DET":"-"}
+  else if(e.type==="ENGINE_ACTION_RESULT"){t.roll=d.roll?`${d.roll.success?"OK":"FAIL"}${d.roll.total}/${d.roll.dc}`:d.blocked?`BLOCKED${d.blockReason?":"+d.blockReason:""}`:d.deterministic?"DET":"-"}
   else if(e.type==="SCENE_PROVENANCE_REJECTED")t.notes.push("sceneX:"+(d.issues||[]).map(i=>i.type+"="+clip(i.value,12)).join(","));
   else if(e.type==="STATE_PATCH_GROUNDING_REJECTED")t.notes.push("patchX:"+(d.rejected||[]).map(i=>`${i.op}:${i.reason}`).join(","));
   else if(e.type==="STATE_PATCH_VALIDATION"&&d.status!=="PASS")t.notes.push("patch:"+d.status);
   else if(e.type==="ENGINE_GROUNDED_TRAVEL_APPLIED")t.notes.push("travel→"+clip(d.to,20));
   else if(e.type==="TURN_COMMIT")t.notes.push("commit");
+  else if(e.type==="CAMPAIGN_ENDING_JUDGED")t.notes.push(`ending:${d.accepted?"ACCEPTED":d.resolved?"resolved-low":"no"}${d.confidence!=null?"@"+d.confidence:""} ${clip(d.reason,60)}`);
   else if(/FAILED$/.test(e.type))t.notes.push(e.type);
  }
  return turns.map((x,i)=>`#${i+1} ${x.kind||"?"}/${x.intent||"?"} ${x.roll||"-"} ${x.action} [${[...new Set(x.notes)].join(" ")}]`)
