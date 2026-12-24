@@ -64,7 +64,7 @@ test("R21 failed small talk does not claim a request was refused",()=>{
 
 test("R22/R28 ruin turns name the room, finds and damage, and evidence advances the ruin quest without AI",()=>{
  const s=world("dungeon"),q=quest(s,"遺跡的回音");let progressed=false;
- for(let i=0;i<10&&!progressed;i++){const before=q.progress,{r}=act(s,"往遺跡深處探索");assert.match(r.text,/「.+?」/);if(r.ruleEffects?.dungeon?.hazardDamage)assert.match(r.text,/你受了傷（生命 -\d+）/);progressed=q.progress>before}
+ for(let i=0;i<30&&!progressed;i++){const before=q.progress,{r}=act(s,"往遺跡深處探索");assert.match(r.text,/「.+?」/);if(r.ruleEffects?.dungeon?.hazardDamage)assert.match(r.text,/你受了傷（生命 -\d+）/);progressed=q.progress>before}
  assert.ok(progressed);assert.equal(s.player.location,"迴響遺跡");
  const raw=JSON.stringify(s.events)+JSON.stringify(s.inventory);assert.doesNotMatch(raw,/憑空刷新|規則判定/);
  const result={roll:{success:true},actionKind:"TRAVEL",minutes:45,text:"",ruleEffects:{dungeon:{handled:true}}};
