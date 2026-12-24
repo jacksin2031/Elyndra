@@ -1,7 +1,7 @@
 // Safe fallback opening text for when the Geography AI stage fails.
 // The zh-Hant wording is the original v0.61 template; the other languages say the same thing,
 // so an English or Japanese world never opens on a Chinese paragraph.
-import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61031";
+import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61032";
 
 const DEFAULT_CUE={
  "zh-Hant":"空氣中的流動方向忽然變得不自然",

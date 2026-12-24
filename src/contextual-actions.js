@@ -249,7 +249,7 @@ function suggestionExclusionSet(rows=[]){
  return out
 }
 function reachableKnownLocations(state){
- const locations=Array.isArray(state?.world?.registry?.locations)?state.world.registry.locations:[],currentName=String(state?.player?.location||state?.world?.state?.location||""),current=locations.find(x=>x?.name===currentName||x?.id===currentName);
+ const locations=Array.isArray(state?.world?.registry?.locations)?state.world.registry.locations:[],current=currentLocationRecord(state);
  if(!current)return [];
  const byId=new Map(locations.filter(x=>x?.known===true).map(x=>[String(x.id||""),x])),routes=Array.isArray(state?.world?.travel?.routes)?state.world.travel.routes:[],out=[];
  for(const route of routes){
@@ -349,7 +349,7 @@ export function groundedTravelDestination(state,action="",roll={},intent={}){
  if(roll?.success!==true)return null;
  const inferred=inferActionKind(action),kind=String(intent?.kind||inferred).toUpperCase(),semantic=String(intent?.intent||"").toUpperCase(),unnamedMove=UNNAMED_MOVE.test(String(action||""));
  if(kind!=="TRAVEL"&&semantic!=="TRAVEL"&&inferred!=="TRAVEL"&&!unnamedMove)return null;
- const locations=Array.isArray(state?.world?.registry?.locations)?state.world.registry.locations:[],currentName=String(state?.player?.location||state?.world?.state?.location||""),current=locations.find(x=>x?.name===currentName||x?.id===currentName);
+ const locations=Array.isArray(state?.world?.registry?.locations)?state.world.registry.locations:[],current=currentLocationRecord(state);
  if(!current)return null;
  const byId=new Map(locations.filter(Boolean).map(x=>[String(x.id||""),x])),routes=Array.isArray(state?.world?.travel?.routes)?state.world.travel.routes:[],adjacent=[];
  for(const route of routes){

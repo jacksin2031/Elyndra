@@ -1,5 +1,5 @@
-import {recordDebug} from "./debug-telemetry.js?v=61031";
-import {BROWSER_DECISION,BROWSER_DECISION_ENGINE,BROWSER_DECISION_MODE,createBrowserDecisionRequest,normalizeBrowserDecisionResult,browserDecisionPolicy} from "./browser-decision-contract.js?v=61031";
+import {recordDebug} from "./debug-telemetry.js?v=61032";
+import {BROWSER_DECISION,BROWSER_DECISION_ENGINE,BROWSER_DECISION_MODE,createBrowserDecisionRequest,normalizeBrowserDecisionResult,browserDecisionPolicy} from "./browser-decision-contract.js?v=61032";
 export const BROWSER_DECISION_DEFAULTS=Object.freeze({mode:BROWSER_DECISION_MODE.SHADOW_ONLY,initTimeoutMs:10000,timeoutMs:1500,acceptThreshold:.9,uncertainThreshold:.65});
 const randomId=()=>globalThis.crypto?.randomUUID?.()||"rpc-"+Math.random().toString(36).slice(2)+Date.now().toString(36);
 export function detectBrowserDecisionCapabilities(env=globalThis){
@@ -15,7 +15,7 @@ export function detectBrowserDecisionCapabilities(env=globalThis){
 }
 function defaultWorkerFactory(env){
  if(typeof env?.Worker!=="function")return null;
- return ()=>new env.Worker(new URL("./browser-decision-worker.js?v=61031",import.meta.url),{type:"module",name:"elyndra-browser-decision"});
+ return ()=>new env.Worker(new URL("./browser-decision-worker.js?v=61032",import.meta.url),{type:"module",name:"elyndra-browser-decision"});
 }
 function workerRpc(worker,type,payload,timeoutMs,onProgress=null){
  return new Promise((resolve,reject)=>{

@@ -83,22 +83,22 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-      - name: Verify deployed v0.61.31 source and rendered badge
+      - name: Verify deployed v0.61.32 source and rendered badge
         shell: bash
         run: |
           set -euo pipefail
           site="${{ steps.deployment.outputs.page_url }}"
-          version_url="${site}src/version.js?v=61031"
-          settings_url="${site}src/v06028-ai-settings-hotfix.js?v=61031"
-          quality_url="${site}src/v06029-world-quality-hotfix.js?v=61031"
-          compiler_url="${site}src/v06028-turn-compiler-hotfix.js?v=61031"
+          version_url="${site}src/version.js?v=61032"
+          settings_url="${site}src/v06028-ai-settings-hotfix.js?v=61032"
+          quality_url="${site}src/v06029-world-quality-hotfix.js?v=61032"
+          compiler_url="${site}src/v06028-turn-compiler-hotfix.js?v=61032"
           source_ok=0
           for attempt in $(seq 1 36); do
             version_body="$(curl -fsSL --retry 2 --retry-delay 1 "$version_url" || true)"
             settings_body="$(curl -fsSL --retry 2 --retry-delay 1 "$settings_url" || true)"
             quality_body="$(curl -fsSL --retry 2 --retry-delay 1 "$quality_url" || true)"
             compiler_body="$(curl -fsSL --retry 2 --retry-delay 1 "$compiler_url" || true)"
-            if grep -q 'APP_VERSION="0.61.31"' <<<"$version_body" && grep -q 'V06029_AGNES_BACKGROUND_TASK_ALIAS' <<<"$settings_body" && grep -q 'RETRY_AFTER_FAILURE' <<<"$quality_body" && grep -q 'recoverPriorAiSuggestions' <<<"$compiler_body"; then
+            if grep -q 'APP_VERSION="0.61.32"' <<<"$version_body" && grep -q 'V06029_AGNES_BACKGROUND_TASK_ALIAS' <<<"$settings_body" && grep -q 'RETRY_AFTER_FAILURE' <<<"$quality_body" && grep -q 'recoverPriorAiSuggestions' <<<"$compiler_body"; then
               source_ok=1
               break
             fi
@@ -111,7 +111,7 @@ jobs:
           badge_ok=0
           for attempt in 1 2 3 4; do
             "$chrome" --headless=new --no-sandbox --disable-gpu --virtual-time-budget=15000 --dump-dom "${site}?live-smoke=${GITHUB_SHA}-${attempt}" > live-dom.html || true
-            if grep -qE 'id="versionBadge"[^>]*>v0\.61\.31</div>' live-dom.html; then badge_ok=1; break; fi
+            if grep -qE 'id="versionBadge"[^>]*>v0\.61\.32</div>' live-dom.html; then badge_ok=1; break; fi
             sleep 10
           done
-          grep -E 'id="versionBadge"[^>]*>v0\.61\.31</div>' live-dom.html
+          grep -E 'id="versionBadge"[^>]*>v0\.61\.32</div>' live-dom.html
