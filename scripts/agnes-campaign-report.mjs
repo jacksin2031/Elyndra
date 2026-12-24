@@ -40,6 +40,7 @@ export function turnLines(entries=[]){
   else if(e.type==="STATE_PATCH_VALIDATION"&&d.status!=="PASS")t.notes.push("patch:"+d.status);
   else if(e.type==="ENGINE_GROUNDED_TRAVEL_APPLIED")t.notes.push("travel→"+clip(d.to,20));
   else if(e.type==="TURN_COMMIT")t.notes.push("commit");
+  else if(e.type==="CAMPAIGN_ENDING_JUDGED")t.notes.push(`ending:${d.accepted?"ACCEPTED":d.resolved?"resolved-low":"no"}${d.confidence!=null?"@"+d.confidence:""} ${clip(d.reason,60)}`);
   else if(/FAILED$/.test(e.type))t.notes.push(e.type);
  }
  return turns.map((x,i)=>`#${i+1} ${x.kind||"?"}/${x.intent||"?"} ${x.roll||"-"} ${x.action} [${[...new Set(x.notes)].join(" ")}]`)
