@@ -2,15 +2,15 @@ import {d20} from "./world-engine.js?v=59014";
 import {buildActionCheck,trainActionSkill,ensureCheckProfile} from "./check-engine.js?v=60004";
 import {advanceTime,ensureClock} from "./world-clock.js?v=57025";
 import {tickWorld} from "./world-simulation.js?v=57028";
-import {ensureSurvival,tickSurvival,survivalActionGate} from "./survival-engine.js?v=57025";
+import {ensureSurvival,tickSurvival,survivalActionGate,resolveForageAction} from "./survival-engine.js?v=61030";
 import {applyCultureAction} from "./culture-engine.js?v=57025";
 import {resolveEconomyAction,economyReasonText} from "./economy-engine.js?v=57025";
 import {resolveMagicAction,recoverMagic,isCastRequest,knownSpellNamed,unlearnedSpellText} from "./magic-engine.js?v=57025";
-import {tickMainQuest,evaluateQuestState} from "./quest-engine.js?v=61029";
+import {tickMainQuest,evaluateQuestState} from "./quest-engine.js?v=61030";
 import {exploreDungeon} from "./dungeon-engine.js?v=57025";
 import {resolveTalentAction} from "./talent-engine.js?v=60004";
 import {buildResolutionOutcome} from "./resolution-engine.js?v=60000";
-import {commitResolutionConsequences,primeStallBreaker,noteTurnQuietness} from "./consequence-engine.js?v=61029";
+import {commitResolutionConsequences,primeStallBreaker,noteTurnQuietness} from "./consequence-engine.js?v=61030";
 import {mitigateTravelFailureWithTalent,useImprovisedToolTalent} from "./talent-rules.js?v=60004";
 import {resolveItemAction,ensureItemRuntime,needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {findTravelPlan,locationAccessStatus,travelTo} from "./travel-engine.js?v=57025";
@@ -21,7 +21,7 @@ import {playerVisibleLocationName} from "./player-location-visibility.js?v=57025
 import {playerVisibleNpcName} from "./player-entity-visibility.js?v=57029";
 import {resolveSocialAction} from "./social-conflict-engine.js?v=60002";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
-import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61029";
+import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61030";
 import {inviteCompanion,acceptCompanionOffer,dismissCompanion} from "./npc-engine.js?v=57028";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const clean=(v,max=180)=>typeof v==="string"?v.trim().slice(0,max):"";
@@ -223,13 +223,14 @@ export function performAction(state,action="free",customText="",assessment=null)
  const economy=resolveEconomyAction(state,label,roll),paidLodging=/住宿|旅店|投宿|lodging|inn|stay overnight/i.test(label),restGranted=profile.rest===true&&roll.success&&(!paidLodging||economy?.ok===true);
  const survival=tickSurvival(state,effectiveMinutes,{kind:profile.kind,rest:restGranted});if(restGranted)recoverMagic(state,Math.max(8,Math.round(effectiveMinutes/20)));
  const consequence=commitResolutionConsequences(state,resolution,{kind:profile.kind});
+ const forage=resolveForageAction(state,label,roll);
  const culture=applyCultureAction(state,label,roll),magic=resolveMagicAction(state,label,roll),talent=resolveTalentAction(state,label),dungeon=exploreDungeon(state,label,roll);
  const onward=dungeon?.text?null:unnamedOnwardTravel(state,label,roll,profile,effectiveMinutes);
- const baseText=onward?.text||localNarrative(state,label,roll,profile,{npcRelationship}),text=[dungeon?.text?dungeonLead(state,label,roll,profile):baseText,dungeon?.text||"",magic?.event?.summary||"",improvised.applied?improvised.summary:"",travelMitigation.applied?travelMitigation.summary:""].filter(Boolean).join("\n");
+ const baseText=onward?.text||localNarrative(state,label,roll,profile,{npcRelationship}),text=[dungeon?.text?dungeonLead(state,label,roll,profile):baseText,dungeon?.text||"",magic?.event?.summary||"",improvised.applied?improvised.summary:"",travelMitigation.applied?travelMitigation.summary:"",forage?.ok?`你找到一些能吃的東西，飽食度回復到 ${forage.satietyAfter}。`:""].filter(Boolean).join("\n");
  state.narrative=text;
  state.events.push({id:id(),type:"PLAYER_ACTION",visibility:"PLAYER_KNOWN",action:"free",customText:label,originalAction:originalLabel,actionAssessment:assessment?{verdict:assessment.verdict,kind:assessment.kind,reason:assessment.reason,confidence:assessment.confidence}:null,actionKind:profile.kind,roll,resolutionTier:resolution.tier,...(consequence.summary?{summary:consequence.summary,consequenceSummary:consequence.promptSummary,consequences:consequence.changes}:{}),day:state.world.state.day,time:`${String(state.world.state.clock.hour).padStart(2,"0")}:${String(state.world.state.clock.minute).padStart(2,"0")}`,minutes:effectiveMinutes,at:Date.now()});
  primeStallBreaker(state);
  const worldEvent=tickWorld(state);const questProgress=evaluateQuestState(state);tickMainQuest(state);
  noteTurnQuietness(state,{changed:Boolean(consequence.changes.length||worldEvent)});
- return {roll,resolution,text,minutes:effectiveMinutes,worldEvent,actionKind:profile.kind,check,training,ruleEffects:{consequence,survival,culture,economy,magic,talent,talentRule:{improvised,travelMitigation},dungeon,onwardTravel:onward?{toId:onward.target?.id||null,to:clean(onward.target?.name,80)}:null,questProgress,npcInteraction,npcRelationship,engineFeasibility}}
+ return {roll,resolution,text,minutes:effectiveMinutes,worldEvent,actionKind:profile.kind,check,training,ruleEffects:{consequence,survival,forage,culture,economy,magic,talent,talentRule:{improvised,travelMitigation},dungeon,onwardTravel:onward?{toId:onward.target?.id||null,to:clean(onward.target?.name,80)}:null,questProgress,npcInteraction,npcRelationship,engineFeasibility}}
 }

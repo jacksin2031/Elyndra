@@ -145,7 +145,14 @@ export function playerNeedsRest(state){
  if(state?.combat?.active||p.status==="DOWNED")return false;
  return (Number.isFinite(hp)&&Number(p.maxHp)>0&&hp/max<=.25)||Number(sv.fatigue)>=80||Number(sv.injury)>=80
 }
+// Very hungry with nothing edible in the pack: eating would fail, and travel or risky moves are about to be refused.
+export function playerNeedsFood(state){
+ const p=state?.player||{},sv=p.survival||{};
+ if(state?.combat?.active||p.status==="DOWNED"||!Number.isFinite(Number(sv.satiety))||Number(sv.satiety)>15)return false;
+ return !(state?.inventory||[]).some(x=>x?.consumable===true||(x?.effects||[]).some(e=>/SATIETY|HUNGER/i.test(String(e?.type||""))));
+}
 function recoverySuggestion(state){
+ if(playerNeedsFood(state))return normalizeContextualSuggestion({label:"在附近找些能吃的",action:"在附近搜尋能吃的食物",kind:"OBSERVE",risk:"LOW",skillHint:"感知 / 求生",approach:"STEADY",causalBasis:"極度飢餓會擋住移動和冒險行動",requirementsSatisfied:true,source:"ENGINE"});
  if(!playerNeedsRest(state))return null;
  return normalizeContextualSuggestion({label:"先找地方休息恢復",action:"找個地方休息",kind:"GENERAL",risk:"LOW",skillHint:"休息",approach:"STEADY",causalBasis:"傷勢或疲勞已影響行動",requirementsSatisfied:true,source:"ENGINE"})
 }

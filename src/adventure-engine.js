@@ -1,5 +1,5 @@
 import {normalizeLore,revealStoredLore} from "./lore-engine.js?v=57025";
-import {crisisSnapshot} from "./crisis-engine.js?v=61029";
+import {crisisSnapshot} from "./crisis-engine.js?v=61030";
 import {graphSnapshot,causalContext} from "./knowledge-graph.js?v=57025";
 import {factionSnapshot,changeReputation} from "./faction-engine.js?v=57025";
 import {ensureWorldRegistry,registrySnapshot,directorRegistrySnapshot,revealRegistryEntities,validateGeneration,canonizeGeneration,resolvePlayerLocation,canInteractWithNpc} from "./world-registry.js?v=57025";
@@ -8,7 +8,7 @@ import {projectPlayerVisibleRegistry,redactUnknownNpcNames} from "./player-entit
 import {adjustNpcRelationship} from "./npc-cognition.js?v=57025";
 import {tokenBudgetSnapshot} from "./context-manager.js?v=57025";
 import {startCombat,canStartEncounter} from "./combat-engine.js?v=60006";
-import {evaluateQuestEvidence,tickMainQuest} from "./quest-engine.js?v=61029";
+import {evaluateQuestEvidence,tickMainQuest} from "./quest-engine.js?v=61030";
 import {playerVisibleEvents} from "./event-visibility.js?v=57025";
 import {companionSnapshot,applyCompanionChange} from "./npc-engine.js?v=57028";
 import {directorTimelineSnapshot} from "./world-timeline.js?v=57025";
@@ -31,7 +31,7 @@ import {playerOriginSnapshot} from "./player-origin.js?v=57025";
 import {originRuntimeSnapshot} from "./origin-runtime.js?v=57025";
 import {normalizeSuggestionIntents} from "./turn-compiler.js?v=57029";
 import {buildKnowledgeLayers} from "./knowledge-layers.js?v=57025";
-import {narrativeDirectorSnapshot} from "./narrative-director.js?v=61029";
+import {narrativeDirectorSnapshot} from "./narrative-director.js?v=61030";
 import {buildContextualActionSet} from "./contextual-actions.js?v=60010";
 import {addInventoryItem,learnRecipe,craftingSnapshot} from "./item-engine.js?v=60005";
 import {currentStateRevision} from "./state-sync.js?v=57025";

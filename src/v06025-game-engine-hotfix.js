@@ -1,6 +1,6 @@
 import * as base from "./v06019-game-engine-hotfix.js?v=60019&base=1";
 export * from "./v06019-game-engine-hotfix.js?v=60019&base=1";
-import {canonicalizeWorldNames} from "./world-name-aliases.js?v=61029";
+import {canonicalizeWorldNames} from "./world-name-aliases.js?v=61030";
 
 const japanese=()=>String(globalThis.ELYNDRA_LOCALE||"")==="ja";
 const clean=(value,max=220)=>String(value??"").trim().slice(0,max);

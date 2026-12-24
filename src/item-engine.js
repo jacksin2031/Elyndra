@@ -1,6 +1,6 @@
 import {isNpcPresent} from "./world-registry.js?v=57025";
 import {normalizeCheckBonuses} from "./check-engine.js?v=60004";
-import {ensureSurvival,survivalRules} from "./survival-engine.js?v=57025";
+import {ensureSurvival,survivalRules,FOOD_SEARCH} from "./survival-engine.js?v=61030";
 import {ensureItemHeritage,ensureItemStory,advanceItemKnowledge,materializeHeritageSeed} from "./item-heritage.js?v=57025";
 import {npcItemRecognition,recordNpcItemTestimony} from "./item-recognition.js?v=57025";
 import {adjustNpcRelationship,recordNpcMemory,upsertNpcBelief} from "./npc-cognition.js?v=57025";
@@ -61,7 +61,7 @@ export function resolveItemAction(state,label,roll){const q=String(label||"");if
 export const PLAYER_ITEM_VERB=/使用|食用|進食|吃|喝|飲用|服用|展示|出示|交給|交出|贈送|裝備|穿上|卸下|脫下|\b(?:use|eat|drink|show|give|equip|unequip)\b|使う|食べ|飲む|飲み|渡す|あげる|見せる|装備|外す/i;
 // "威脅歐倫交出鑰匙", "要求守衛出示通行證": the other person is the one handing something over.
 export const DEMAND_FROM_OTHER=/(?:威脅|威胁|恐嚇|恐吓|逼|逼迫|要求|命令|叫|讓|让|請|请|求|說服|说服|勒索)[^，。,]{0,14}(?:交出|交給|交给|給我|给我|展示|出示|拿出)|\b(?:make|force|ask|tell|demand|threaten)\b[^.,]{0,30}\b(?:give|hand over|show)\b/i;
-export function needsOwnedItem(label){const q=String(label||"");return PLAYER_ITEM_VERB.test(q)&&!DEMAND_FROM_OTHER.test(q)}
+export function needsOwnedItem(label){const q=String(label||"");return PLAYER_ITEM_VERB.test(q)&&!DEMAND_FROM_OTHER.test(q)&&!FOOD_SEARCH.test(q)}
 // "喝藥水" when the pack holds 治療藥水: a unique item whose name ends with the word the player typed.
 export function canonicalItemLabel(state,label){
  const q=String(label||""),inv=Array.isArray(state?.inventory)?state.inventory:[];if(!q||!PLAYER_ITEM_VERB.test(q)||inv.some(x=>x?.name&&q.includes(x.name)))return q;
