@@ -1,4 +1,4 @@
-import {ensureCrisis,addCrisisPressure} from "./crisis-engine.js?v=61030";
+import {ensureCrisis,addCrisisPressure} from "./crisis-engine.js?v=61031";
 import {recordCausalEvent} from "./knowledge-graph.js?v=57025";
 import {tickFactions} from "./faction-engine.js?v=57025";
 import {tickNpcs} from "./npc-engine.js?v=57028";

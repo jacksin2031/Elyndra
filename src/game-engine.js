@@ -2,15 +2,15 @@ import {d20} from "./world-engine.js?v=59014";
 import {buildActionCheck,trainActionSkill,ensureCheckProfile} from "./check-engine.js?v=60004";
 import {advanceTime,ensureClock} from "./world-clock.js?v=57025";
 import {tickWorld} from "./world-simulation.js?v=57028";
-import {ensureSurvival,tickSurvival,survivalActionGate,resolveForageAction} from "./survival-engine.js?v=61030";
+import {ensureSurvival,tickSurvival,survivalActionGate,resolveForageAction,FOOD_SEARCH} from "./survival-engine.js?v=61031";
 import {applyCultureAction} from "./culture-engine.js?v=57025";
 import {resolveEconomyAction,economyReasonText} from "./economy-engine.js?v=57025";
 import {resolveMagicAction,recoverMagic,isCastRequest,knownSpellNamed,unlearnedSpellText} from "./magic-engine.js?v=57025";
-import {tickMainQuest,evaluateQuestState} from "./quest-engine.js?v=61030";
+import {tickMainQuest,evaluateQuestState} from "./quest-engine.js?v=61031";
 import {exploreDungeon} from "./dungeon-engine.js?v=57025";
 import {resolveTalentAction} from "./talent-engine.js?v=60004";
 import {buildResolutionOutcome} from "./resolution-engine.js?v=60000";
-import {commitResolutionConsequences,primeStallBreaker,noteTurnQuietness} from "./consequence-engine.js?v=61030";
+import {commitResolutionConsequences,primeStallBreaker,noteTurnQuietness} from "./consequence-engine.js?v=61031";
 import {mitigateTravelFailureWithTalent,useImprovisedToolTalent} from "./talent-rules.js?v=60004";
 import {resolveItemAction,ensureItemRuntime,needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {findTravelPlan,locationAccessStatus,travelTo} from "./travel-engine.js?v=57025";
@@ -21,7 +21,7 @@ import {playerVisibleLocationName} from "./player-location-visibility.js?v=57025
 import {playerVisibleNpcName} from "./player-entity-visibility.js?v=57029";
 import {resolveSocialAction} from "./social-conflict-engine.js?v=60002";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
-import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61030";
+import {isRestCommand,restMinutes,isWaitCommand,parseDurationMinutes,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61031";
 import {inviteCompanion,acceptCompanionOffer,dismissCompanion} from "./npc-engine.js?v=57028";
 const id=()=>crypto.randomUUID?.()||Math.random().toString(36).slice(2);
 const clean=(v,max=180)=>typeof v==="string"?v.trim().slice(0,max):"";
@@ -211,7 +211,8 @@ export function performAction(state,action="free",customText="",assessment=null)
  const directRest=deterministicRestAction(state,label);if(directRest){state.narrative=directRest.text;state.events.push({id:id(),type:"PLAYER_REST",visibility:"PLAYER_KNOWN",customText:label,minutes:directRest.minutes,day:state.world.state.day,at:Date.now()});return {deterministic:true,roll:null,text:directRest.text,minutes:directRest.minutes,worldEvent:directRest.worldEvent,actionKind:"GENERAL",check:null,training:null,ruleEffects:{survival:directRest.survival,npcInteraction,engineFeasibility}}}
  const passTime=deterministicPassTimeAction(state,label);if(passTime){state.narrative=passTime.text;state.events.push({id:id(),type:passTime.kind==="WAIT"?"PLAYER_WAIT":"PLAYER_NOTE",visibility:"PLAYER_KNOWN",customText:label,minutes:passTime.minutes,day:state.world.state.day,at:Date.now()});return {deterministic:true,roll:null,text:passTime.text,minutes:passTime.minutes,worldEvent:passTime.worldEvent,actionKind:"GENERAL",check:null,training:null,ruleEffects:{survival:passTime.survival,npcInteraction,engineFeasibility}}}
  const directTravel=deterministicKnownTravel(state,label);if(directTravel?.handled){state.narrative=directTravel.text;return {deterministic:!directTravel.blocked,blocked:Boolean(directTravel.blocked),roll:null,text:directTravel.text,minutes:directTravel.minutes||0,worldEvent:directTravel.worldEvent||null,actionKind:"TRAVEL",check:null,training:null,ruleEffects:{travel:directTravel.travel||null,questProgress:directTravel.questProgress||null,npcInteraction,engineFeasibility}}}
- const gate=survivalActionGate(state,profile.kind);
+ // Resting or looking for food is how a tired or starving player recovers, so neither is refused for it.
+ const gate=survivalActionGate(state,String(assessment?.actionIntent?.intent||"").toUpperCase()==="REST"?"GENERAL":FOOD_SEARCH.test(label)?"OBSERVE":profile.kind);
  if(!gate.ok){state.narrative=gate.message;state.events.push({id:id(),type:"PLAYER_ACTION_BLOCKED",visibility:"PLAYER_KNOWN",action:"free",customText:label,actionKind:profile.kind,reason:gate.reason,day:state.world.state.day,at:Date.now()});return {blocked:true,roll:null,text:gate.message,minutes:0,actionKind:profile.kind,check:null,training:null,ruleEffects:{gate,npcInteraction}}}
  const check=buildActionCheck(state,label,profile),improvised=useImprovisedToolTalent(state,{label});if(improvised.applied){check.modifiers.talentRule=Number(improvised.checkBonus)||1;check.bonus=Math.max(-6,Math.min(10,Number(check.bonus||0)+check.modifiers.talentRule))}
  const roll=d20(check.dc,check.bonus);Object.assign(roll,{profile:{kind:check.kind,attribute:check.attribute,skill:check.skill,skillLabel:check.skillLabel},modifiers:check.modifiers,baseDC:check.baseDC,difficulty:check.difficulty});

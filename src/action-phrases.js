@@ -28,10 +28,16 @@ export const REST_COMMAND_JA=/^(?:ここで|この辺りで|その場で|宿で)
 const REST_DURATION=/(?:[一二兩两三四五六七八九十半\d]+(?:個|个)?(?:小時|小时|鐘頭|钟头|分鐘|分钟)|半(?:個|个)?(?:小時|小时|鐘頭|钟头))$/u;
 const REST_WOUND_CARE=/[，,、]?(?:並|并|順便|顺便)?(?:處理|处理|包紮|包扎|治療|治疗|照料)(?:一下)?(?:傷口|伤口|傷勢|伤势)$/u;
 const REST_SAFE_PLACE=/^(請|我要|我想|我)?(先)?找(?:個|个|一個|一个)?(?:安全|隱蔽|隐蔽|安靜|安静)(?:的)?(?:地方|角落|位置)/u;
+// "在符文陣旁找個角落休息恢復體力", "找個安全的角落坐下休息", "先找地方休息，恢復體力": where and why the
+// player rests does not change that the action is a rest. Anything else done in the same breath does.
+const REST_PURPOSE=/[，,、]?(?:以|來|来|好|並|并|順便|顺便)?(?:恢復|恢复|回復|回复|補充|补充|養精蓄銳|养精蓄锐|喘口氣|喘口气)[^，,。；;]*$/u;
+const REST_PLACE_PREFIX=/^(請|我要|我想|我)?(先)?(?:在[^，,。]{1,16}?(?:旁|邊|边|裡|里|內|内|附近|角落|處|处))?(?:找(?:個|个|一個|一个|處|处)?[^，,。]{0,10}?(?:地方|角落|位置|空地|凹處|凹处|牆邊|墙边))?(?:坐下(?:來|来)?|躺下(?:來|来)?|靠著牆|靠着墙|靠牆|靠墙)?/u;
 export function isRestCommand(value){
  const q=String(value||"").trim().replace(END,"");if(REST_COMMAND.test(q)||REST_COMMAND_EN.test(q)||REST_COMMAND_JA.test(q))return true;
- const plain=q.replace(REST_WOUND_CARE,"").replace(REST_DURATION,"").replace(REST_SAFE_PLACE,(_,a="",b="")=>`${a}${b}找個地方`).trim();
- return plain!==q&&REST_COMMAND.test(plain)
+ const plain=q.replace(REST_WOUND_CARE,"").replace(REST_PURPOSE,"").replace(REST_WOUND_CARE,"").replace(REST_DURATION,"").replace(REST_SAFE_PLACE,(_,a="",b="")=>`${a}${b}找個地方`).trim();
+ if(plain!==q&&REST_COMMAND.test(plain))return true;
+ const m=plain.match(REST_PLACE_PREFIX),rest=m&&m[0]?plain.slice(m[0].length).trim():"";
+ return Boolean(rest)&&REST_COMMAND.test(rest)
 }
 // Minutes a typed rest takes: a nap or camp break is short, sleeping or "until dawn" covers the night.
 export function restMinutes(value,clock={}){
