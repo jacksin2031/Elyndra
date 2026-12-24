@@ -6,7 +6,7 @@ import {FOOD_SEARCH,resolveForageAction,survivalActionGate,ensureSurvival} from 
 import {buildContextualActionSet,playerNeedsFood} from "../src/contextual-actions.js";
 import {deterministicAutotestDecision} from "../src/ai-autotest.js";
 
-// Live Agnes run on v0.61.30 reached the final stage, then the starving player could neither search for food
+// Live Agnes run on v0.61.31 reached the final stage, then the starving player could neither search for food
 // ("可食用" read as eating an owned item) nor take the final risky action (blocked by hunger).
 test("searching for food is not eating an item the player must already own",()=>{
  for(const q of ["先就地搜尋觀測井周圍是否有可食用補給、配給品","在觀測井邊緣找尋可食用的晶果、舊糧包或維修艙剩餘糧食","在附近搜尋能吃的食物","forage for edible berries"]){assert.equal(FOOD_SEARCH.test(q),true,q);assert.equal(needsOwnedItem(q),false,q)}
@@ -35,4 +35,18 @@ test("a starving player with nothing to eat is offered a food search first, and 
  const d=deterministicAutotestDecision({player:{hp:60,maxHp:100,survival:{satiety:8,fatigue:10,injury:0}},suggestions:[]},[]);
  assert.equal(d.action,"在附近搜尋能吃的食物");
  s.inventory=[{name:"乾糧",consumable:true}];assert.equal(playerNeedsFood(s),false,"a player with food is told nothing new");
+});
+
+// Live Agnes run on v0.61.31: "在附近搜尋能吃的食物" was answered "you have no such item" before any roll,
+// and rests worded with a place or a purpose went to a skill check, or were refused for fatigue.
+test("a typed food search rolls and can feed the player, and a worded rest is a rest",async()=>{
+ const {performAction}=await import("../src/game-engine.js");
+ const {isRestCommand}=await import("../src/action-phrases.js");
+ const s=starving();s.player.survival.fatigue=20;let fed=false;
+ for(let i=0;i<30&&!fed;i++){const r=performAction(s,"free","在附近搜尋能吃的食物");assert.notEqual(r.deterministic,true,"a food search is not an item action");assert.notEqual(r.blocked,true);fed=s.player.survival.satiety>=20}
+ assert.ok(fed,"a food search eventually finds something");
+ for(const q of ["找個安全的角落坐下休息","在符文陣旁找個角落休息恢復體力","先找地方休息，恢復體力與飢餓狀態","靠牆休息一下"])assert.equal(isRestCommand(q),true,q);
+ for(const q of ["詢問守衛休息的時間","在門邊找個角落觀察守衛","在營火旁坐下休息並和老人聊天"])assert.equal(isRestCommand(q),false,q);
+ const t=starving();t.player.survival.fatigue=97;const r=performAction(t,"free","在符文陣旁找個角落休息恢復體力");
+ assert.equal(r.deterministic,true);assert.ok(t.player.survival.fatigue<97);
 });

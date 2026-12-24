@@ -1,6 +1,6 @@
 import {advanceTime} from "./world-clock.js?v=57025";
 import {tickWorld} from "./world-simulation.js?v=57028";
-import {evaluateQuestEvidence} from "./quest-engine.js?v=61030";
+import {evaluateQuestEvidence} from "./quest-engine.js?v=61031";
 import {evaluateNpcQuestInteraction} from "./npc-quest-interaction.js?v=60005";
 import {ensureNpcCognition,npcCognitionSnapshot,recordNpcMemory} from "./npc-cognition.js?v=57025";
 import {npcInteractionMode} from "./world-registry.js?v=57025";
