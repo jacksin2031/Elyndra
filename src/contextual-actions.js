@@ -151,6 +151,13 @@ export function playerNeedsFood(state){
  if(state?.combat?.active||p.status==="DOWNED"||!Number.isFinite(Number(sv.satiety))||Number(sv.satiety)>15)return false;
  return !(state?.inventory||[]).some(x=>x?.consumable===true||(x?.effects||[]).some(e=>/SATIETY|HUNGER/i.test(String(e?.type||""))));
 }
+// Last stage of the main quest: offer the decisive act itself, so the player is never left with only
+// another round of investigation once the crisis core has been reached.
+export function climaxSuggestion(state){
+ const main=state?.quests?.main||{};
+ if(!(Number(main.stage)>=5)||state?.campaign?.status==="ENDED"||state?.combat?.active||state?.player?.status==="DOWNED")return null;
+ return normalizeContextualSuggestion({label:"對危機核心做出最後行動",action:"運用目前掌握的線索、能力與夥伴，直接對危機的核心出手，阻止或終結它",kind:"RISKY",risk:"MEDIUM",skillHint:"決斷",approach:"BOLD",progression:true,causalBasis:"主線已到最後階段，危機核心就在眼前",requirementsSatisfied:true,source:"ENGINE"});
+}
 function recoverySuggestion(state){
  if(playerNeedsFood(state))return normalizeContextualSuggestion({label:"在附近找些能吃的",action:"在附近搜尋能吃的食物",kind:"OBSERVE",risk:"LOW",skillHint:"感知 / 求生",approach:"STEADY",causalBasis:"極度飢餓會擋住移動和冒險行動",requirementsSatisfied:true,source:"ENGINE"});
  if(!playerNeedsRest(state))return null;
@@ -304,6 +311,7 @@ export function buildContextualActionSet(state,input=[],options={}){
  main.splice(3);
  // A badly hurt or exhausted player is offered rest first, because travel and risky actions are
  // blocked until they recover.
+ const climax=climaxSuggestion(state);if(climax&&!main.some(x=>x.action===climax.action)){if(main.length>=3)main.pop();main.unshift(climax)}
  const rest=recoverySuggestion(state);if(rest&&!main.some(x=>x.action===rest.action)){if(main.length>=3)main.pop();main.unshift(rest)}
  const high=raw.find(x=>["HIGH","EXTREME"].includes(x.risk))||(()=>{const x=fallbackByApproach(state,"BOLD");return isFresh(x)?x:null})();
  const selected=uniq([...main.slice(0,3),high],4).map(x=>seal(state,x)).filter(Boolean);
