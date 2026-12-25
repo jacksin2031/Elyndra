@@ -5,7 +5,7 @@
 // the two so that typed English/Japanese/Simplified names reach the engine, and engine
 // sentences show the names in the player's language.
 
-import {toSimplifiedChinese,toTraditionalChinese} from "./v0594-static-i18n.js?v=61033";
+import {toSimplifiedChinese,toTraditionalChinese} from "./v0594-static-i18n.js?v=61034";
 
 const LOCALES=["en","ja","zh-Hans"];
 const LATIN=/^[\x20-\x7e]+$/;

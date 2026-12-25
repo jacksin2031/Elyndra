@@ -9,7 +9,7 @@ import {directorHistorySnapshot,validateWorldHistory} from "./world-history.js?v
 import {timelineAuthoringSlots,bindTimelineAuthoringSlots,validateWorldTimeline} from "./world-timeline.js?v=57025";
 import {playerWeatherSnapshot} from "./weather-engine.js?v=57025";
 import {createGenerationDiagnostics,recordGenerationStage,finalizeGenerationDiagnostics,normalizeWorldEvaluation,fallbackWorldEvaluation,applyWorldRepairPatch,applyFallbackRecoveryPatch,validateExpansionProvenance,backgroundQualitySnapshot} from "./world-quality.js?v=57025";
-import {WORLD_ARCHITECT_SKILL_DIRECTIVE,buildWorldArchitectBrief,worldArchitectRequiredSchema,worldDesignLogicIssues,fallbackWorldDesignLogic,repairWorldDesignLogic} from "./world-architect-skill.js?v=61033";
+import {WORLD_ARCHITECT_SKILL_DIRECTIVE,buildWorldArchitectBrief,worldArchitectRequiredSchema,worldDesignLogicIssues,fallbackWorldDesignLogic,repairWorldDesignLogic} from "./world-architect-skill.js?v=61034";
 import {parseModelJSON as parseJSON} from "./model-json.js?v=57025";
 import {npcBehaviorSnapshot} from "./player-experience.js?v=57028";
 import {normalizeActionIntent} from "./action-intent.js?v=57025";
@@ -17,11 +17,11 @@ import {buildTurnOutcomeKernel,turnDirectorMode as sharedTurnDirectorMode} from 
 import {ACTION_ASSESS_SYSTEM as SHARED_ACTION_ASSESS_SYSTEM,DEFERRED_TURN_SCHEMA as SHARED_DEFERRED_TURN_SCHEMA,sceneNarratorSystem,stateDirectorSystem,statePatchDirectorSystem} from "./ai-runtime-contracts.js?v=59000";
 import {planStateSync,validateStatePatch} from "./state-sync.js?v=57025";
 import {originNpcContext,originOpeningContract} from "./origin-runtime.js?v=57025";
-import {questContinuitySnapshot} from "./quest-engine.js?v=61033";
+import {questContinuitySnapshot} from "./quest-engine.js?v=61034";
 import {originComplianceSchema,fallbackOriginCompliance,evaluateOriginOpeningCompliance} from "./origin-opening-compliance.js?v=61002";
-import {originFallbackOpeningText,originFallbackLocationText} from "./origin-opening-fallback.js?v=61033";
-import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61033";
-import {endingJudgeEligible,endingJudgeContext,normalizeEndingVerdict,acceptEndingVerdict} from "./campaign-ending.js?v=61033";
+import {originFallbackOpeningText,originFallbackLocationText} from "./origin-opening-fallback.js?v=61034";
+import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61034";
+import {endingJudgeEligible,endingJudgeContext,normalizeEndingVerdict,acceptEndingVerdict} from "./campaign-ending.js?v=61034";
 import {historyDepthSnapshot} from "./history-depth.js?v=57025";
 import {knowledgeCanRevealCanon} from "./knowledge-model.js?v=57025";
 import {validateLazyGenerationCandidate} from "./lazy-generation.js?v=59014";
@@ -31,13 +31,13 @@ import {WORLD_TRADITIONAL_CHINESE_CONTRACT,simplifiedChineseLeak,traditionalizeC
 import {loadLocale,normalizeLocale,languageContract,registerLocalizedOutput,hasLocaleLeak} from "./locale-runtime.js?v=60010";
 import {repairAiOutput,isLocationTypeInstruction} from "./ai-output-repair.js?v=59014";
 import {recordDebug} from "./debug-telemetry.js?v=59012";
-import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61033";
-import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61033";
+import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61034";
+import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61034";
 import {needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
 import {isNpcPresent as npcHere} from "./world-registry.js?v=57025";
-import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61033";
-import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61033";
+import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61034";
+import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61034";
 const API_BASE=(globalThis.ELYNDRA_API_BASE||"").replace(/\/$/,"");
 const apiPath=path=>API_BASE?API_BASE+path:path;
 async function post(path,body,options={}){const serverToken=String(globalThis.ELYNDRA_API_TOKEN||"").trim(),r=await fetch(apiPath(path),{method:"POST",signal:options?.signal,headers:{"Content-Type":"application/json",...(serverToken?{Authorization:`Bearer ${serverToken}`}:{})},body:JSON.stringify({...body,locale:normalizeLocale(body?.locale||loadLocale())})});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||`AI_HTTP_${r.status}`);const data=await r.json();registerLocalizedOutput(data,normalizeLocale(body?.locale||loadLocale()));return data}
@@ -75,7 +75,7 @@ async function withWorldAiSlot(task){
 function worldStageTask(stage){
  return ({IDENTITY:"identity",CORE_RULES:"core_rules",CORE_ANCHOR:"core_anchor",HISTORY:"history",GEOGRAPHY:"geography",FUTURE:"future",SOCIETY:"society",CAST:"cast",ORIGIN_OPENING_COMPLIANCE:"origin_opening_compliance",ORIGIN_OPENING_REPAIR:"geography",QUALITY_CRITIC:"quality",QUALITY_REPAIR:"quality_repair",WORLD_RECOVERY:"recovery",RUNTIME_EXPANSION:"runtime_expansion",RUNTIME_QUALITY_CRITIC:"runtime_quality",RUNTIME_REPAIR:"runtime_repair",HISTORY_DEEPENING:"history_deepening"})[stage]||"turn_state"
 }
-// v0.61.33: "nearby" was added to catch an English schema word left inside Chinese text (「敲響 nearby 殘破鈴鐺」).
+// v0.61.34: "nearby" was added to catch an English schema word left inside Chinese text (「敲響 nearby 殘破鈴鐺」).
 // On its own it flagged every English world that used the ordinary word "nearby", so it now counts only next to CJK text.
 const TEMPLATE_PLACEHOLDER={test:value=>{const text=String(value??"");return /^\s*(?:\d+\s*-\s*\d+\s*字|地點類型|簡短|可空或穩定ID)(?:\s*[:：]|$)/i.test(text)||(/\bnearby\b/i.test(text)&&/[\u3040-\u30ff\u3400-\u9fff]/u.test(text))}};
 const CORE_RULE_FIELDS=["era","centralConflict","magicCost","ancientTruth","currentCrisis","tone"];
@@ -227,7 +227,7 @@ function historyFallback(anchor){
  ]
 }
 function originAwareFallbackOpening(anchor,originOpening={}){return originFallbackOpeningText(anchor,originOpening,normalizeLocale(loadLocale()))}
-// v0.61.33: world creation only accepts an Origin opening that the evaluator marks PASS.
+// v0.61.34: world creation only accepts an Origin opening that the evaluator marks PASS.
 // A PARTIAL verdict used to fail the whole world after minutes of generation, so give it one
 // second chance first: ask the evaluator again when it was unavailable, then let the AI rewrite
 // the opening once with the evaluator's notes. The PASS-only gate itself is unchanged.
@@ -288,7 +288,7 @@ function castFallback(anchor,history,region,society){
  return {npcs:[{name:"當地引路人",role:"居民",behaviorProfile:{mannerisms:["緊張時會先看向出入口"],speechPatterns:["回答前先說自己能確認到哪一步"],habits:["會記住附近人流與出口"],values:["保護自己的生活圈"],fears:["錯誤判斷令身邊的人受害"],contradictions:["對陌生人謹慎，卻又不願放著求助者不管"],promises:[],grudges:[]},description:`生活在${location}、熟悉最基本地方規矩的人。`,personality:"對陌生人謹慎但願意回答眼前問題",goal:"確保自己與聚落安全",agency:{want:"確保自己與聚落安全，同時保住日常生活",fear:"錯誤判斷令身邊的人受害",secret:"知道一個尚未證實、因此不會主動當作真相宣稱的地方異常傳聞",boundary:"不會為剛認識的陌生人無條件冒險或交出敏感資源",currentPlan:"先確認附近異常是否威脅聚落，再決定是否通知其他居民",lifeWithoutPlayer:"即使沒有玩家出現，也會照常工作、觀察風險並按自身判斷保護生活圈"},locationName:location,factionName:faction,knowledgeScope:(anchor.publicFacts||[]).slice(0,2),historyRefs:[history?.[0]?.id||"HIST-1"],known:false,companionProfile:{joinThreshold:45,leaveThreshold:10,motives:["保護自己的生活圈"],boundaries:["不會為陌生人無條件冒險"]},lore:{story:`家族記憶與「${history?.[0]?.title||"舊歷史"}」有關。`,unlockKeywords:[history?.[0]?.title||"舊歷史"],minMatches:1}}],sideQuests:[],suggestions:["循著剛才的異常聲音找出來源","檢查附近地面或管路有沒有新留下的痕跡","確認哪一個出入口仍然可以安全通行"]}
 }
 
-// v0.61.33: fallback stages are written in Traditional Chinese. When the player plays in another
+// v0.61.34: fallback stages are written in Traditional Chinese. When the player plays in another
 // language, translate only the player-facing text that still leaks before the world is shown.
 // Names and ids stay as they are, because other parts of the world refer to them.
 const LANGUAGE_REPAIR_KEYS=new Set(["summary","openingHook","description","story","title","objective","goal","personality","role","observableEffect","centralConflict","magicCost","currentCrisis","tone","era","stage","infrastructure","literacy","mobility","medium","constraints","legacies","publicFacts","label","action","identity","observableName","sensoryCue"]);
@@ -315,7 +315,7 @@ export async function repairWorldLanguage(draft,locale,{translate=translateVisib
  recordDebug("WORLD_LANGUAGE_REPAIRED",{locale:id,repaired,left:rows.length-repaired});
  return {repaired,left:rows.length-repaired}
 }
-// v0.61.33: at the main quest's last stage, the AI judges whether a successful action resolved the
+// v0.61.34: at the main quest's last stage, the AI judges whether a successful action resolved the
 // world's crisis, and writes the epilogue when it did. Nothing is applied here; the caller decides.
 const ENDING_JUDGE_SYSTEM="你是 Elyndra 的結局裁判。玩家已走到主線最後階段（世界的真相與最後選擇）。你只判斷：這一次已經成功的玩家行動，是否實際、直接地解決或終結了 payload.crisis 描述的世界危機核心。只有行動本身對危機核心造成決定性、不可逆的結果時，resolved 才可為 true；單純調查、靠近、準備、談話或取得線索都是 false。不得創造 payload 以外的新真相或新角色。resolved 為 true 時寫 endingTitle（12 字左右）與 epilogue（180-320 字，描述這個選擇對世界、相關人物與玩家自身的後果，回收 verifiedKnowledge 與 knownPeople，不要說教）；resolved 為 false 時 endingTitle 與 epilogue 留空。只輸出 JSON：{\"resolved\":false,\"confidence\":0.0,\"outcome\":\"PROTECT|CHANGE|SACRIFICE|ESCAPE|OTHER\",\"reason\":\"一句話\",\"endingTitle\":\"\",\"epilogue\":\"\"}";
 export async function judgeCampaignEnding(state,{action="",narrative="",roll=null,locale}={},{chat=directChat,translate=translateVisibleWorld}={}){
@@ -671,7 +671,7 @@ export function sceneLanguageLeak(scene,locale){
  const texts=[scene?.narrative,scene?.sceneTitle,...(Array.isArray(scene?.suggestions)?scene.suggestions.map(x=>typeof x==="string"?x:x?.label):[])];
  return texts.some(t=>t&&hasLocaleLeak(String(t),id))
 }
-// v0.61.33: when the stricter retry still answers in Chinese, translate the scene's player-facing
+// v0.61.34: when the stricter retry still answers in Chinese, translate the scene's player-facing
 // text with the runtime translator rather than showing an English or Japanese player Chinese prose.
 export async function translateLeakedScene(scene,locale,{translate=translateVisibleWorld}={}){
  const id=normalizeLocale(locale);if(!sceneLanguageLeak(scene,id))return scene;

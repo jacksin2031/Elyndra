@@ -6,7 +6,7 @@ import {FOOD_SEARCH,resolveForageAction,survivalActionGate,ensureSurvival} from 
 import {buildContextualActionSet,playerNeedsFood} from "../src/contextual-actions.js";
 import {deterministicAutotestDecision} from "../src/ai-autotest.js";
 
-// Live Agnes run on v0.61.33 reached the final stage, then the starving player could neither search for food
+// Live Agnes run on v0.61.34 reached the final stage, then the starving player could neither search for food
 // ("可食用" read as eating an owned item) nor take the final risky action (blocked by hunger).
 test("searching for food is not eating an item the player must already own",()=>{
  for(const q of ["先就地搜尋觀測井周圍是否有可食用補給、配給品","在觀測井邊緣找尋可食用的晶果、舊糧包或維修艙剩餘糧食","在附近搜尋能吃的食物","forage for edible berries"]){assert.equal(FOOD_SEARCH.test(q),true,q);assert.equal(needsOwnedItem(q),false,q)}
@@ -37,7 +37,7 @@ test("a starving player with nothing to eat is offered a food search first, and 
  s.inventory=[{name:"乾糧",consumable:true}];assert.equal(playerNeedsFood(s),false,"a player with food is told nothing new");
 });
 
-// Live Agnes run on v0.61.33: "在附近搜尋能吃的食物" was answered "you have no such item" before any roll,
+// Live Agnes run on v0.61.34: "在附近搜尋能吃的食物" was answered "you have no such item" before any roll,
 // and rests worded with a place or a purpose went to a skill check, or were refused for fatigue.
 test("a typed food search rolls and can feed the player, and a worded rest is a rest",async()=>{
  const {performAction}=await import("../src/game-engine.js");

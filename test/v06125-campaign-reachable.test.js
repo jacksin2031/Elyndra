@@ -63,5 +63,5 @@ test("the ending is judged on every way a turn can settle, not only when the for
  const narration=app.slice(app.indexOf("function startNonblockingPlayerNarration"),app.indexOf("function removePersistedDeferredTurn"));
  assert.match(narration,/resolveCampaignEndingAfterTurn\(/);
  assert.ok((app.match(/resolveCampaignEndingAfterTurn\(/g)||[]).length>=6);
- assert.match(app,/campaignEndingJudgeInFlight/);
+ assert.match(app,/createEndingJudgeQueue\(/); // verdicts run one at a time through a queue (v0.61.34)
 });

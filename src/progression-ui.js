@@ -1,4 +1,4 @@
-import {abandonPlayerDrive,createPlayerDrive,fulfillPlayerDrive,questSnapshot,setFocusedDrive} from "./quest-engine.js?v=61033";
+import {abandonPlayerDrive,createPlayerDrive,fulfillPlayerDrive,questSnapshot,setFocusedDrive} from "./quest-engine.js?v=61034";
 import {notesSnapshot,addNote,updateNote,deleteNote} from "./notes-engine.js?v=57025";
 import {ensureItemRuntime,itemCategoryLabel,itemEffectText,canUseItem,craftingSnapshot} from "./item-engine.js?v=60005";
 import {ensureWorldRegistry,isNpcPresent} from "./world-registry.js?v=57025";
