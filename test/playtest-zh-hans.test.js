@@ -2,11 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {buildTestWorld} from "../scripts/build-test-world.mjs";
 import {migrateSave} from "../src/storage.js";
-import {fastLocalActionAssessment} from "../src/v06025-ai-client-hotfix.js?v=61033";
-import {performAction} from "../src/v06025-game-engine-hotfix.js?v=61033";
-import {translatedText,hasLocaleLeak} from "../src/v06011-locale-runtime-hotfix.js?v=61033";
-import {canonicalizeWorldNames} from "../src/world-name-aliases.js?v=61033";
-import {toTraditionalChinese,toSimplifiedChinese} from "../src/v0594-static-i18n.js?v=61033";
+import {fastLocalActionAssessment} from "../src/v06025-ai-client-hotfix.js?v=61034";
+import {performAction} from "../src/v06025-game-engine-hotfix.js?v=61034";
+import {translatedText,hasLocaleLeak} from "../src/v06011-locale-runtime-hotfix.js?v=61034";
+import {canonicalizeWorldNames} from "../src/world-name-aliases.js?v=61034";
+import {toTraditionalChinese,toSimplifiedChinese} from "../src/v0594-static-i18n.js?v=61034";
 
 // Playtest of the 「試煉之境」 test worlds with Simplified Chinese typed commands, no AI connected.
 const withLocale=(locale,fn)=>{const prev=globalThis.ELYNDRA_LOCALE;globalThis.ELYNDRA_LOCALE=locale;try{return fn()}finally{if(prev===undefined)delete globalThis.ELYNDRA_LOCALE;else globalThis.ELYNDRA_LOCALE=prev}};

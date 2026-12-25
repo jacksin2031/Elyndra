@@ -1,4 +1,4 @@
-// v0.61.33: Elyndra's campaign ending.
+// v0.61.34: Elyndra's campaign ending.
 // Once the main quest reaches its last stage (CLIMAX), every successful player action is judged by the
 // AI: did this action actually resolve the world's crisis? When it did, the campaign ends with an
 // epilogue, the main quest is COMPLETED, and the player may keep exploring the world afterwards.
@@ -74,3 +74,37 @@ export function campaignSummary(state){
   quests:list(registry.sideQuests).filter(x=>String(x?.status||"").toUpperCase()==="COMPLETED").length
  };
 }
+
+// Ending verdicts are judged one at a time. A turn that settles while another verdict is pending waits its
+// turn instead of being skipped, and a verdict call that fails is tried again once before it is dropped.
+// A live playthrough lost its one decisive action to exactly that: the call timed out and nothing retried it.
+export const ENDING_JUDGE_ATTEMPTS=2,ENDING_JUDGE_QUEUE_LIMIT=4;
+export function createEndingJudgeQueue({judge,accept=acceptEndingVerdict,onAccepted,isCurrent=()=>true,record=()=>{},wait=ms=>new Promise(r=>setTimeout(r,ms)),retryDelayMs=1500}={}){
+ let queue=[],running=false;
+ async function drain(){
+  if(running)return false;running=true;
+  try{
+   while(queue.length){
+    const job=queue[0];
+    if(!isCurrent(job)||campaignEnded(job.state)||!endingJudgeEligible(job.state,job.roll)){queue.shift();continue}
+    try{
+     const verdict=await judge(job),accepted=accept(verdict);
+     queue.shift();
+     record("CAMPAIGN_ENDING_JUDGED",{action:clean(job.action,180),resolved:verdict?.resolved===true,confidence:verdict?.confidence??null,outcome:verdict?.outcome||null,accepted,reason:verdict?.reason||"",attempt:job.attempts+1});
+     if(accepted&&isCurrent(job)&&await onAccepted(job,verdict)){queue=[];return true}
+    }catch(error){
+     job.attempts+=1;
+     record("CAMPAIGN_ENDING_JUDGE_FAILED",{status:"ERROR",action:clean(job.action,180),error:clean(String(error?.message||error),200),attempt:job.attempts,willRetry:job.attempts<ENDING_JUDGE_ATTEMPTS});
+     if(job.attempts>=ENDING_JUDGE_ATTEMPTS)queue.shift();else await wait(retryDelayMs);
+    }
+   }
+   return false
+  }finally{running=false}
+ }
+ return {
+  enqueue(job){if(!job||!endingJudgeEligible(job.state,job.roll))return Promise.resolve(false);queue.push({...job,attempts:0});if(queue.length>ENDING_JUDGE_QUEUE_LIMIT)queue=queue.slice(-ENDING_JUDGE_QUEUE_LIMIT);return drain()},
+  size(){return queue.length},
+  busy(){return running}
+ };
+}
+

@@ -4,7 +4,7 @@ import {newGame} from "../src/world-engine.js";
 import {groundedTravelDestination} from "../src/contextual-actions.js";
 import {repairPlayerLocation} from "../src/world-registry.js";
 
-// Live Agnes run on v0.61.33: the player woke with amnesia at an unnamed place, so its shown name was
+// Live Agnes run on v0.61.34: the player woke with amnesia at an unnamed place, so its shown name was
 // "眼前的洞穴". Every successful "move out along the exit" found no current place by that shown name,
 // and the player never left the start in 186 turns.
 function amnesiaStart(){

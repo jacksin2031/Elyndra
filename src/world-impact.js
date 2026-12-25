@@ -1,4 +1,4 @@
-import {addCrisisPressure,ensureCrisis} from "./crisis-engine.js?v=61033";
+import {addCrisisPressure,ensureCrisis} from "./crisis-engine.js?v=61034";
 import {applyTimelineImpact} from "./world-timeline.js?v=57025";
 import {validateRecognitionCandidate,registerImpactRecognition} from "./recognition-engine.js?v=57025";
 

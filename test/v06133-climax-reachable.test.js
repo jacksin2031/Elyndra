@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {newGame} from "../src/world-engine.js";
 import {buildContextualActionSet,climaxSuggestion} from "../src/contextual-actions.js";
 
-// Live Agnes run on v0.61.33: the player reached the last stage, found all 4 places and was healthy, but the
+// Live Agnes run on v0.61.34: the player reached the last stage, found all 4 places and was healthy, but the
 // 13 ending verdicts all said the player was still approaching: each scene put the crisis core one crevice
 // deeper, and no suggestion offered the decisive act itself.
 const world=()=>newGame({genre:"王道奇幻",theme:"失落文明",scale:"中型",danger:3,magic:3,politics:3,prompt:""});
