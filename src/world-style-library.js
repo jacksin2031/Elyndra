@@ -1,6 +1,6 @@
 import { WORLD_STYLE_PRESETS, getWorldStylePreset } from "./world-style-presets.js?v=60032";
 import { loadLocale, normalizeLocale, uiText } from "./locale-runtime.js?v=60010";
-import { localizedStaticText } from "./v0594-static-i18n.js?v=61032";
+import { localizedStaticText } from "./v0594-static-i18n.js?v=61033";
 import {
   WORLD_STYLE_LIBRARY_ADVANCED_FIELDS,
   WORLD_STYLE_LIBRARY_ARTS,

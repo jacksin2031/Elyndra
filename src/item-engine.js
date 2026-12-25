@@ -1,6 +1,6 @@
 import {isNpcPresent} from "./world-registry.js?v=57025";
 import {normalizeCheckBonuses} from "./check-engine.js?v=60004";
-import {ensureSurvival,survivalRules,FOOD_SEARCH} from "./survival-engine.js?v=61032";
+import {ensureSurvival,survivalRules,FOOD_SEARCH} from "./survival-engine.js?v=61033";
 import {ensureItemHeritage,ensureItemStory,advanceItemKnowledge,materializeHeritageSeed} from "./item-heritage.js?v=57025";
 import {npcItemRecognition,recordNpcItemTestimony} from "./item-recognition.js?v=57025";
 import {adjustNpcRelationship,recordNpcMemory,upsertNpcBelief} from "./npc-cognition.js?v=57025";
