@@ -1,4 +1,4 @@
-// v0.61.35: Elyndra's campaign ending.
+// v0.61.36: Elyndra's campaign ending.
 // Once the main quest reaches its last stage (CLIMAX), every successful player action is judged by the
 // AI: did this action actually resolve the world's crisis? When it did, the campaign ends with an
 // epilogue, the main quest is COMPLETED, and the player may keep exploring the world afterwards.
@@ -26,7 +26,7 @@ export function endingJudgeContext(state,{action="",narrative="",roll=null}={}){
   action:clean(action,240),
   outcome:roll?.success===true?"SUCCESS":"FAILURE",
   scene:clean(narrative,1200),
-  crisis:{stage:clean(state?.world?.state?.crisis?.stage,20),central:clean(bible.centralConflict,240),current:clean(bible.currentCrisis,240)},
+  crisis:{stage:clean(state?.world?.state?.crisis?.stage,20),current:clean(bible.currentCrisis||bible.centralConflict,240),background:clean(bible.centralConflict,240)},
   mainQuest:{title:clean(state?.quests?.main?.title,120),objective:clean(list(state?.quests?.main?.objectives)[0],200)},
   verifiedKnowledge:knowledge,
   knownPeople:people,

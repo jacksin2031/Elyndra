@@ -1,4 +1,4 @@
-import {ensureCrisis} from "./crisis-engine.js?v=61035";
+import {ensureCrisis} from "./crisis-engine.js?v=61036";
 import {recordCausalEvent} from "./knowledge-graph.js?v=57025";
 import {ensureWorldRegistry} from "./world-registry.js?v=57025";
 import {ensureClock} from "./world-clock.js?v=57025";
