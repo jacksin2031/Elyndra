@@ -13,11 +13,11 @@ function memoryStorage(){
  }
 }
 
-test("Agnes mode has a first-class 3.0 Flash preset",()=>{
+test("Agnes mode has a first-class 3.1 Flash preset",()=>{
  assert.equal(PROVIDERS.agnes.label,"Agnes");
- assert.equal(PROVIDERS.agnes.mode,"Agnes 3.0 Flash");
+ assert.equal(PROVIDERS.agnes.mode,"Agnes 3.1 Flash");
  assert.equal(PROVIDERS.agnes.endpoint,"https://apihub.agnes-ai.com/v1/chat/completions");
- assert.equal(PROVIDERS.agnes.model,"agnes-3.0-flash")
+ assert.equal(PROVIDERS.agnes.model,"agnes-3.1-flash")
 });
 
 
@@ -56,7 +56,7 @@ test("Agnes transport uses OpenAI-compatible bearer request with temperature",as
   assert.equal(text,"ELYNDRA_OK");
   assert.equal(request.url,PROVIDERS.agnes.endpoint);
   assert.equal(request.init.headers.Authorization,"Bearer test-key");
-  assert.equal(request.body.model,"agnes-3.0-flash");
+  assert.equal(request.body.model,"agnes-3.1-flash");
   assert.equal(request.body.max_tokens,777);
   assert.equal(request.body.temperature,.23)
  }finally{globalThis.localStorage=priorStorage;globalThis.fetch=priorFetch}
@@ -64,8 +64,8 @@ test("Agnes transport uses OpenAI-compatible bearer request with temperature",as
 
 test("AI settings UI exposes Agnes as a selectable mode",async()=>{
  const app=await readFile(new URL("../app.js",import.meta.url),"utf8");
- assert.match(app,/<option value="agnes">Agnes 3\.0 Flash<\/option>/);
- assert.match(app,/Agnes 3\.0 Flash/);
+ assert.match(app,/<option value="agnes">Agnes 3\.1 Flash<\/option>/);
+ assert.match(app,/Agnes 3\.1 Flash/);
  assert.match(app,/Elyndra 自適應優化/);
  assert.match(app,/目前模型/);
  assert.doesNotMatch(app,/id="aiModel"/);

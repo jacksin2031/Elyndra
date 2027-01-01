@@ -38,6 +38,6 @@ jobs:
       - name: Probe Agnes
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
-          COUNT: ${{ github.event_name == 'workflow_dispatch' && inputs.count || '3' }}
+          COUNT: ${{ github.event_name == 'workflow_dispatch' && inputs.count || '1' }}
           GAP: ${{ github.event_name == 'workflow_dispatch' && inputs.gap || '75' }}
         run: node scripts/agnes-quota-probe.mjs --count "$COUNT" --gap "$GAP"

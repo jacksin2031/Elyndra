@@ -5,7 +5,7 @@ const KEY="elyndra:ai-settings:v3";const V2_KEY="elyndra:ai-settings:v2";const O
 export const PROVIDERS={
  openai:{label:"OpenAI",endpoint:"https://api.openai.com/v1/chat/completions",model:"gpt-5.6-luna",mode:"OpenAI"},
  gemini:{label:"Gemini",endpoint:"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",model:"gemini-3.8-flash",mode:"Gemini"},
- agnes:{label:"Agnes",endpoint:"https://apihub.agnes-ai.com/v1/chat/completions",model:"agnes-3.0-flash",mode:"Agnes 3.0 Flash"}
+ agnes:{label:"Agnes",endpoint:"https://apihub.agnes-ai.com/v1/chat/completions",model:"agnes-3.1-flash",mode:"Agnes 3.1 Flash"}
 };
 const profile=provider=>({endpoint:PROVIDERS[provider].endpoint,model:PROVIDERS[provider].model,apiKey:"",optimization:"standard"});
 const base=()=>({mode:"direct",provider:"openai",profiles:Object.fromEntries(Object.keys(PROVIDERS).map(p=>[p,profile(p)]))});
@@ -28,7 +28,7 @@ const taskTimeoutCeiling=(provider,aiTask)=>{const task=String(aiTask||"").toLow
 export function providerOptimization(provider,optimization="standard",aiTask="general"){
  const tier=optimizationTier(aiTask);if(provider==="agnes"&&agnesStructuredOutputFloor(aiTask))return {};
  if(tier==="FAST"){if(provider==="gemini")return {thinkingConfig:{thinkingLevel:"LOW"}};if(provider==="openai"||provider==="agnes")return {reasoning_effort:"low"};return {}}
- if(optimization!=="adaptive")return {};const level=tier==="BALANCED"?"medium":"high";if(provider==="gemini")return {thinkingConfig:{thinkingLevel:level.toUpperCase()}};if(provider==="openai"||provider==="agnes")return {reasoning_effort:level};return {}
+ if(optimization!=="adaptive")return {};const level=tier==="BALANCED"?(provider==="agnes"?"low":"medium"):"high";if(provider==="gemini")return {thinkingConfig:{thinkingLevel:level.toUpperCase()}};if(provider==="openai"||provider==="agnes")return {reasoning_effort:level};return {}
 }
 export function providerTokenBudget(provider,optimization="standard",aiTask="general",requested=0){const base=Math.round(Number(requested)||0);if(!base)return 0;const bounded=Math.max(256,Math.min(8192,base)),tier=optimizationTier(aiTask),agnesFloor=provider==="agnes"?agnesStructuredOutputFloor(aiTask):0;if(agnesFloor)return Math.max(agnesFloor,bounded);if(tier==="FAST"||optimization!=="adaptive"||provider==="gemini")return bounded;const mult={BALANCED:3.5,IMPORTANT:4.5,CRITICAL:5.5}[tier]||3.5,floor={BALANCED:2200,IMPORTANT:3600,CRITICAL:4800}[tier]||2200;return Math.max(256,Math.min(8192,Math.max(floor,Math.round(bounded*mult))))}
 function openAIText(d){const value=d?.choices?.[0]?.message?.content;if(typeof value==="string")return value;if(Array.isArray(value))return value.map(x=>typeof x==="string"?x:(x?.text||x?.content||"")).join("");return typeof d?.output_text==="string"?d.output_text:""}
