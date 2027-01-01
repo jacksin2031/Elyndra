@@ -1,5 +1,5 @@
 import {worldStyleNames} from "./world-style-presets.js?v=61002";
-import {APP_VERSION} from "./version.js?v=61036";
+import {APP_VERSION} from "./version.js?v=61037";
 import {directChat} from "./ai-settings.js?v=60010";
 import {recordDebug} from "./debug-telemetry.js?v=57025";
 import {summarizeRuntimeObservability} from "./runtime-observability.js?v=59013";
@@ -7,7 +7,7 @@ import {helperSnapshot} from "./helper-context.js?v=57029";
 import {ensureTravelNetwork} from "./travel-engine.js?v=57025";
 import {playerVisibleLocationName} from "./player-location-visibility.js?v=57025";
 import {playerVisibleNpcName} from "./player-entity-visibility.js?v=57029";
-import {factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61036";
+import {factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61037";
 
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(value))?Number(value):min));
 const pick=(items,random=Math.random)=>items[Math.min(items.length-1,Math.floor(clamp(random(),0,.999999999999)*items.length))];
@@ -84,7 +84,7 @@ function decisionCircuit(worldId="WORLD"){const key=text(worldId,160)||"WORLD";l
 export function resetAutotestDecisionCircuit(worldId=""){if(worldId)decisionCircuits.delete(text(worldId,160)||"WORLD");else decisionCircuits.clear()}
 function decisionTransientFailure(error){return /AI_TIMEOUT|EMPTY_AI_RESPONSE|INVALID_MODEL_JSON|AI_HTTP_(?:429|5\d\d)|AI_RATE_LIMIT_BACKPRESSURE|Failed to fetch|fetch failed|NetworkError|ERR_NETWORK|Load failed|network request failed|ECONNRESET|ECONNREFUSED|ENOTFOUND|connection (?:reset|closed|refused)/i.test(String(error?.message||error||""))}
 function decisionAborted(error,signal){return signal?.aborted===true||error?.code==="AI_ABORTED"||/AI_ABORTED: request cancelled by higher-priority gameplay/i.test(String(error?.message||error||""))}
-// v0.61.36: in the final stage the ending verdict is the only progress left, so a decisive attempt that did
+// v0.61.37: in the final stage the ending verdict is the only progress left, so a decisive attempt that did
 // not end the campaign reads as a stall. The anti-stall rules must not move the player away from the core then.
 export const AUTOTEST_DECISIVE_ACTION=/阻止|終結|封印|摧毀|修復|切斷|關閉|擊敗|淨化|停止|平息|解除|中止|破壞|消滅|直接對危機|危機的核心|危機核心/;
 function autotestFinalStage(snapshot={}){return Number(snapshot?.quest?.stage)>=5}

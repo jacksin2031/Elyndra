@@ -29,12 +29,12 @@ test("Agnes live smoke drives the real Direct AI transport and structured action
  try{
   const result=await runAgnesLiveSmoke({apiKey:FAKE_KEY,endpoint:mock.url,log:()=>{}});
   assert.equal(result.status,"PASSED");
-  assert.equal(result.model,"agnes-3.0-flash");
+  assert.equal(result.model,"agnes-3.1-flash");
   assert.deepEqual(result.checks.map(c=>[c.name,c.ok]),[["direct_connection",true],["action_assessment",true]]);
   assert.equal(mock.requests.length,2);
   for(const req of mock.requests){
    assert.equal(req.headers.authorization,`Bearer ${FAKE_KEY}`);
-   assert.equal(req.body.model,"agnes-3.0-flash");
+   assert.equal(req.body.model,"agnes-3.1-flash");
    assert.ok(Array.isArray(req.body.messages)&&req.body.messages.length===2)
   }
   assert.ok(!JSON.stringify(result).includes(FAKE_KEY),"result must never contain the API key");

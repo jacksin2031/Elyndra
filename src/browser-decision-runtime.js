@@ -1,9 +1,9 @@
-import {recordDebug} from "./debug-telemetry.js?v=61036";
-import {BROWSER_DECISION_MODE,BROWSER_DECISION_TASK} from "./browser-decision-contract.js?v=61036";
-import {createBrowserDecisionEngine} from "./browser-decision-engine.js?v=61036";
-import {BROWSER_ACTION_BENCHMARK,summarizeBrowserDecisionBenchmark} from "./browser-decision-benchmark.js?v=61036";
-import {BROWSER_DECISION_TASK_BENCHMARK,summarizeBrowserDecisionTaskBenchmark} from "./browser-decision-task-benchmark.js?v=61036";
-import {loadBrowserDecisionSettings} from "./browser-decision-settings.js?v=61036";
+import {recordDebug} from "./debug-telemetry.js?v=61037";
+import {BROWSER_DECISION_MODE,BROWSER_DECISION_TASK} from "./browser-decision-contract.js?v=61037";
+import {createBrowserDecisionEngine} from "./browser-decision-engine.js?v=61037";
+import {BROWSER_ACTION_BENCHMARK,summarizeBrowserDecisionBenchmark} from "./browser-decision-benchmark.js?v=61037";
+import {BROWSER_DECISION_TASK_BENCHMARK,summarizeBrowserDecisionTaskBenchmark} from "./browser-decision-task-benchmark.js?v=61037";
+import {loadBrowserDecisionSettings} from "./browser-decision-settings.js?v=61037";
 
 let engine=null,modelLoadPromise=null;
 const list=value=>Array.isArray(value)?value:[];
