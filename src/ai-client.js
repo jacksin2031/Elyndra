@@ -9,7 +9,7 @@ import {directorHistorySnapshot,validateWorldHistory} from "./world-history.js?v
 import {timelineAuthoringSlots,bindTimelineAuthoringSlots,validateWorldTimeline} from "./world-timeline.js?v=57025";
 import {playerWeatherSnapshot} from "./weather-engine.js?v=57025";
 import {createGenerationDiagnostics,recordGenerationStage,finalizeGenerationDiagnostics,normalizeWorldEvaluation,fallbackWorldEvaluation,applyWorldRepairPatch,applyFallbackRecoveryPatch,validateExpansionProvenance,backgroundQualitySnapshot} from "./world-quality.js?v=57025";
-import {WORLD_ARCHITECT_SKILL_DIRECTIVE,buildWorldArchitectBrief,worldArchitectRequiredSchema,worldDesignLogicIssues,fallbackWorldDesignLogic,repairWorldDesignLogic} from "./world-architect-skill.js?v=61036";
+import {WORLD_ARCHITECT_SKILL_DIRECTIVE,buildWorldArchitectBrief,worldArchitectRequiredSchema,worldDesignLogicIssues,fallbackWorldDesignLogic,repairWorldDesignLogic} from "./world-architect-skill.js?v=61037";
 import {parseModelJSON as parseJSON} from "./model-json.js?v=57025";
 import {npcBehaviorSnapshot} from "./player-experience.js?v=57028";
 import {normalizeActionIntent} from "./action-intent.js?v=57025";
@@ -17,11 +17,11 @@ import {buildTurnOutcomeKernel,turnDirectorMode as sharedTurnDirectorMode} from 
 import {ACTION_ASSESS_SYSTEM as SHARED_ACTION_ASSESS_SYSTEM,DEFERRED_TURN_SCHEMA as SHARED_DEFERRED_TURN_SCHEMA,sceneNarratorSystem,stateDirectorSystem,statePatchDirectorSystem} from "./ai-runtime-contracts.js?v=59000";
 import {planStateSync,validateStatePatch} from "./state-sync.js?v=57025";
 import {originNpcContext,originOpeningContract} from "./origin-runtime.js?v=57025";
-import {questContinuitySnapshot} from "./quest-engine.js?v=61036";
+import {questContinuitySnapshot} from "./quest-engine.js?v=61037";
 import {originComplianceSchema,fallbackOriginCompliance,evaluateOriginOpeningCompliance} from "./origin-opening-compliance.js?v=61002";
-import {originFallbackOpeningText,originFallbackLocationText} from "./origin-opening-fallback.js?v=61036";
-import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61036";
-import {endingJudgeEligible,endingJudgeContext,normalizeEndingVerdict,acceptEndingVerdict} from "./campaign-ending.js?v=61036";
+import {originFallbackOpeningText,originFallbackLocationText} from "./origin-opening-fallback.js?v=61037";
+import {toSimplifiedChinese} from "./v0594-static-i18n.js?v=61037";
+import {endingJudgeEligible,endingJudgeContext,normalizeEndingVerdict,acceptEndingVerdict} from "./campaign-ending.js?v=61037";
 import {historyDepthSnapshot} from "./history-depth.js?v=57025";
 import {knowledgeCanRevealCanon} from "./knowledge-model.js?v=57025";
 import {validateLazyGenerationCandidate} from "./lazy-generation.js?v=59014";
@@ -31,13 +31,13 @@ import {WORLD_TRADITIONAL_CHINESE_CONTRACT,simplifiedChineseLeak,traditionalizeC
 import {loadLocale,normalizeLocale,languageContract,registerLocalizedOutput,hasLocaleLeak} from "./locale-runtime.js?v=60010";
 import {repairAiOutput,isLocationTypeInstruction} from "./ai-output-repair.js?v=59014";
 import {recordDebug} from "./debug-telemetry.js?v=59012";
-import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61036";
-import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61036";
+import {evaluateOriginComplianceShadow,recordBrowserDecisionOriginComparison,evaluateAiOutputAcceptanceShadow,recordBrowserDecisionAiOutputComparison} from "./browser-decision-runtime.js?v=61037";
+import {attachWorldGenesis} from "./world-genesis-evaluator.js?v=61037";
 import {needsOwnedItem,canonicalItemLabel} from "./item-engine.js?v=60005";
 import {typedQuestResponse} from "./npc-quest-interaction.js?v=60005";
 import {isNpcPresent as npcHere} from "./world-registry.js?v=57025";
-import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61036";
-import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61036";
+import {isRestCommand,isWaitCommand,isTimeQuestion,isNoteCommand,companionRequest,INVENTORY_COMMAND,STATUS_COMMAND,QUEST_COMMAND,MAP_COMMAND} from "./action-phrases.js?v=61037";
+import {assertWorldStoryArchitecture,factionAgencyIssues,npcAgencyIssues} from "./world-story-architecture.js?v=61037";
 const API_BASE=(globalThis.ELYNDRA_API_BASE||"").replace(/\/$/,"");
 const apiPath=path=>API_BASE?API_BASE+path:path;
 async function post(path,body,options={}){const serverToken=String(globalThis.ELYNDRA_API_TOKEN||"").trim(),r=await fetch(apiPath(path),{method:"POST",signal:options?.signal,headers:{"Content-Type":"application/json",...(serverToken?{Authorization:`Bearer ${serverToken}`}:{})},body:JSON.stringify({...body,locale:normalizeLocale(body?.locale||loadLocale())})});if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||`AI_HTTP_${r.status}`);const data=await r.json();registerLocalizedOutput(data,normalizeLocale(body?.locale||loadLocale()));return data}
@@ -75,7 +75,7 @@ async function withWorldAiSlot(task){
 function worldStageTask(stage){
  return ({IDENTITY:"identity",CORE_RULES:"core_rules",CORE_ANCHOR:"core_anchor",HISTORY:"history",GEOGRAPHY:"geography",FUTURE:"future",SOCIETY:"society",CAST:"cast",ORIGIN_OPENING_COMPLIANCE:"origin_opening_compliance",ORIGIN_OPENING_REPAIR:"geography",QUALITY_CRITIC:"quality",QUALITY_REPAIR:"quality_repair",WORLD_RECOVERY:"recovery",RUNTIME_EXPANSION:"runtime_expansion",RUNTIME_QUALITY_CRITIC:"runtime_quality",RUNTIME_REPAIR:"runtime_repair",HISTORY_DEEPENING:"history_deepening"})[stage]||"turn_state"
 }
-// v0.61.36: "nearby" was added to catch an English schema word left inside Chinese text (「敲響 nearby 殘破鈴鐺」).
+// v0.61.37: "nearby" was added to catch an English schema word left inside Chinese text (「敲響 nearby 殘破鈴鐺」).
 // On its own it flagged every English world that used the ordinary word "nearby", so it now counts only next to CJK text.
 const TEMPLATE_PLACEHOLDER={test:value=>{const text=String(value??"");return /^\s*(?:\d+\s*-\s*\d+\s*字|地點類型|簡短|可空或穩定ID)(?:\s*[:：]|$)/i.test(text)||(/\bnearby\b/i.test(text)&&/[\u3040-\u30ff\u3400-\u9fff]/u.test(text))}};
 const CORE_RULE_FIELDS=["era","centralConflict","magicCost","ancientTruth","currentCrisis","tone"];
@@ -227,7 +227,7 @@ function historyFallback(anchor){
  ]
 }
 function originAwareFallbackOpening(anchor,originOpening={}){return originFallbackOpeningText(anchor,originOpening,normalizeLocale(loadLocale()))}
-// v0.61.36: world creation only accepts an Origin opening that the evaluator marks PASS.
+// v0.61.37: world creation only accepts an Origin opening that the evaluator marks PASS.
 // A PARTIAL verdict used to fail the whole world after minutes of generation, so give it one
 // second chance first: ask the evaluator again when it was unavailable, then let the AI rewrite
 // the opening once with the evaluator's notes. The PASS-only gate itself is unchanged.
@@ -288,7 +288,7 @@ function castFallback(anchor,history,region,society){
  return {npcs:[{name:"當地引路人",role:"居民",behaviorProfile:{mannerisms:["緊張時會先看向出入口"],speechPatterns:["回答前先說自己能確認到哪一步"],habits:["會記住附近人流與出口"],values:["保護自己的生活圈"],fears:["錯誤判斷令身邊的人受害"],contradictions:["對陌生人謹慎，卻又不願放著求助者不管"],promises:[],grudges:[]},description:`生活在${location}、熟悉最基本地方規矩的人。`,personality:"對陌生人謹慎但願意回答眼前問題",goal:"確保自己與聚落安全",agency:{want:"確保自己與聚落安全，同時保住日常生活",fear:"錯誤判斷令身邊的人受害",secret:"知道一個尚未證實、因此不會主動當作真相宣稱的地方異常傳聞",boundary:"不會為剛認識的陌生人無條件冒險或交出敏感資源",currentPlan:"先確認附近異常是否威脅聚落，再決定是否通知其他居民",lifeWithoutPlayer:"即使沒有玩家出現，也會照常工作、觀察風險並按自身判斷保護生活圈"},locationName:location,factionName:faction,knowledgeScope:(anchor.publicFacts||[]).slice(0,2),historyRefs:[history?.[0]?.id||"HIST-1"],known:false,companionProfile:{joinThreshold:45,leaveThreshold:10,motives:["保護自己的生活圈"],boundaries:["不會為陌生人無條件冒險"]},lore:{story:`家族記憶與「${history?.[0]?.title||"舊歷史"}」有關。`,unlockKeywords:[history?.[0]?.title||"舊歷史"],minMatches:1}}],sideQuests:[],suggestions:["循著剛才的異常聲音找出來源","檢查附近地面或管路有沒有新留下的痕跡","確認哪一個出入口仍然可以安全通行"]}
 }
 
-// v0.61.36: fallback stages are written in Traditional Chinese. When the player plays in another
+// v0.61.37: fallback stages are written in Traditional Chinese. When the player plays in another
 // language, translate only the player-facing text that still leaks before the world is shown.
 // Names and ids stay as they are, because other parts of the world refer to them.
 const LANGUAGE_REPAIR_KEYS=new Set(["summary","openingHook","description","story","title","objective","goal","personality","role","observableEffect","centralConflict","magicCost","currentCrisis","tone","era","stage","infrastructure","literacy","mobility","medium","constraints","legacies","publicFacts","label","action","identity","observableName","sensoryCue"]);
@@ -315,7 +315,7 @@ export async function repairWorldLanguage(draft,locale,{translate=translateVisib
  recordDebug("WORLD_LANGUAGE_REPAIRED",{locale:id,repaired,left:rows.length-repaired});
  return {repaired,left:rows.length-repaired}
 }
-// v0.61.36: at the main quest's last stage, the AI judges whether a successful action resolved the
+// v0.61.37: at the main quest's last stage, the AI judges whether a successful action resolved the
 // world's crisis, and writes the epilogue when it did. Nothing is applied here; the caller decides.
 const ENDING_JUDGE_SYSTEM="你是 Elyndra 的結局裁判。玩家已走到主線最後階段（世界的真相與最後選擇）。你只判斷：這一次已經成功的玩家行動，是否實際、直接地解決或終結了 payload.crisis.current 描述的當前危機（也就是主線 payload.mainQuest 要處理的那場危機）的源頭。payload.crisis.background 是世界長期的社會矛盾與背景，一次行動不必、也不可能把它根除；只要當前危機的源頭被阻止、封印、修復、摧毀或以其他方式決定性地終結，即使長期矛盾仍在，也算 resolved，並在 epilogue 寫出它留下的餘波。只有行動本身對當前危機的源頭造成決定性、不可逆的結果時，resolved 才可為 true；單純調查、靠近、準備、談話、取得線索，或只處理了危機的一個局部症狀而源頭仍在運作，都是 false。不得創造 payload 以外的新真相或新角色。resolved 為 true 時寫 endingTitle（12 字左右）與 epilogue（180-320 字，描述這個選擇對世界、相關人物與玩家自身的後果，回收 verifiedKnowledge 與 knownPeople，不要說教）；resolved 為 false 時 endingTitle 與 epilogue 留空。只輸出 JSON：{\"resolved\":false,\"confidence\":0.0,\"outcome\":\"PROTECT|CHANGE|SACRIFICE|ESCAPE|OTHER\",\"reason\":\"一句話\",\"endingTitle\":\"\",\"epilogue\":\"\"}";
 export async function judgeCampaignEnding(state,{action="",narrative="",roll=null,locale}={},{chat=directChat,translate=translateVisibleWorld}={}){
@@ -671,7 +671,7 @@ export function sceneLanguageLeak(scene,locale){
  const texts=[scene?.narrative,scene?.sceneTitle,...(Array.isArray(scene?.suggestions)?scene.suggestions.map(x=>typeof x==="string"?x:x?.label):[])];
  return texts.some(t=>t&&hasLocaleLeak(String(t),id))
 }
-// v0.61.36: when the stricter retry still answers in Chinese, translate the scene's player-facing
+// v0.61.37: when the stricter retry still answers in Chinese, translate the scene's player-facing
 // text with the runtime translator rather than showing an English or Japanese player Chinese prose.
 export async function translateLeakedScene(scene,locale,{translate=translateVisibleWorld}={}){
  const id=normalizeLocale(locale);if(!sceneLanguageLeak(scene,id))return scene;
@@ -692,7 +692,7 @@ export function sceneLanguageReminder(locale){
 // In the last stage of the main quest the crisis core is within the player's reach. Live playthroughs showed
 // scenes pushing it one crevice deeper every turn, so no action could ever resolve it.
 const DECISIVE_ACTION_PATTERN=/阻止|終結|封印|摧毀|修復|切斷|關閉|擊敗|淨化|停止|平息|解除|中止|破壞|消滅|直接對危機|危機的核心|危機核心/;
-export const DECISIVE_STRIKE_SCENE_RULE="這一回合是玩家在最後階段對危機核心的決定性出手，而且判定成功。寫出這個行動真的作用在危機的源頭上：依行動內容，讓它被阻止、封印、修復、切斷或摧毀，並寫出這個改變立即帶來的具體結果。不要把結果寫成又一輪調查、確認、比對或發現新線索，也不要讓核心退到更深處。";
+export const DECISIVE_STRIKE_SCENE_RULE="這一回合是玩家在最後階段對危機核心的決定性出手，而且判定成功。payload.snapshot.quest 是玩家正在解決的主線；這次行動就是它的最後一步。寫出這個行動真的作用在當前危機的源頭上：依行動內容，讓它被阻止、封印、修復、切斷或摧毀，並寫出這個改變立即帶來的具體結果（例如運作停下、異象消退、人們得以喘息）。源頭必須確實停止運作：不要寫成暫時的、局部的、只壓住一部分或隨時會復發，不要在結尾加上新的警報、新的威脅、未知動靜或其他懸念，也不要把結果寫成又一輪調查、確認、比對或發現新線索，不要讓核心退到更深處。長期的社會矛盾可以仍在，但只能寫成餘波。";
 export function decisiveStrikeScene(action,roll,snapshot){return Number(snapshot?.quest?.stage)>=5&&roll?.success===true&&DECISIVE_ACTION_PATTERN.test(String(action||""))}
 const FINAL_STAGE_SCENE_RULE="主線已在最後階段：玩家已追查到危機的核心，它就在玩家可觸及之處。玩家成功地直接對危機核心採取行動時，寫出這個行動對核心造成的直接、具體結果；不要再把核心推向更深處、另一道門後或新的一層阻礙，也不要替玩家做出最終選擇。";
 export function startTurnAIJobs(action,roll,snapshot,options={}){
