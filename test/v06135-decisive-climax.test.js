@@ -46,3 +46,10 @@ test("the stall override leaves a decisive final-stage choice alone",()=>{
  assert.match(src,/forceRecoveryForDecision\(decision,recentActions,snapshot\)/);
  assert.match(src,/autotestFinalStage\(snapshot\)&&AUTOTEST_DECISIVE_ACTION\.test/);
 });
+
+test("a landed decisive strike may not be narrated as temporary or end on a new threat",()=>{
+ assert.match(DECISIVE_STRIKE_SCENE_RULE,/源頭必須確實停止運作/);
+ assert.match(DECISIVE_STRIKE_SCENE_RULE,/不要寫成暫時的、局部的/);
+ assert.match(DECISIVE_STRIKE_SCENE_RULE,/不要在結尾加上新的警報、新的威脅/);
+ assert.match(DECISIVE_STRIKE_SCENE_RULE,/payload\.snapshot\.quest/);
+});
